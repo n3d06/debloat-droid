@@ -12,9 +12,18 @@ android {
         applicationId = "io.github.n3d06.saca"
         minSdk = 30 // Wireless debugging with pairing codes starts at Android 11
         targetSdk = 36
-        versionCode = 3
-        versionName = "0.2.1"
+        versionCode = 4
+        versionName = "0.3.0"
         ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") } // phones only, halves the APK
+    }
+    buildTypes {
+        release {
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+            // Prototype only: a real release needs its own key.
+            signingConfig = signingConfigs.getByName("debug")
+        }
     }
     buildFeatures { compose = true }
     compileOptions {
@@ -22,6 +31,7 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
     packaging {
+        jniLibs.useLegacyPackaging = true // compressed, for a smaller download
         resources.excludes += setOf(
             "META-INF/{AL2.0,LGPL2.1}",
             "META-INF/versions/9/OSGI-INF/MANIFEST.MF",

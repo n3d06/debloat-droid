@@ -70,6 +70,8 @@ data class AppEntry(
     val isCritical: Boolean,
     /** Known ad, tracking or promotional app that is safe to suggest for removal. */
     val isJunk: Boolean = false,
+    /** Lets the UI read the icon from the APK when PackageManager hides the app. */
+    val apkPath: String? = null,
 )
 
 sealed interface ActionResult {

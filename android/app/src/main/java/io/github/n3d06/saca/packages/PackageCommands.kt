@@ -6,7 +6,7 @@ import io.github.n3d06.saca.core.AdbError
 import io.github.n3d06.saca.core.AdbException
 import io.github.n3d06.saca.core.AppStatus
 
-internal data class PackageState(val name: String, val isSystem: Boolean, val status: AppStatus)
+internal data class PackageState(val name: String, val isSystem: Boolean, val status: AppStatus, val apkPath: String? = null)
 
 /** The pm commands for user 0. Free of Android classes so it can be unit tested. */
 internal class PackageCommands(private val adb: AdbClient, private val ownPackage: String) {
@@ -16,6 +16,7 @@ internal class PackageCommands(private val adb: AdbClient, private val ownPackag
         if (installed.isEmpty()) throw AdbException(AdbError.UNKNOWN, "pm returned no packages")
         val disabled = listPackages("-d")
         val system = listPackages("-s -u")
+        val paths = parsePackagePaths(adb.shell("pm list packages -f -u --user 0").output)
         // Only system apps can be restored, so removed user apps are left out.
         return (installed + system).filter { it != ownPackage }.map { name ->
             val status = when (name) {
@@ -23,7 +24,7 @@ internal class PackageCommands(private val adb: AdbClient, private val ownPackag
                 in disabled -> AppStatus.DISABLED
                 else -> AppStatus.ENABLED
             }
-            PackageState(name, name in system, status)
+            PackageState(name, name in system, status, paths[name])
         }
     }
 

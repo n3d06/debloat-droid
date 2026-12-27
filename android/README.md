@@ -12,7 +12,7 @@ App chạy ngay trên điện thoại để gỡ, tắt và khôi phục ứng d
 
 ## Cài đặt và ghép nối
 
-1. Mở tab **Actions** của repo trên GitHub, chọn lần chạy **Android** mới nhất, tải `saca-debug-apk` (cần đăng nhập GitHub), giải nén rồi cài file APK. Bạn cũng có thể tự build theo hướng dẫn bên dưới.
+1. Mở tab **Actions** của repo trên GitHub, chọn lần chạy **Android** mới nhất, tải `saca-apk` (cần đăng nhập GitHub), giải nén rồi cài file APK. Bạn cũng có thể tự build theo hướng dẫn bên dưới.
 2. Mở SACA, bấm **Kết nối** và đồng ý ghi màn hình. Nếu máy hỏi, hãy chọn ghi **toàn bộ màn hình**.
 3. Trong Tùy chọn nhà phát triển, bật **Gỡ lỗi không dây**, rồi chọn **Ghép nối thiết bị bằng mã ghép nối**.
 4. Giữ hộp thoại có mã 6 số trên màn hình. App tự đọc mã, ghép nối và kết nối.
@@ -28,7 +28,7 @@ APK từ các lần build khác nhau có thể có chữ ký khác nhau. Nếu m
 | Thông báo | Hiện trạng thái ghép nối và ô nhập mã |
 | Mạng | Tìm và kết nối tới dịch vụ gỡ lỗi trên chính máy này |
 | Dịch vụ chạy nền | Giữ việc ghép nối hoạt động khi bạn đang ở trong Cài đặt |
-| Xem danh sách ứng dụng | Hiện tên các ứng dụng đã cài |
+| Xem danh sách ứng dụng (một số máy như Xiaomi hỏi riêng) | Hiện tên và icon các ứng dụng đã cài |
 
 ## Rủi ro và cách khôi phục
 
@@ -62,7 +62,7 @@ Khi dùng xong, nên tắt Gỡ lỗi không dây.
 Cần JDK 21 và Android SDK (API 36). Chạy trong thư mục `android/`:
 
 ```bash
-./gradlew testDebugUnitTest assembleDebug
+./gradlew testDebugUnitTest assembleRelease
 ```
 
-APK nằm ở `app/build/outputs/apk/debug/app-debug.apk`.
+APK nằm ở `app/build/outputs/apk/release/app-release.apk`.

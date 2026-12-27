@@ -26,7 +26,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
 private const val ICON_PX = 128
-private val iconCache = LruCache<String, ImageBitmap>(150)
+private val iconCache = LruCache<String, ImageBitmap>(300)
 
 /** Decorative: the label next to it says the same. */
 @Composable
@@ -34,7 +34,7 @@ fun AppIcon(app: AppEntry, modifier: Modifier = Modifier) {
     val context = LocalContext.current.applicationContext
     val icon by produceState<ImageBitmap?>(iconCache.get(app.packageName), app.packageName) {
         value = iconCache.get(app.packageName)
-            ?: withContext(Dispatchers.IO) { loadIcon(context, app.packageName) }
+            ?: withContext(Dispatchers.IO) { loadIcon(context, app) }
     }
     val bitmap = icon
     if (bitmap != null) {
@@ -53,11 +53,22 @@ fun AppIcon(app: AppEntry, modifier: Modifier = Modifier) {
 }
 
 @Suppress("DEPRECATION") // The flags overload with a long only exists from Android 13.
-private fun loadIcon(context: Context, packageName: String): ImageBitmap? = try {
+private fun loadIcon(context: Context, app: AppEntry): ImageBitmap? = try {
     val pm = context.packageManager
-    val info = pm.getApplicationInfo(packageName, PackageManager.MATCH_UNINSTALLED_PACKAGES)
+    val info = try {
+        pm.getApplicationInfo(app.packageName, PackageManager.MATCH_UNINSTALLED_PACKAGES)
+    } catch (e: PackageManager.NameNotFoundException) {
+        val path = app.apkPath ?: throw e
+        pm.getPackageArchiveInfo(path, 0)?.applicationInfo?.apply {
+            sourceDir = path
+            publicSourceDir = path
+        } ?: throw e
+    }
     pm.getApplicationIcon(info).toBitmap(ICON_PX, ICON_PX).asImageBitmap()
-        .also { iconCache.put(packageName, it) }
+        .also {
+            it.prepareToDraw()
+            iconCache.put(app.packageName, it)
+        }
 } catch (_: Exception) { // Broken or missing resources in another app: show its initial instead.
     null
 }

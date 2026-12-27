@@ -64,4 +64,20 @@ class PmOutputTest {
         assertTrue(isKnownCritical("com.android.providers.telephony"))
         assertFalse(isKnownCritical("com.facebook.katana"))
     }
+
+    @Test
+    fun packagePathsMayContainEqualsSigns() {
+        val output = "package:/data/app/~~aB==/com.a.b-cD==/base.apk=com.a.b\npackage:/system/app/C/C.apk=com.c\n"
+        assertEquals(
+            mapOf("com.a.b" to "/data/app/~~aB==/com.a.b-cD==/base.apk", "com.c" to "/system/app/C/C.apk"),
+            parsePackagePaths(output),
+        )
+    }
+
+    @Test
+    fun friendlyNameSkipsGenericEndings() {
+        assertEquals("Wallpaper Backup", friendlyName("com.android.wallpaper_backup"))
+        assertEquals("Zalo", friendlyName("com.zalo.app"))
+        assertEquals("Android", friendlyName("android"))
+    }
 }

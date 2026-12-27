@@ -50,11 +50,12 @@ class PackageCommandsTest {
             "pm list packages --user 0" to "package:com.user\npackage:com.sys\npackage:com.off\npackage:$OWN",
             "pm list packages -d --user 0" to "package:com.off",
             "pm list packages -s -u --user 0" to "package:com.sys\npackage:com.off\npackage:com.gone",
+            "pm list packages -f -u --user 0" to "package:/system/app/Sys/Sys.apk=com.sys",
         )
         assertEquals(
             setOf(
                 PackageState("com.user", false, AppStatus.ENABLED),
-                PackageState("com.sys", true, AppStatus.ENABLED),
+                PackageState("com.sys", true, AppStatus.ENABLED, "/system/app/Sys/Sys.apk"),
                 PackageState("com.off", true, AppStatus.DISABLED),
                 PackageState("com.gone", true, AppStatus.REMOVED),
             ),

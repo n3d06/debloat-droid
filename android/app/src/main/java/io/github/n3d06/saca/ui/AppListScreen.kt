@@ -192,7 +192,7 @@ fun AppListScreen(state: UiState, viewModel: MainViewModel) {
                         )
                     }
                 }
-                items(shown, key = { "app:${it.packageName}" }) { app ->
+                items(shown, key = { "app:${it.packageName}" }, contentType = { "app" }) { app ->
                     AppRow(app, app.packageName in state.selected) {
                         leaveSearch()
                         viewModel.toggleApp(app.packageName)
@@ -399,7 +399,9 @@ private fun AppRow(app: AppEntry, selected: Boolean, onToggle: () -> Unit) {
                 maxLines = 1,
                 overflow = TextOverflow.MiddleEllipsis,
             )
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            if (app.isCritical || app.status != AppStatus.ENABLED) FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
                 if (app.isCritical) {
                     Tag(R.string.list_critical, colors.errorContainer, colors.onErrorContainer)
                 }

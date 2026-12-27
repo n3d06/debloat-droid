@@ -17,7 +17,11 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import androidx.core.os.bundleOf
@@ -32,6 +36,11 @@ class MainActivity : ComponentActivity() {
 
     private val notificationPermission =
         registerForActivityResult(ActivityResultContracts.RequestPermission()) { continuePairing() }
+
+    private val appListPermission =
+        registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+            if (granted) viewModel.refresh()
+        }
 
     private val captureConsent =
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
@@ -81,7 +90,16 @@ class MainActivity : ComponentActivity() {
                             },
                         ),
                     )
-                    Phase.LIST -> AppListScreen(state, viewModel)
+                    Phase.LIST -> {
+                        var asked by rememberSaveable { mutableStateOf(false) }
+                        LaunchedEffect(Unit) {
+                            if (!asked) {
+                                asked = true
+                                askForAppList()
+                            }
+                        }
+                        AppListScreen(state, viewModel)
+                    }
                 }
                 state.run?.let { RunDialog(it, viewModel::cancelRun, viewModel::dismissRun) }
             }
@@ -91,6 +109,14 @@ class MainActivity : ComponentActivity() {
     override fun onResume() {
         super.onResume()
         viewModel.onResume()
+    }
+
+    /** Some Chinese ROMs hide app names and icons behind a runtime permission of their own. */
+    private fun askForAppList() {
+        val exists = runCatching { packageManager.getPermissionInfo(GET_INSTALLED_APPS, 0) }.isSuccess
+        if (exists && ContextCompat.checkSelfPermission(this, GET_INSTALLED_APPS) != PackageManager.PERMISSION_GRANTED) {
+            appListPermission.launch(GET_INSTALLED_APPS)
+        }
     }
 
     private fun startPairing(manual: Boolean) {
@@ -160,5 +186,6 @@ class MainActivity : ComponentActivity() {
 
     private companion object {
         const val SPLASH_MAX_MS = 800L
+        const val GET_INSTALLED_APPS = "com.android.permission.GET_INSTALLED_APPS"
     }
 }
