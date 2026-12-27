@@ -19,6 +19,7 @@ import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -91,6 +92,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -105,6 +107,7 @@ import androidx.compose.ui.semantics.toggleableState
 import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.dp
 import io.github.n3d06.saca.R
 import io.github.n3d06.saca.core.AppEntry
@@ -658,7 +661,16 @@ private fun SelectionBar(
     onAction: (RunMode) -> Unit,
 ) {
     val colors = MaterialTheme.colorScheme
-    Box(
+    val labels = if (selection.restoring) {
+        listOf(R.string.action_restore)
+    } else {
+        listOf(R.string.action_disable, R.string.action_remove)
+    }
+    val hidden = if (selection.hidden > 0) stringResource(R.string.list_hidden, selection.hidden) else ""
+    val measurer = rememberTextMeasurer()
+    val textWidth = labels.sumOf { measurer.measure(stringResource(it), MaterialTheme.typography.labelLarge).size.width } +
+        measurer.measure(hidden, MaterialTheme.typography.labelSmall).size.width
+    BoxWithConstraints(
         Modifier
             .fillMaxWidth()
             .windowInsetsPadding(
@@ -667,6 +679,9 @@ private fun SelectionBar(
             .padding(horizontal = 16.dp, vertical = 8.dp),
         contentAlignment = Alignment.Center,
     ) {
+        // Long words or large text: the labels matter more than their icons.
+        val icons = with(LocalDensity.current) { textWidth.toDp() } + 64.dp + 58.dp * labels.size <=
+            minOf(maxWidth, 480.dp)
         Surface(
             shape = CircleShape,
             color = colors.surfaceContainerHighest,
@@ -699,16 +714,16 @@ private fun SelectionBar(
                 }
                 if (selection.restoring) {
                     BarButton(
-                        R.string.action_restore, rememberVectorPainter(Icons.Filled.Refresh), enabled,
+                        R.string.action_restore, rememberVectorPainter(Icons.Filled.Refresh).takeIf { icons }, enabled,
                         colors.primary, colors.onPrimary,
                     ) { onAction(RunMode.RESTORE) }
                 } else {
                     BarButton(
-                        R.string.action_disable, painterResource(R.drawable.ic_disable), enabled,
+                        R.string.action_disable, painterResource(R.drawable.ic_disable).takeIf { icons }, enabled,
                         Color.Transparent, colors.onSurface,
                     ) { onAction(RunMode.DISABLE) }
                     BarButton(
-                        R.string.action_remove, rememberVectorPainter(Icons.Filled.Delete), enabled,
+                        R.string.action_remove, rememberVectorPainter(Icons.Filled.Delete).takeIf { icons }, enabled,
                         colors.errorContainer, colors.onErrorContainer,
                     ) { onAction(RunMode.REMOVE) }
                 }
@@ -720,7 +735,7 @@ private fun SelectionBar(
 @Composable
 private fun BarButton(
     @StringRes title: Int,
-    icon: Painter,
+    icon: Painter?,
     enabled: Boolean,
     container: Color,
     content: Color,
@@ -729,9 +744,9 @@ private fun BarButton(
     onClick = onClick,
     enabled = enabled,
     colors = ButtonDefaults.textButtonColors(containerColor = container, contentColor = content),
-    contentPadding = PaddingValues(start = 14.dp, end = 18.dp),
+    contentPadding = if (icon == null) PaddingValues(horizontal = 14.dp) else PaddingValues(start = 14.dp, end = 18.dp),
     modifier = Modifier.heightIn(min = 48.dp),
 ) {
-    Icon(icon, contentDescription = null, Modifier.size(20.dp))
-    Text(stringResource(title), Modifier.padding(start = 6.dp))
+    if (icon != null) Icon(icon, contentDescription = null, Modifier.padding(end = 6.dp).size(20.dp))
+    Text(stringResource(title), maxLines = 1)
 }

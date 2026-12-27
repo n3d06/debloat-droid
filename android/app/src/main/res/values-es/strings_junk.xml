@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="junk_fb">Servicio de Meta que instala y actualiza sus apps en segundo plano. La app de Facebook sigue funcionando.</string>
+    <string name="junk_netflix">Activa ofertas de Netflix incluidas con el teléfono.</string>
+    <string name="junk_installer">Instala o sugiere apps patrocinadas por su cuenta.</string>
+    <string name="junk_ads">Muestra anuncios y sugerencias patrocinadas en las apps del fabricante.</string>
+    <string name="junk_telemetry">Recopila datos de uso y los envía al fabricante o a sus socios.</string>
+    <string name="junk_personal">Aprende tus hábitos para personalizar anuncios y sugerencias. Las sugerencias de Samsung podrían dejar de aparecer.</string>
+    <string name="junk_lockscreen">Pone imágenes, noticias y promociones en la pantalla de bloqueo.</string>
+    <string name="junk_feedback">Envía informes de errores y comentarios a Xiaomi.</string>
+    <string name="junk_yellowpage">Directorio de números de empresas. Algunos nombres podrían dejar de aparecer en las llamadas.</string>
+    <string name="junk_quickapps">Ejecuta miniapps sin instalarlas, a menudo abiertas desde anuncios.</string>
+    <string name="junk_browser">Navegador del fabricante, con noticias y anuncios. Instala antes otro navegador.</string>
+    <string name="junk_feed">Página de noticias y widgets junto a la pantalla de inicio.</string>
+    <string name="junk_games">Portal de juegos con anuncios y promociones.</string>
+    <string name="junk_store">Tienda de apps del fabricante, suele enviar promociones. Algunas de sus apps podrían dejar de actualizarse.</string>
+    <string name="junk_video">Reproductor de vídeo de Xiaomi, con anuncios. Instala antes otro reproductor.</string>
+    <string name="junk_shop">App de tienda y comunidad del fabricante.</string>
+    <string name="junk_tips">Consejos para usar el teléfono, con notificaciones.</string>
+    <string name="junk_ar">Stickers y emojis de RA. Estos modos de cámara desaparecerán.</string>
+    <string name="junk_bixby">Asistente Bixby. Los comandos de voz y la tecla Bixby dejarán de funcionar.</string>
+    <string name="junk_kids">Instala Samsung Kids. Consérvala si un niño usa este teléfono.</string>
+    <string name="junk_assistant">Asistente de voz del fabricante, con anuncios.</string>
+</resources>

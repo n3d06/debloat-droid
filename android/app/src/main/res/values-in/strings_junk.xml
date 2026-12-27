@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="junk_fb">Layanan Meta yang menginstal dan memperbarui aplikasinya di latar belakang. Aplikasi Facebook tetap berfungsi.</string>
+    <string name="junk_netflix">Mengaktifkan penawaran Netflix bawaan ponsel.</string>
+    <string name="junk_installer">Menginstal atau menyarankan aplikasi bersponsor dengan sendirinya.</string>
+    <string name="junk_ads">Menampilkan iklan dan saran bersponsor di aplikasi bawaan produsen ponsel.</string>
+    <string name="junk_telemetry">Mengumpulkan data penggunaan dan mengirimkannya ke produsen ponsel atau mitranya.</string>
+    <string name="junk_personal">Mempelajari kebiasaan Anda untuk menyesuaikan iklan dan saran. Saran dari Samsung mungkin berhenti.</string>
+    <string name="junk_lockscreen">Menampilkan gambar, berita, dan promosi di layar kunci.</string>
+    <string name="junk_feedback">Mengirim laporan error dan masukan ke Xiaomi.</string>
+    <string name="junk_yellowpage">Direktori nomor bisnis. Sebagian nama penelepon mungkin tidak muncul lagi.</string>
+    <string name="junk_quickapps">Menjalankan aplikasi mini tanpa diinstal, sering kali dibuka dari iklan.</string>
+    <string name="junk_browser">Browser bawaan produsen ponsel, berisi berita dan iklan. Instal browser lain dulu.</string>
+    <string name="junk_feed">Halaman berita dan widget di samping layar utama.</string>
+    <string name="junk_games">Portal game dengan iklan dan promosi.</string>
+    <string name="junk_store">Toko aplikasi produsen ponsel, sering mengirim promosi. Sebagian aplikasinya mungkin berhenti diperbarui.</string>
+    <string name="junk_video">Pemutar video Xiaomi, dengan iklan. Instal pemutar lain dulu.</string>
+    <string name="junk_shop">Aplikasi toko dan komunitas produsen ponsel.</string>
+    <string name="junk_tips">Tips memakai ponsel, dengan notifikasi.</string>
+    <string name="junk_ar">Stiker dan emoji AR. Mode kamera ini akan hilang.</string>
+    <string name="junk_bixby">Asisten Bixby. Perintah suara dan tombol Bixby tidak akan berfungsi.</string>
+    <string name="junk_kids">Menginstal Samsung Kids. Pertahankan jika ponsel ini dipakai anak-anak.</string>
+    <string name="junk_assistant">Asisten suara produsen ponsel, dengan iklan.</string>
+</resources>

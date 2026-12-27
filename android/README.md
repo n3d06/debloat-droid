@@ -2,7 +2,7 @@
 
 App chạy ngay trên điện thoại để gỡ, tắt và khôi phục ứng dụng, kể cả ứng dụng hệ thống. App kết nối với chính máy đó qua **Gỡ lỗi không dây**, nên không cần máy tính, root, Shizuku hay quyền trợ năng.
 
-> **Đây là bản thử nghiệm, chưa được kiểm tra trên máy thật.** Hãy sao lưu dữ liệu trước khi dùng.
+> **Đây là bản thử nghiệm, mới chạy trên rất ít máy.** Hãy sao lưu dữ liệu trước khi dùng.
 
 ## Yêu cầu
 
@@ -38,6 +38,7 @@ APK từ các lần build khác nhau có thể có chữ ký khác nhau. Nếu m
 - **Lịch sử**: xem từng lượt đã làm và hoàn tác cả lượt.
 - **Sao lưu**: lưu danh sách app đã gỡ hoặc tắt ra file, rồi áp dụng lại sau khi khôi phục cài đặt gốc hoặc trên máy khác.
 - **Sắp xếp** theo tên, dung lượng hoặc lần dùng cuối.
+- **8 ngôn ngữ**: Việt, Anh, Tây Ban Nha, Bồ Đào Nha (Brazil), Indonesia, Hindi, Nga và Trung giản thể. App theo ngôn ngữ của máy; từ Android 13 có thể chọn riêng cho SACA trong Cài đặt.
 
 ## Rủi ro và cách khôi phục
 

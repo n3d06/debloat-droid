@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pairing_channel">Penyambungan</string>
+    <string name="pairing_auto_title">SACA menunggu kode</string>
+    <string name="pairing_auto_text">Buka Proses debug nirkabel, lalu ketuk “Sambungkan perangkat dengan kode penyambungan”. Kode dibaca otomatis, atau ketik di sini.</string>
+    <string name="pairing_manual_title">Ketik kode penyambungan di sini</string>
+    <string name="pairing_manual_text">Buka Proses debug nirkabel dan ketuk “Sambungkan perangkat dengan kode penyambungan”. Biarkan dialog itu terbuka, tarik notifikasi ini, lalu ketik 6 digitnya.</string>
+    <string name="pairing_problem_wrong_code">Kode itu tidak diterima. Buka lagi dialog penyambungan untuk mendapat kode baru.</string>
+    <string name="pairing_problem_not_found">Dialog penyambungan tidak ditemukan. Biarkan terbuka saat Anda memasukkan kode.</string>
+    <string name="pairing_problem_other">Penyambungan gagal. Coba lagi.</string>
+    <string name="pairing_problem_format">Kode harus 6 digit.</string>
+    <string name="pairing_reply">Masukkan kode</string>
+    <string name="pairing_reply_hint">6 digit</string>
+    <string name="pairing_cancel">Batal</string>
+    <string name="pairing_working_title">Menghubungkan…</string>
+    <string name="pairing_working_text">Menyambungkan ke ponsel ini. Perlu beberapa detik.</string>
+    <string name="pairing_success_title">Terhubung</string>
+    <string name="pairing_success_text">Ketuk untuk membuka SACA.</string>
+    <string name="pairing_failed_title">Tidak dapat terhubung</string>
+    <string name="pairing_failed_text">Ketuk untuk membuka SACA dan coba lagi.</string>
+</resources>

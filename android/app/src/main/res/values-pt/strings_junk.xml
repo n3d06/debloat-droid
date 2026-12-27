@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="junk_fb">Serviço da Meta que instala e atualiza os apps dela em segundo plano. O app do Facebook continua funcionando.</string>
+    <string name="junk_netflix">Ativa ofertas da Netflix que vieram com o celular.</string>
+    <string name="junk_installer">Instala ou sugere apps patrocinados por conta própria.</string>
+    <string name="junk_ads">Mostra anúncios e sugestões patrocinadas nos apps do fabricante.</string>
+    <string name="junk_telemetry">Coleta dados de uso e envia ao fabricante ou a parceiros.</string>
+    <string name="junk_personal">Aprende seus hábitos para personalizar anúncios e sugestões. As sugestões da Samsung podem parar.</string>
+    <string name="junk_lockscreen">Coloca imagens, notícias e promoções na tela de bloqueio.</string>
+    <string name="junk_feedback">Envia relatórios de erros e comentários à Xiaomi.</string>
+    <string name="junk_yellowpage">Lista de números de empresas. Alguns nomes podem deixar de aparecer nas chamadas.</string>
+    <string name="junk_quickapps">Executa miniapps sem instalar, muitas vezes abertos por anúncios.</string>
+    <string name="junk_browser">Navegador do fabricante, com notícias e anúncios. Instale outro navegador antes.</string>
+    <string name="junk_feed">Página de notícias e widgets ao lado da tela inicial.</string>
+    <string name="junk_games">Portal de jogos com anúncios e promoções.</string>
+    <string name="junk_store">Loja de apps do fabricante, costuma enviar promoções. Alguns apps dela podem parar de atualizar.</string>
+    <string name="junk_video">Player de vídeo da Xiaomi, com anúncios. Instale outro player antes.</string>
+    <string name="junk_shop">App de loja e comunidade do fabricante.</string>
+    <string name="junk_tips">Dicas de uso do celular, com notificações.</string>
+    <string name="junk_ar">Figurinhas e emojis de RA. Esses modos da câmera deixarão de existir.</string>
+    <string name="junk_bixby">Assistente Bixby. Os comandos de voz e a tecla Bixby vão parar de funcionar.</string>
+    <string name="junk_kids">Instala o Samsung Kids. Mantenha se uma criança usa este celular.</string>
+    <string name="junk_assistant">Assistente de voz do fabricante, com anúncios.</string>
+</resources>

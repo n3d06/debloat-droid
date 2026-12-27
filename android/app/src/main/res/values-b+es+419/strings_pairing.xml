@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pairing_auto_text">Abre Depuración inalámbrica y toca “Vincular dispositivo con un código de vinculación”. El código se lee solo, o puedes escribirlo aquí.</string>
+    <string name="pairing_manual_text">Abre Depuración inalámbrica y toca “Vincular dispositivo con un código de vinculación”. Deja abierto ese cuadro, baja esta notificación y escribe los 6 dígitos.</string>
+</resources>

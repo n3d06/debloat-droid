@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pairing_channel">Сопряжение</string>
+    <string name="pairing_auto_title">SACA ждёт код</string>
+    <string name="pairing_auto_text">Откройте «Отладка по Wi-Fi» и нажмите «Подключить устройство с помощью кода подключения». Код прочитается автоматически, или введите его здесь.</string>
+    <string name="pairing_manual_title">Введите код подключения здесь</string>
+    <string name="pairing_manual_text">Откройте «Отладка по Wi-Fi» и нажмите «Подключить устройство с помощью кода подключения». Не закрывая окно, опустите шторку и введите 6 цифр в этом уведомлении.</string>
+    <string name="pairing_problem_wrong_code">Код не принят. Откройте окно с кодом ещё раз, чтобы получить новый.</string>
+    <string name="pairing_problem_not_found">Окно с кодом не найдено. Не закрывайте его, пока вводите код.</string>
+    <string name="pairing_problem_other">Сопряжение не удалось. Повторите попытку.</string>
+    <string name="pairing_problem_format">В коде должно быть 6 цифр.</string>
+    <string name="pairing_reply">Ввести код</string>
+    <string name="pairing_reply_hint">6 цифр</string>
+    <string name="pairing_cancel">Отмена</string>
+    <string name="pairing_working_title">Подключение…</string>
+    <string name="pairing_working_text">Сопряжение с этим телефоном. Это займёт несколько секунд.</string>
+    <string name="pairing_success_title">Подключено</string>
+    <string name="pairing_success_text">Нажмите, чтобы открыть SACA.</string>
+    <string name="pairing_failed_title">Не удалось подключиться</string>
+    <string name="pairing_failed_text">Нажмите, чтобы открыть SACA и повторить попытку.</string>
+</resources>

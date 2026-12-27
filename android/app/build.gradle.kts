@@ -12,8 +12,8 @@ android {
         applicationId = "io.github.n3d06.saca"
         minSdk = 30 // Wireless debugging with pairing codes starts at Android 11
         targetSdk = 36
-        versionCode = 13
-        versionName = "0.5.6"
+        versionCode = 14
+        versionName = "0.6.0"
         ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") } // phones only, halves the APK
     }
     buildTypes {
@@ -25,6 +25,7 @@ android {
             signingConfig = signingConfigs.getByName("debug")
         }
     }
+    androidResources { generateLocaleConfig = true } // per-app language in Settings, Android 13+
     buildFeatures { compose = true }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17

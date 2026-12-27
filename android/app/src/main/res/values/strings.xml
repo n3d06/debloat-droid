@@ -55,7 +55,7 @@
     <string name="list_empty_junk">No known junk apps found.</string>
     <string name="list_junk_note">Checked against several community lists. Read the note under each app before removing.</string>
     <string name="list_tab_system">System apps</string>
-    <string name="list_tab_removed">Removed or disabled</string>
+    <string name="list_tab_removed">Removed, off</string>
     <string name="list_search">Search: %1$s</string>
     <string name="list_filter">Filter apps</string>
     <string name="list_search_clear">Clear search</string>
@@ -82,7 +82,7 @@
     <string name="confirm_remove_title">Remove these apps? (%1$d)</string>
     <string name="confirm_restore_title">Restore these apps? (%1$d)</string>
     <string name="confirm_user_note">Apps you installed lose their data. To get them back you must install them again.</string>
-    <string name="confirm_system_note">System apps can be restored later from the “Removed or disabled” filter, but their data may be lost.</string>
+    <string name="confirm_system_note">System apps can be restored later from the “Removed, off” filter, but their data may be lost.</string>
     <string name="confirm_restore_note">These apps will be installed or turned on again. Data that was deleted does not come back.</string>
     <string name="confirm_critical_title">Critical apps (%1$d)</string>
     <string name="confirm_critical_body">Removing or disabling these can stop calls, networking or the screen from working, or keep the phone from starting. You may need a factory reset to recover.</string>
@@ -115,7 +115,7 @@
     <string name="action_disable">Disable</string>
     <string name="action_back">Back</string>
     <string name="confirm_disable_title">Disable these apps? (%1$d)</string>
-    <string name="confirm_disable_note">The apps disappear and stop running, but keep their data. Turn them on again from the “Removed or disabled” filter.</string>
+    <string name="confirm_disable_note">The apps disappear and stop running, but keep their data. Turn them on again from the “Removed, off” filter.</string>
     <string name="run_disabling">Disabling apps…</string>
     <string name="run_count_disabled_ok">Disabled: %1$d</string>
     <string name="history_title">History</string>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="junk_fb">Meta 的服务，在后台安装和更新其应用。卸载后 Facebook 应用仍可使用。</string>
+    <string name="junk_netflix">激活手机附带的 Netflix 优惠。</string>
+    <string name="junk_installer">自行安装或推荐赞助应用。</string>
+    <string name="junk_ads">在手机厂商的应用中显示广告和赞助推荐。</string>
+    <string name="junk_telemetry">收集使用数据并发送给手机厂商或其合作伙伴。</string>
+    <string name="junk_personal">学习您的习惯，用于个性化广告和建议。三星的建议可能不再显示。</string>
+    <string name="junk_lockscreen">在锁屏上显示图片、新闻和推广内容。</string>
+    <string name="junk_feedback">向小米发送错误报告和反馈。</string>
+    <string name="junk_yellowpage">商家号码黄页。部分来电名称可能不再显示。</string>
+    <string name="junk_quickapps">无需安装即可运行小程序，常由广告打开。</string>
+    <string name="junk_browser">手机厂商的浏览器，含新闻和广告。请先安装其他浏览器。</string>
+    <string name="junk_feed">主屏幕旁边的新闻和小部件页面。</string>
+    <string name="junk_games">含广告和推广的游戏中心。</string>
+    <string name="junk_store">手机厂商的应用商店，经常推送推广信息。部分厂商应用可能停止更新。</string>
+    <string name="junk_video">小米的视频播放器，含广告。请先安装其他播放器。</string>
+    <string name="junk_shop">手机厂商的商城和社区应用。</string>
+    <string name="junk_tips">手机使用技巧，会发送通知。</string>
+    <string name="junk_ar">AR 贴纸和表情。相机中的这些模式将消失。</string>
+    <string name="junk_bixby">Bixby 助手。语音指令和 Bixby 按键将无法使用。</string>
+    <string name="junk_kids">用于安装 Samsung Kids。如果有孩子使用这部手机，请保留。</string>
+    <string name="junk_assistant">手机厂商的语音助手，含广告。</string>
+</resources>
