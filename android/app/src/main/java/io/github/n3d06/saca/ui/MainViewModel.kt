@@ -235,7 +235,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         try {
             adb.connect()
             // An old pairing failure must not reappear when the connection drops later.
-            if (PairingStatus.state.value is PairingState.Failed) PairingStatus.state.value = PairingState.Idle
+            dismissPairingError()
             prefs.edit { putBoolean(KEY_CONNECTED, true) }
             _ui.update {
                 it.copy(
@@ -270,6 +270,10 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         manualPairing = manual
         connectJob?.cancel()
         _ui.update { it.copy(checking = false, notificationsNeeded = false) }
+    }
+
+    fun dismissPairingError() {
+        if (PairingStatus.state.value is PairingState.Failed) PairingStatus.state.value = PairingState.Idle
     }
 
     fun onNotificationsNeeded() = _ui.update { it.copy(notificationsNeeded = true) }

@@ -99,6 +99,10 @@ class MainActivity : ComponentActivity() {
                     Phase.LIST -> if (state.showHistory) Screen.HISTORY else Screen.LIST
                 }
                 val saved = rememberSaveableStateHolder()
+                // Connecting ends pairing, so the next lost connection starts on the short page again.
+                LaunchedEffect(screen) {
+                    if (screen != Screen.CONNECT) saved.removeState(Screen.CONNECT)
+                }
                 Crossfade(screen, animationSpec = tween(250), label = "screen") { shown -> saved.SaveableStateProvider(shown) { when (shown) {
                     Screen.LOADING -> LoadingScreen(
                         if (state.phase == Phase.CONNECTING) R.string.connect_connecting else R.string.connect_loading_apps,
@@ -111,6 +115,7 @@ class MainActivity : ComponentActivity() {
                             pair = ::startPairing,
                             retry = { viewModel.connect() },
                             cancelPairing = { PairingService.stop(this) },
+                            dismissPairingError = viewModel::dismissPairingError,
                             openDeveloperSettings = ::openDeveloperSettings,
                             openAboutPhone = {
                                 openFirst(Intent(Settings.ACTION_DEVICE_INFO_SETTINGS), Intent(Settings.ACTION_SETTINGS))

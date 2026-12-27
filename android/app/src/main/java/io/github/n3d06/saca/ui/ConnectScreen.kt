@@ -1,5 +1,6 @@
 package io.github.n3d06.saca.ui
 
+import androidx.activity.compose.BackHandler
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -53,6 +54,7 @@ class ConnectActions(
     val pair: (manual: Boolean) -> Unit,
     val retry: () -> Unit,
     val cancelPairing: () -> Unit,
+    val dismissPairingError: () -> Unit,
     val openDeveloperSettings: () -> Unit,
     val openAboutPhone: () -> Unit,
     val openWifi: () -> Unit,
@@ -64,6 +66,15 @@ fun ConnectScreen(state: UiState, pairing: PairingState, actions: ConnectActions
     var pairAgain by rememberSaveable { mutableStateOf(false) }
     val known = state.connectedBefore && state.error != AdbError.NOT_PAIRED
     val pairingShown = pairing.isActive || pairing is PairingState.Failed || pairAgain || !known
+
+    // Back leads to the short reconnect page, when there is one. Otherwise it leaves the app as usual.
+    BackHandler(enabled = pairing.isActive || (known && pairingShown)) {
+        if (pairing.isActive) actions.cancelPairing()
+        if (known) {
+            pairAgain = false
+            actions.dismissPairingError()
+        }
+    }
 
     if (pairingShown) {
         PairingContent(state, pairing, actions)

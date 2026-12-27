@@ -12,8 +12,8 @@ android {
         applicationId = "io.github.n3d06.saca"
         minSdk = 30 // Wireless debugging with pairing codes starts at Android 11
         targetSdk = 36
-        versionCode = 10
-        versionName = "0.5.3"
+        versionCode = 11
+        versionName = "0.5.4"
         ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") } // phones only, halves the APK
     }
     buildTypes {
