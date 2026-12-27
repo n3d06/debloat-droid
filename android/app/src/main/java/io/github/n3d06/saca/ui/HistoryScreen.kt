@@ -36,7 +36,7 @@ import io.github.n3d06.saca.data.HistoryBatch
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun HistoryScreen(state: UiState, onUndo: (HistoryBatch) -> Unit, onReconnect: () -> Unit, onBack: () -> Unit) {
+fun HistoryScreen(state: UiState, onUndo: (HistoryBatch) -> Unit, onBack: () -> Unit) {
     BackHandler(onBack = onBack)
     Scaffold(
         contentWindowInsets = WindowInsets.safeDrawing,
@@ -58,7 +58,6 @@ fun HistoryScreen(state: UiState, onUndo: (HistoryBatch) -> Unit, onReconnect: (
             ),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            if (state.linkLost) item { LinkLostBanner(state, onReconnect) }
             if (state.history.isEmpty()) {
                 item {
                     Text(
@@ -119,7 +118,7 @@ private fun BatchCard(batch: HistoryBatch, state: UiState, onUndo: (HistoryBatch
                 if (undoable > 0) {
                     FilledTonalButton(
                         onClick = { onUndo(batch) },
-                        enabled = state.run == null && !state.linkLost,
+                        enabled = state.run == null,
                         modifier = Modifier.heightIn(min = 48.dp),
                     ) { Text(stringResource(R.string.history_undo, undoable)) }
                 }

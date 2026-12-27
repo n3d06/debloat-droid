@@ -87,7 +87,8 @@ private fun ReconnectContent(state: UiState, actions: ConnectActions, onPairAgai
         },
     ) {
         Title(title)
-        Text(stringResource(body), style = MaterialTheme.typography.bodyLarge)
+        // The Wi-Fi notice below already says what to do.
+        if (state.wifi) Text(stringResource(body), style = MaterialTheme.typography.bodyLarge)
         if (state.checking) StatusCard(R.string.connect_checking, null, busy = true)
         EnvironmentNotices(state, actions)
         TextButton(onClick = onPairAgain, modifier = Modifier.heightIn(min = 48.dp)) {

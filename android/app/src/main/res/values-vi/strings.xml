@@ -22,7 +22,7 @@
     <string name="connect_dev_body">Mở Giới thiệu điện thoại và bấm Số bản dựng 7 lần (Samsung ghi là Số hiệu bản tạo; một số máy để trong Thông tin phần mềm; với Xiaomi, bấm vào phiên bản OS hoặc MIUI). Sau đó quay lại đây.</string>
     <string name="connect_dev_button">Mở Giới thiệu điện thoại</string>
     <string name="connect_wifi_title">Hãy kết nối Wi-Fi trước</string>
-    <string name="connect_wifi_body">Gỡ lỗi không dây chỉ chạy khi điện thoại đang dùng Wi-Fi. Mạng đó không cần có internet.</string>
+    <string name="connect_wifi_body">Gỡ lỗi không dây chỉ chạy khi có Wi-Fi.</string>
     <string name="connect_wifi_button">Mở cài đặt Wi-Fi</string>
     <string name="connect_notif_title">Thông báo đang tắt</string>
     <string name="connect_notif_body">Khi không ghi màn hình, bạn nhập mã trong thông báo. Hãy cho phép SACA gửi thông báo rồi thử lại.</string>
@@ -30,9 +30,9 @@
     <string name="connect_manual_toast">Nhập mã 6 số trong thông báo của SACA.</string>
     <string name="connect_settings_failed">Không mở được màn hình này. Bạn hãy tự mở Cài đặt.</string>
     <string name="connect_off_title">Gỡ lỗi không dây đang tắt</string>
-    <string name="connect_off_body">Android thường tắt mục này (có máy ghi là “Gỡ lỗi qua Wi-Fi”) sau khi khởi động lại máy hoặc đổi Wi-Fi. Hãy bật lại rồi quay về đây. Bạn không cần ghép nối lại.</string>
+    <string name="connect_off_body">Bật lại mục này rồi quay về đây.</string>
     <string name="connect_lost_title">Mất kết nối</string>
-    <string name="connect_lost_body">Kết nối với điện thoại bị ngắt. Kiểm tra Wi-Fi và Gỡ lỗi không dây đang bật, rồi thử lại.</string>
+    <string name="connect_lost_body">Kiểm tra Gỡ lỗi không dây đang bật.</string>
     <string name="connect_unknown_title">Không kết nối được</string>
     <string name="connect_unknown_body">Đã có lỗi xảy ra. Hãy tắt rồi bật lại Gỡ lỗi không dây và thử lại.</string>
     <string name="connect_not_paired_title">Cần ghép nối</string>
@@ -136,7 +136,4 @@
     <string name="usage_body">Để hiện dung lượng và lần dùng cuối của từng app, SACA cần quyền truy cập dữ liệu sử dụng. SACA sẽ tự bật quyền này qua kết nối hiện tại. Dữ liệu chỉ nằm trên máy, và bạn có thể tắt quyền trong Cài đặt bất cứ lúc nào.</string>
     <string name="usage_allow">Cho phép</string>
     <string name="usage_failed">Máy không cho tự bật. Hãy bật quyền cho SACA tại đây.</string>
-    <string name="link_lost_wifi">Đã ngắt kết nối vì không có Wi-Fi. Bật lại Wi-Fi và Gỡ lỗi không dây để tiếp tục.</string>
-    <string name="link_lost_checking">Đã ngắt kết nối. Đang thử kết nối lại…</string>
-    <string name="link_lost_debugging">Đã ngắt kết nối. Kiểm tra Gỡ lỗi không dây còn bật không.</string>
 </resources>

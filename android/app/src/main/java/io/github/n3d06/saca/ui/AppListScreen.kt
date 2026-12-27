@@ -59,7 +59,6 @@ import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TriStateCheckbox
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -86,11 +85,9 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.toggleableState
@@ -120,7 +117,8 @@ fun AppListScreen(
     val targets = remember(state.apps, state.selected, state.tab) {
         actionTargets(state.apps, state.selected, state.tab)
     }
-    var confirming by rememberSaveable { mutableStateOf<RunMode?>(null) }
+    // Not saved: it must not pop up again when the list returns after a lost connection.
+    var confirming by remember { mutableStateOf<RunMode?>(null) }
 
     BackHandler(enabled = query.isNotEmpty() || state.selected.isNotEmpty()) {
         if (query.isNotEmpty()) viewModel.query = "" else viewModel.clearSelection()
@@ -184,7 +182,7 @@ fun AppListScreen(
                     count = targets.size,
                     hidden = targets.size - shown.count { it.packageName in state.selected },
                     restoring = state.tab.restores,
-                    enabled = state.run == null && !state.linkLost,
+                    enabled = state.run == null,
                     onClear = viewModel::clearSelection,
                     onAction = { confirming = it },
                 )
@@ -199,51 +197,53 @@ fun AppListScreen(
                 end = padding.calculateEndPadding(direction),
             ),
         ) {
-            if (state.refreshing) {
-                val refreshing = stringResource(R.string.list_refreshing)
-                LinearProgressIndicator(
-                    Modifier.fillMaxWidth().semantics { contentDescription = refreshing },
-                )
-            }
-            if (state.linkLost) LinkLostBanner(state, onReconnect = { viewModel.connect() })
             if (fixedHeader) header()
             // The list scrolls behind the navigation bar.
-            LazyColumn(
-                Modifier.fillMaxWidth().weight(1f).fadingTop(),
-                state = listState,
-                contentPadding = PaddingValues(top = 4.dp, bottom = padding.calculateBottomPadding()),
-            ) {
-                if (!fixedHeader) item(key = "header") { header() }
-                if (shown.isEmpty()) {
-                    item(key = "empty") {
-                        Text(
-                            stringResource(emptyMessage(state.tab, query)),
-                            style = MaterialTheme.typography.bodyLarge,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.padding(24.dp),
-                        )
+            Box(Modifier.fillMaxWidth().weight(1f)) {
+                LazyColumn(
+                    Modifier.fillMaxSize().fadingTop(),
+                    state = listState,
+                    contentPadding = PaddingValues(top = 4.dp, bottom = padding.calculateBottomPadding()),
+                ) {
+                    if (!fixedHeader) item(key = "header") { header() }
+                    if (shown.isEmpty()) {
+                        item(key = "empty") {
+                            Text(
+                                stringResource(emptyMessage(state.tab, query)),
+                                style = MaterialTheme.typography.bodyLarge,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.padding(24.dp),
+                            )
+                        }
+                    }
+                    if (state.tab == AppTab.JUNK && shown.isNotEmpty()) {
+                        item(key = "junk-note") {
+                            Text(
+                                stringResource(R.string.list_junk_note),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
+                            )
+                        }
+                    }
+                    items(shown, key = { "app:${it.packageName}" }, contentType = { "app" }) { app ->
+                        AppRow(
+                            app = app,
+                            selected = app.packageName in state.selected,
+                            detail = state.stats[app.packageName]?.let { detail(it, state.sort) },
+                            explainJunk = state.tab == AppTab.JUNK,
+                        ) {
+                            leaveSearch()
+                            viewModel.toggleApp(app.packageName)
+                        }
                     }
                 }
-                if (state.tab == AppTab.JUNK && shown.isNotEmpty()) {
-                    item(key = "junk-note") {
-                        Text(
-                            stringResource(R.string.list_junk_note),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
-                        )
-                    }
-                }
-                items(shown, key = { "app:${it.packageName}" }, contentType = { "app" }) { app ->
-                    AppRow(
-                        app = app,
-                        selected = app.packageName in state.selected,
-                        detail = state.stats[app.packageName]?.let { detail(it, state.sort) },
-                        explainJunk = state.tab == AppTab.JUNK,
-                    ) {
-                        leaveSearch()
-                        viewModel.toggleApp(app.packageName)
-                    }
+                // Drawn over the gap above the first row, so nothing moves.
+                if (state.refreshing) {
+                    val refreshing = stringResource(R.string.list_refreshing)
+                    LinearProgressIndicator(
+                        Modifier.fillMaxWidth().padding(horizontal = 16.dp).semantics { contentDescription = refreshing },
+                    )
                 }
             }
         }
@@ -645,40 +645,6 @@ private fun SelectionBar(
                     colors = ButtonDefaults.buttonColors(containerColor = colors.error, contentColor = colors.onError),
                 ) { Text(stringResource(R.string.action_remove)) }
             }
-        }
-    }
-}
-
-/** Says why nothing can be changed now, while the list stays usable for reading. */
-@Composable
-fun LinkLostBanner(state: UiState, onReconnect: () -> Unit) {
-    val colors = MaterialTheme.colorScheme
-    Surface(
-        color = colors.errorContainer,
-        contentColor = colors.onErrorContainer,
-        shape = MaterialTheme.shapes.large,
-        modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp),
-    ) {
-        Row(
-            Modifier.padding(start = 16.dp, end = 4.dp, top = 4.dp, bottom = 4.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Text(
-                stringResource(
-                    when {
-                        !state.wifi -> R.string.link_lost_wifi
-                        state.checking -> R.string.link_lost_checking
-                        else -> R.string.link_lost_debugging
-                    },
-                ),
-                style = MaterialTheme.typography.bodyMedium,
-                modifier = Modifier.weight(1f).semantics { liveRegion = LiveRegionMode.Polite },
-            )
-            TextButton(
-                onClick = onReconnect,
-                colors = ButtonDefaults.textButtonColors(contentColor = colors.onErrorContainer),
-                modifier = Modifier.heightIn(min = 48.dp),
-            ) { Text(stringResource(R.string.run_reconnect)) }
         }
     }
 }

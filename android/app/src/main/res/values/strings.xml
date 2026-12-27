@@ -23,7 +23,7 @@
     <string name="connect_dev_body">Open About phone and tap Build number 7 times (on some phones it is under Software information; on Xiaomi, tap the OS or MIUI version). Then come back here.</string>
     <string name="connect_dev_button">Open About phone</string>
     <string name="connect_wifi_title">Connect to Wi-Fi first</string>
-    <string name="connect_wifi_body">Wireless debugging only works while the phone is on Wi-Fi. The network does not need internet access.</string>
+    <string name="connect_wifi_body">Wireless debugging only works on Wi-Fi.</string>
     <string name="connect_wifi_button">Open Wi-Fi settings</string>
     <string name="connect_notif_title">Notifications are off</string>
     <string name="connect_notif_body">Without screen capture, you type the code in a notification. Allow notifications for SACA, then try again.</string>
@@ -31,9 +31,9 @@
     <string name="connect_manual_toast">Type the 6-digit code in the SACA notification.</string>
     <string name="connect_settings_failed">Could not open this screen. Please open Settings yourself.</string>
     <string name="connect_off_title">Wireless debugging is off</string>
-    <string name="connect_off_body">Android usually turns it off after a restart or a Wi-Fi change. Turn it on again, then come back. You do not need to pair again.</string>
+    <string name="connect_off_body">Turn it on again, then come back here.</string>
     <string name="connect_lost_title">Connection lost</string>
-    <string name="connect_lost_body">The connection to the phone was interrupted. Check that Wi-Fi and Wireless debugging are on, then try again.</string>
+    <string name="connect_lost_body">Check that Wireless debugging is on.</string>
     <string name="connect_unknown_title">Could not connect</string>
     <string name="connect_unknown_body">Something went wrong. Turn Wireless debugging off and on, then try again.</string>
     <string name="connect_not_paired_title">Pairing needed</string>
@@ -137,7 +137,4 @@
     <string name="usage_body">To show app sizes and when each app was last used, SACA needs Android’s usage access. SACA turns it on over the current connection. The data stays on this phone, and you can turn it off in Settings at any time.</string>
     <string name="usage_allow">Allow</string>
     <string name="usage_failed">The phone did not allow this. Turn on usage access for SACA here.</string>
-    <string name="link_lost_wifi">Disconnected: Wi-Fi is off. Turn on Wi-Fi and Wireless debugging to continue.</string>
-    <string name="link_lost_checking">Disconnected. Trying to reconnect…</string>
-    <string name="link_lost_debugging">Disconnected. Check that Wireless debugging is on.</string>
 </resources>

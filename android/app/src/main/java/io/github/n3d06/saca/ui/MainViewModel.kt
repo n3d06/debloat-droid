@@ -58,8 +58,6 @@ data class UiState(
     /** Retrying in the background while the connect screen stays usable. */
     val checking: Boolean = false,
     val refreshing: Boolean = false,
-    /** The list is still shown, but nothing can be changed until the connection is back. */
-    val linkLost: Boolean = false,
     val wifi: Boolean = true,
     val developerOptions: Boolean = true,
     val notificationsNeeded: Boolean = false,
@@ -139,11 +137,10 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         )
         viewModelScope.launch {
             adb.state.collect { state ->
-                when (state) {
-                    AdbState.CONNECTED -> _ui.update { it.copy(linkLost = false) }
-                    AdbState.DISCONNECTED -> _ui.update { it.copy(linkLost = it.phase == Phase.LIST) }
-                    AdbState.CONNECTING -> Unit
-                }
+                if (state != AdbState.DISCONNECTED || _ui.value.phase != Phase.LIST) return@collect
+                // A refresh or a run in progress reports the failure itself.
+                if (mayReconnect()) leaveList()
+                linkEvents.trySend(Unit)
             }
         }
         viewModelScope.launch {
@@ -195,10 +192,22 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
             } catch (_: AdbException) {
                 false
             }
-            // Without Wi-Fi there is no wireless debugging to find.
-            if (alive || !_ui.value.wifi || !mayReconnect()) return
+            if (alive || !mayReconnect()) return
+            leaveList()
         }
-        connect(quiet = true)
+        // Without Wi-Fi there is no wireless debugging to find.
+        if (_ui.value.wifi) connect(quiet = true)
+    }
+
+    /** Back to the connect screen. The selection stays for when the connection is back. */
+    private fun leaveList() = _ui.update {
+        if (it.phase != Phase.LIST) return@update it
+        it.copy(
+            phase = Phase.NOT_CONNECTED,
+            error = AdbError.CONNECTION_LOST,
+            showHistory = false,
+            sortAwaitingAccess = null,
+        )
     }
 
     private fun mayReconnect(): Boolean {
@@ -213,7 +222,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         _ui.update {
             if (quiet) it.copy(checking = true) else it.copy(phase = Phase.CONNECTING, checking = false)
         }
-        connectJob = viewModelScope.launch { connectAndLoad(quiet) }
+        connectJob = viewModelScope.launch { connectAndLoad() }
     }
 
     fun refresh() {
@@ -222,7 +231,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         connectJob = viewModelScope.launch { connectAndLoad() }
     }
 
-    private suspend fun connectAndLoad(quiet: Boolean = false) {
+    private suspend fun connectAndLoad() {
         try {
             adb.connect()
             // An old pairing failure must not reappear when the connection drops later.
@@ -244,7 +253,6 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                     error = null,
                     checking = false,
                     refreshing = false,
-                    linkLost = adb.state.value == AdbState.DISCONNECTED,
                     apps = apps,
                     selected = it.selected intersect names,
                 )
@@ -252,9 +260,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
             loadStats()
         } catch (e: AdbException) {
             _ui.update {
-                // A failed background attempt must not take the list away.
-                val phase = if (quiet && it.phase == Phase.LIST) Phase.LIST else Phase.NOT_CONNECTED
-                it.copy(phase = phase, error = e.error, checking = false, refreshing = false)
+                it.copy(phase = Phase.NOT_CONNECTED, error = e.error, checking = false, refreshing = false)
             }
         }
     }
@@ -416,7 +422,10 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         val run = _ui.value.run ?: return
         if (!run.finished) return
         _ui.update { it.copy(run = null) }
-        if (run.connectionLost) connect()
+        if (run.connectionLost) {
+            leaveList()
+            linkEvents.trySend(Unit)
+        }
     }
 
     private fun updateRun(change: (RunState) -> RunState) = _ui.update { it.copy(run = it.run?.let(change)) }
