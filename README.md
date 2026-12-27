@@ -1,70 +1,40 @@
 # SACA - System ADB Cleaner Assistant
 
-> An interactive web application to manage, list, and uninstall Android applications/packages via ADB directly in the browser using WebUSB.
+An Android app that removes, disables and restores apps, including preinstalled ones, directly on the phone. It connects to the phone's own **Wireless debugging**, so it needs no computer, root, Shizuku or accessibility permission.
 
 Developed by **3ky4r0**.
 
----
+> **Early version.** It has been tried on very few phones. Back up your data first, and do not remove packages you do not recognise.
 
-## ✨ Features
+## Features
 
-- 🔌 **WebUSB Connection**: Connect directly to your Android device from any Chromium-based browser (Chrome, Edge, Brave, Opera) without needing manual ADB command-line setups.
-- 📦 **Package Management**:
-  - Distinguishes between **System Apps** and **User Apps**.
-  - Search packages by package name in real-time.
-  - Multi-select packages with batch uninstall capabilities.
-  - Safety warnings for system critical packages (highlighted in the confirmation dialog).
-- 💾 **Export List**: Export package lists to JSON for backup or auditing.
-- ⚡ **Lightweight & Fast**: Built with Next.js and optimized for static export.
+- **Pairs by itself**: reads the 6-digit pairing code from the screen, on the device. You can also type it in the notification.
+- **Remove, disable or restore** several apps at once, with a separate warning for critical ones.
+- **Junk apps**: suggestions with a short explanation and a safety label.
+- **History** with undo, and a **backup** of the removed list to apply after a reset or on another phone.
+- **Search, filter and sort** by name, size or last use.
+- **Languages**: English, Vietnamese, Spanish, Portuguese (Brazil), Indonesian, Hindi, Russian and Simplified Chinese.
 
----
+## Requirements
 
-## 🚀 Getting Started
+- Android 11 or later, connected to Wi-Fi
+- Developer options turned on
 
-### Prerequisites
+## Install and build
 
-1. A **desktop or laptop** with a Chromium-based browser supporting WebUSB (Google Chrome, Microsoft Edge, Brave, etc.). Phones and tablets are not supported.
-2. Enable **USB Debugging** on your Android device (Settings > Developer Options > USB Debugging).
-3. Connect your Android phone to your computer using a USB cable.
+See [android/README.md](android/README.md) (in Vietnamese) for installation, permissions, risks and recovery.
 
-### Local Development
+To build it yourself you need JDK 21 and the Android SDK (API 36):
 
 ```bash
-# Install dependencies
-npm install
-
-# Start development server
-npm run dev
+cd android
+./gradlew testDebugUnitTest assembleRelease
 ```
 
-Open [http://localhost:3000](http://localhost:3000) to use the app.
+## Translations
 
----
+Texts are in `android/app/src/main/res/values*/`. Translations other than English and Vietnamese have not been reviewed by native speakers; corrections are welcome.
 
-## 📱 Android App (prototype)
+## License
 
-An Android 11+ app that removes and restores apps directly on the phone through Wireless debugging, with no computer needed. It has not been tested on real devices yet. See [android/README.md](android/README.md) (in Vietnamese).
-
----
-
-## 🌐 Deployment (Cloudflare Pages)
-
-This project is configured for static export (`output: 'export'`), producing pure static files in the `out/` directory.
-
-### Build
-```bash
-npm run build
-```
-
-### Deploy with Wrangler CLI
-```bash
-npx wrangler pages deploy out --project-name=saca
-```
-
-Or connect the repository `3ky4r0/saca` directly to **Cloudflare Pages** with build command `npm run build` and output directory `out`.
-
----
-
-## 📄 License
-
-This project is licensed under the [MIT License](LICENSE) - Copyright (c) 2026 **3ky4r0**.
+[MIT License](LICENSE) - Copyright (c) 2026 **3ky4r0**.
