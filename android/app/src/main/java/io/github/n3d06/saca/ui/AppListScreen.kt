@@ -2,6 +2,7 @@ package io.github.n3d06.saca.ui
 
 import androidx.activity.compose.BackHandler
 import androidx.annotation.StringRes
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -17,6 +18,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.isImeVisible
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
@@ -58,10 +60,13 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.focusTarget
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalConfiguration
-import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -78,6 +83,7 @@ import io.github.n3d06.saca.R
 import io.github.n3d06.saca.core.AppEntry
 import io.github.n3d06.saca.core.AppStatus
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun AppListScreen(state: UiState, viewModel: MainViewModel) {
     val query = viewModel.query
@@ -92,6 +98,14 @@ fun AppListScreen(state: UiState, viewModel: MainViewModel) {
     }
 
     val listState = rememberLazyListState()
+    // A text field keeps focus until told otherwise, even with the keyboard closed. The screen takes
+    // it over, because Android may hand a merely cleared focus straight back to the only text field.
+    val screenFocus = remember { FocusRequester() }
+    val leaveSearch: () -> Unit = { screenFocus.requestFocus() }
+    val keyboardOpen = WindowInsets.isImeVisible
+    LaunchedEffect(keyboardOpen) { if (!keyboardOpen) leaveSearch() }
+    LaunchedEffect(listState.isScrollInProgress) { if (listState.isScrollInProgress) leaveSearch() }
+
     var shownTab by rememberSaveable { mutableStateOf(state.tab) }
     LaunchedEffect(state.tab) {
         if (shownTab != state.tab) {
@@ -109,6 +123,7 @@ fun AppListScreen(state: UiState, viewModel: MainViewModel) {
             onTab = viewModel::selectTab,
             onToggleAll = { viewModel.toggleAll(shown) },
             onRefresh = viewModel::refresh,
+            onLeaveSearch = leaveSearch,
         )
     }
     // On short windows or with large text, a fixed header would leave no room for the list.
@@ -116,7 +131,11 @@ fun AppListScreen(state: UiState, viewModel: MainViewModel) {
     val fixedHeader = configuration.screenHeightDp >= 560 * configuration.fontScale
 
     Scaffold(
-        modifier = Modifier.imePadding(),
+        modifier = Modifier
+            .imePadding()
+            .focusRequester(screenFocus)
+            .focusTarget()
+            .pointerInput(Unit) { detectTapGestures { leaveSearch() } },
         contentWindowInsets = WindowInsets.safeDrawing,
         bottomBar = {
             if (targets.isNotEmpty()) {
@@ -174,7 +193,10 @@ fun AppListScreen(state: UiState, viewModel: MainViewModel) {
                     }
                 }
                 items(shown, key = { "app:${it.packageName}" }) { app ->
-                    AppRow(app, app.packageName in state.selected) { viewModel.toggleApp(app.packageName) }
+                    AppRow(app, app.packageName in state.selected) {
+                        leaveSearch()
+                        viewModel.toggleApp(app.packageName)
+                    }
                 }
             }
         }
@@ -211,6 +233,7 @@ private fun ListHeader(
     onTab: (AppTab) -> Unit,
     onToggleAll: () -> Unit,
     onRefresh: () -> Unit,
+    onLeaveSearch: () -> Unit,
 ) {
     Row(Modifier.fillMaxWidth().padding(top = 4.dp), verticalAlignment = Alignment.CenterVertically) {
         SearchBar(
@@ -219,6 +242,7 @@ private fun ListHeader(
             onQuery = onQuery,
             onTab = onTab,
             onRefresh = onRefresh,
+            onLeave = onLeaveSearch,
             modifier = Modifier.weight(1f).padding(start = 12.dp),
         )
         val all = allSelected(state.selected, shown)
@@ -248,10 +272,10 @@ private fun SearchBar(
     onQuery: (String) -> Unit,
     onTab: (AppTab) -> Unit,
     onRefresh: () -> Unit,
+    onLeave: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val colors = MaterialTheme.colorScheme
-    val focus = LocalFocusManager.current
     val counts = remember(state.apps) { AppTab.entries.associateWith { state.apps.count(it::contains) } }
     // The hint doubles as the label of the current filter.
     val hint = stringResource(R.string.list_search, stringResource(state.tab.title(), counts.getValue(state.tab)))
@@ -269,7 +293,7 @@ private fun SearchBar(
                 textStyle = MaterialTheme.typography.bodyLarge.copy(color = colors.onSurface),
                 cursorBrush = SolidColor(colors.primary),
                 keyboardOptions = KeyboardOptions(autoCorrectEnabled = false, imeAction = ImeAction.Search),
-                keyboardActions = KeyboardActions(onSearch = { focus.clearFocus() }),
+                keyboardActions = KeyboardActions(onSearch = { onLeave() }),
                 decorationBox = { field ->
                     Box(contentAlignment = Alignment.CenterStart) {
                         if (query.isEmpty()) {
@@ -291,16 +315,27 @@ private fun SearchBar(
                     Icon(Icons.Filled.Clear, stringResource(R.string.list_search_clear))
                 }
             }
-            FilterMenu(state, counts, onTab, onRefresh)
+            FilterMenu(state, counts, onTab, onRefresh, onLeave)
         }
     }
 }
 
 @Composable
-private fun FilterMenu(state: UiState, counts: Map<AppTab, Int>, onTab: (AppTab) -> Unit, onRefresh: () -> Unit) {
+private fun FilterMenu(
+    state: UiState,
+    counts: Map<AppTab, Int>,
+    onTab: (AppTab) -> Unit,
+    onRefresh: () -> Unit,
+    onLeave: () -> Unit,
+) {
     var open by rememberSaveable { mutableStateOf(false) }
     Box {
-        IconButton(onClick = { open = true }) {
+        IconButton(
+            onClick = {
+                onLeave()
+                open = true
+            },
+        ) {
             Icon(
                 painterResource(R.drawable.ic_filter),
                 stringResource(R.string.list_filter),
