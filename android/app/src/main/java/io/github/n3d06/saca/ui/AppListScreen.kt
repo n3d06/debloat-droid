@@ -1,7 +1,13 @@
 package io.github.n3d06.saca.ui
 
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.content.Context
+import android.os.Build
+import android.widget.Toast
 import androidx.activity.compose.BackHandler
 import androidx.annotation.StringRes
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -26,7 +32,6 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
@@ -67,6 +72,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -75,6 +81,7 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.toggleableState
 import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
@@ -379,11 +386,18 @@ private fun AppTab.title(): Int = when (this) {
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun AppRow(app: AppEntry, selected: Boolean, onToggle: () -> Unit) {
+    val context = LocalContext.current
     val colors = MaterialTheme.colorScheme
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .toggleable(value = selected, role = Role.Checkbox, onValueChange = { onToggle() })
+            .combinedClickable(
+                role = Role.Checkbox,
+                onLongClickLabel = stringResource(R.string.list_copy_package),
+                onLongClick = { copyPackageName(context, app.packageName) },
+                onClick = onToggle,
+            )
+            .semantics { toggleableState = ToggleableState(selected) }
             .heightIn(min = 56.dp)
             .padding(horizontal = 16.dp, vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -413,6 +427,15 @@ private fun AppRow(app: AppEntry, selected: Boolean, onToggle: () -> Unit) {
             }
         }
         Checkbox(checked = selected, onCheckedChange = null)
+    }
+}
+
+private fun copyPackageName(context: Context, packageName: String) {
+    context.getSystemService(ClipboardManager::class.java)
+        .setPrimaryClip(ClipData.newPlainText(packageName, packageName))
+    // Android 13+ shows its own confirmation.
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
+        Toast.makeText(context, context.getString(R.string.list_copied, packageName), Toast.LENGTH_SHORT).show()
     }
 }
 

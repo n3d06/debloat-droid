@@ -66,6 +66,8 @@
     <string name="list_empty_user">Không có app nào do bạn cài.</string>
     <string name="list_empty_system">Không có app hệ thống nào.</string>
     <string name="list_empty_removed">Chưa có app nào bị gỡ hoặc tắt.</string>
+    <string name="list_copy_package">Sao chép tên gói</string>
+    <string name="list_copied">Đã sao chép %1$s</string>
     <string name="list_critical">Quan trọng</string>
     <string name="list_status_removed">Đã gỡ</string>
     <string name="list_status_disabled">Đã tắt</string>

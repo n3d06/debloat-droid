@@ -67,6 +67,8 @@
     <string name="list_empty_user">No user apps here.</string>
     <string name="list_empty_system">No system apps here.</string>
     <string name="list_empty_removed">Nothing has been removed or disabled.</string>
+    <string name="list_copy_package">Copy package name</string>
+    <string name="list_copied">Copied %1$s</string>
     <string name="list_critical">Critical</string>
     <string name="list_status_removed">Removed</string>
     <string name="list_status_disabled">Disabled</string>
