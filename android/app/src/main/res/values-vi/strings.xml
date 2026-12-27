@@ -72,7 +72,7 @@
     <string name="list_status_removed">Đã gỡ</string>
     <string name="list_status_disabled">Đã tắt</string>
     <string name="list_selected">Đã chọn %1$d</string>
-    <string name="list_hidden">%1$d app không hiện ở đây</string>
+    <string name="list_hidden">%1$d đang ẩn</string>
     <string name="list_clear_all">Bỏ chọn tất cả</string>
     <string name="action_remove">Gỡ</string>
     <string name="action_restore">Khôi phục</string>

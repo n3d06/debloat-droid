@@ -9,6 +9,12 @@ import android.text.format.Formatter
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
 import androidx.annotation.StringRes
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
@@ -18,6 +24,7 @@ import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.calculateEndPadding
@@ -30,6 +37,7 @@ import androidx.compose.foundation.layout.isImeVisible
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
@@ -42,14 +50,14 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Clear
+import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.MoreVert
+import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Search
-import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -59,6 +67,7 @@ import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TriStateCheckbox
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -79,6 +88,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.painter.Painter
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
@@ -177,15 +188,34 @@ fun AppListScreen(
             .pointerInput(Unit) { detectTapGestures { leaveSearch() } },
         contentWindowInsets = WindowInsets.safeDrawing,
         bottomBar = {
-            if (targets.isNotEmpty()) {
-                SelectionBar(
-                    count = targets.size,
-                    hidden = targets.size - shown.count { it.packageName in state.selected },
-                    restoring = state.tab.restores,
-                    enabled = state.run == null,
-                    onClear = viewModel::clearSelection,
-                    onAction = { confirming = it },
-                )
+            AnimatedContent(
+                targetState = if (targets.isEmpty()) {
+                    null
+                } else {
+                    Selection(
+                        count = targets.size,
+                        hidden = targets.size - shown.count { it.packageName in state.selected },
+                        restoring = state.tab.restores,
+                    )
+                },
+                // Slides only when the bar comes or goes, not when the count changes.
+                contentKey = { it != null },
+                transitionSpec = {
+                    (slideInVertically { it } + fadeIn()) togetherWith (slideOutVertically { it } + fadeOut())
+                },
+                contentAlignment = Alignment.BottomCenter,
+                label = "selection",
+            ) { selection ->
+                if (selection == null) {
+                    Spacer(Modifier.fillMaxWidth())
+                } else {
+                    SelectionBar(
+                        selection = selection,
+                        enabled = state.run == null && targets.isNotEmpty(),
+                        onClear = viewModel::clearSelection,
+                        onAction = { confirming = it },
+                    )
+                }
             }
         },
     ) { padding ->
@@ -596,55 +626,92 @@ private fun Tag(@StringRes text: Int, container: Color, content: Color) {
     }
 }
 
+private data class Selection(val count: Int, val hidden: Int, val restoring: Boolean)
+
+/** Floats above the list, shaped like the search bar. */
 @Composable
 private fun SelectionBar(
-    count: Int,
-    hidden: Int,
-    restoring: Boolean,
+    selection: Selection,
     enabled: Boolean,
     onClear: () -> Unit,
     onAction: (RunMode) -> Unit,
 ) {
     val colors = MaterialTheme.colorScheme
-    Surface(color = colors.surfaceContainerHigh) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .windowInsetsPadding(
-                    WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom),
-                )
-                .padding(start = 4.dp, end = 12.dp, top = 4.dp, bottom = 4.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(4.dp),
+    Box(
+        Modifier
+            .fillMaxWidth()
+            .windowInsetsPadding(
+                WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom),
+            )
+            .padding(horizontal = 12.dp, vertical = 8.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Surface(
+            shape = CircleShape,
+            color = colors.surfaceContainerHighest,
+            shadowElevation = 3.dp,
+            modifier = Modifier.widthIn(max = 480.dp),
         ) {
-            IconButton(onClick = onClear) {
-                Icon(Icons.Filled.Clear, stringResource(R.string.list_clear_all))
-            }
-            Column(Modifier.weight(1f)) {
-                Text(stringResource(R.string.list_selected, count), style = MaterialTheme.typography.titleMedium)
-                if (hidden > 0) {
-                    Text(stringResource(R.string.list_hidden, hidden), style = MaterialTheme.typography.bodySmall)
+            Row(
+                Modifier.fillMaxWidth().padding(4.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
+                IconButton(onClick = onClear) {
+                    Icon(Icons.Filled.Clear, stringResource(R.string.list_clear_all))
                 }
-            }
-            if (restoring) {
-                Button(
-                    onClick = { onAction(RunMode.RESTORE) },
-                    enabled = enabled,
-                    modifier = Modifier.heightIn(min = 48.dp),
-                ) { Text(stringResource(R.string.action_restore)) }
-            } else {
-                FilledTonalButton(
-                    onClick = { onAction(RunMode.DISABLE) },
-                    enabled = enabled,
-                    modifier = Modifier.heightIn(min = 48.dp),
-                ) { Text(stringResource(R.string.action_disable)) }
-                Button(
-                    onClick = { onAction(RunMode.REMOVE) },
-                    enabled = enabled,
-                    modifier = Modifier.heightIn(min = 48.dp).padding(start = 4.dp),
-                    colors = ButtonDefaults.buttonColors(containerColor = colors.error, contentColor = colors.onError),
-                ) { Text(stringResource(R.string.action_remove)) }
+                val description = stringResource(R.string.list_selected, selection.count)
+                Column(Modifier.weight(1f)) {
+                    Text(
+                        selection.count.toString(),
+                        style = MaterialTheme.typography.titleMedium,
+                        modifier = Modifier.semantics { contentDescription = description },
+                    )
+                    if (selection.hidden > 0) {
+                        Text(
+                            stringResource(R.string.list_hidden, selection.hidden),
+                            style = MaterialTheme.typography.labelSmall,
+                            color = colors.onSurfaceVariant,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
+                }
+                if (selection.restoring) {
+                    BarButton(
+                        R.string.action_restore, rememberVectorPainter(Icons.Filled.Refresh), enabled,
+                        colors.primary, colors.onPrimary,
+                    ) { onAction(RunMode.RESTORE) }
+                } else {
+                    BarButton(
+                        R.string.action_disable, painterResource(R.drawable.ic_disable), enabled,
+                        Color.Transparent, colors.onSurface,
+                    ) { onAction(RunMode.DISABLE) }
+                    BarButton(
+                        R.string.action_remove, rememberVectorPainter(Icons.Filled.Delete), enabled,
+                        colors.errorContainer, colors.onErrorContainer,
+                    ) { onAction(RunMode.REMOVE) }
+                }
             }
         }
     }
+}
+
+@Composable
+private fun BarButton(
+    @StringRes title: Int,
+    icon: Painter,
+    enabled: Boolean,
+    container: Color,
+    content: Color,
+    onClick: () -> Unit,
+) = TextButton(
+    onClick = onClick,
+    enabled = enabled,
+    colors = ButtonDefaults.textButtonColors(containerColor = container, contentColor = content),
+    contentPadding = PaddingValues(start = 14.dp, end = 18.dp),
+    modifier = Modifier.heightIn(min = 48.dp),
+) {
+    Icon(icon, contentDescription = null, Modifier.size(20.dp))
+    Text(stringResource(title), Modifier.padding(start = 6.dp))
 }

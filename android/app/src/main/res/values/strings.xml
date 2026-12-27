@@ -73,7 +73,7 @@
     <string name="list_status_removed">Removed</string>
     <string name="list_status_disabled">Disabled</string>
     <string name="list_selected">%1$d selected</string>
-    <string name="list_hidden">%1$d not shown here</string>
+    <string name="list_hidden">%1$d hidden</string>
     <string name="list_clear_all">Clear selection</string>
     <string name="action_remove">Remove</string>
     <string name="action_restore">Restore</string>
