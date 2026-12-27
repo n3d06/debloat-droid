@@ -17,10 +17,13 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
+import androidx.compose.animation.Crossfade
+import androidx.compose.animation.core.tween
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
@@ -30,6 +33,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.n3d06.saca.R
 import io.github.n3d06.saca.core.PairingStatus
 import io.github.n3d06.saca.pairing.PairingService
+import kotlinx.coroutines.delay
 
 class MainActivity : ComponentActivity() {
     private val viewModel: MainViewModel by viewModels()
@@ -42,6 +46,18 @@ class MainActivity : ComponentActivity() {
             if (granted) viewModel.refresh()
         }
 
+    private val exportBackup =
+        registerForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
+            uri?.let(viewModel::exportBackup)
+        }
+
+    private val importBackup =
+        registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+            uri?.let(viewModel::importBackup)
+        }
+
+    private var splashGone by mutableStateOf(false)
+
     private val captureConsent =
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
             if (result.resultCode == Activity.RESULT_OK && result.data != null) {
@@ -53,16 +69,18 @@ class MainActivity : ComponentActivity() {
         }
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        // A recreated activity has no splash screen.
+        splashGone = savedInstanceState != null
         val startedAt = SystemClock.elapsedRealtime()
         val minimum = if (savedInstanceState == null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) SPLASH_MS else 0L
         installSplashScreen().apply {
-            // Lets the animation finish and bridges a quick reconnect, but never hides a slow one.
-            setKeepOnScreenCondition {
-                val shown = SystemClock.elapsedRealtime() - startedAt
-                shown < minimum || (viewModel.ui.value.phase == Phase.CONNECTING && shown < SPLASH_MAX_MS)
-            }
+            // Lets the animation finish; the loading screen then carries on with the same logo.
+            setKeepOnScreenCondition { SystemClock.elapsedRealtime() - startedAt < minimum }
             setOnExitAnimationListener { splash ->
-                splash.view.animate().alpha(0f).setDuration(180).withEndAction(splash::remove).start()
+                splash.view.animate().alpha(0f).setDuration(150).withEndAction {
+                    splash.remove()
+                    splashGone = true
+                }.start()
             }
         }
         enableEdgeToEdge()
@@ -71,10 +89,22 @@ class MainActivity : ComponentActivity() {
             SacaTheme {
                 val state by viewModel.ui.collectAsStateWithLifecycle()
                 val pairing by PairingStatus.state.collectAsStateWithLifecycle()
-                when (state.phase) {
-                    Phase.CONNECTING -> LoadingScreen(R.string.connect_connecting)
-                    Phase.LOADING -> LoadingScreen(R.string.connect_loading_apps)
-                    Phase.NOT_CONNECTED -> ConnectScreen(
+                LaunchedEffect(Unit) {
+                    delay(SPLASH_TIMEOUT_MS) // Some launches show no splash screen at all.
+                    splashGone = true
+                }
+                val screen = when (state.phase) {
+                    Phase.CONNECTING, Phase.LOADING -> Screen.LOADING
+                    Phase.NOT_CONNECTED -> Screen.CONNECT
+                    Phase.LIST -> if (state.showHistory) Screen.HISTORY else Screen.LIST
+                }
+                val saved = rememberSaveableStateHolder()
+                Crossfade(screen, animationSpec = tween(250), label = "screen") { shown -> saved.SaveableStateProvider(shown) { when (shown) {
+                    Screen.LOADING -> LoadingScreen(
+                        if (state.phase == Phase.CONNECTING) R.string.connect_connecting else R.string.connect_loading_apps,
+                        animate = splashGone,
+                    )
+                    Screen.CONNECT -> ConnectScreen(
                         state = state,
                         pairing = pairing,
                         actions = ConnectActions(
@@ -97,7 +127,12 @@ class MainActivity : ComponentActivity() {
                             },
                         ),
                     )
-                    Phase.LIST -> {
+                    Screen.HISTORY -> HistoryScreen(
+                        state = state,
+                        onUndo = viewModel::undo,
+                        onBack = { viewModel.showHistory(false) },
+                    )
+                    Screen.LIST -> {
                         var asked by rememberSaveable { mutableStateOf(false) }
                         LaunchedEffect(Unit) {
                             if (!asked) {
@@ -105,8 +140,16 @@ class MainActivity : ComponentActivity() {
                                 askForAppList()
                             }
                         }
-                        AppListScreen(state, viewModel)
+                        AppListScreen(
+                            state,
+                            viewModel,
+                            onExport = { launchPicker { exportBackup.launch(getString(R.string.backup_file_name)) } },
+                            onImport = { launchPicker { importBackup.launch(arrayOf("application/json", "text/*", "application/octet-stream")) } },
+                        )
                     }
+                } } }
+                state.sortAwaitingAccess?.let {
+                    UsageAccessDialog(viewModel::allowUsageAccess, viewModel::declineUsageAccess)
                 }
                 state.run?.let { RunDialog(it, viewModel::cancelRun, viewModel::dismissRun) }
             }
@@ -123,6 +166,14 @@ class MainActivity : ComponentActivity() {
         val exists = runCatching { packageManager.getPermissionInfo(GET_INSTALLED_APPS, 0) }.isSuccess
         if (exists && ContextCompat.checkSelfPermission(this, GET_INSTALLED_APPS) != PackageManager.PERMISSION_GRANTED) {
             appListPermission.launch(GET_INSTALLED_APPS)
+        }
+    }
+
+    private fun launchPicker(launch: () -> Unit) {
+        try {
+            launch()
+        } catch (_: ActivityNotFoundException) {
+            Toast.makeText(this, R.string.backup_no_picker, Toast.LENGTH_LONG).show()
         }
     }
 
@@ -191,9 +242,11 @@ class MainActivity : ComponentActivity() {
         Toast.makeText(this, R.string.connect_settings_failed, Toast.LENGTH_LONG).show()
     }
 
+    private enum class Screen { LOADING, CONNECT, LIST, HISTORY }
+
     private companion object {
         const val SPLASH_MS = 700L
-        const val SPLASH_MAX_MS = 900L
+        const val SPLASH_TIMEOUT_MS = 1_500L
         const val GET_INSTALLED_APPS = "com.android.permission.GET_INSTALLED_APPS"
     }
 }

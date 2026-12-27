@@ -40,7 +40,7 @@ class AdbPackageRepository(context: Context, adb: AdbClient) : PackageRepository
                     isSystem = it.isSystem,
                     status = it.status,
                     isCritical = critical,
-                    isJunk = !critical && isKnownJunk(it.name),
+                    junk = if (critical) null else junkInfo(it.name),
                     apkPath = it.apkPath,
                 )
             }
@@ -48,6 +48,8 @@ class AdbPackageRepository(context: Context, adb: AdbClient) : PackageRepository
     }
 
     override suspend fun remove(packageName: String): ActionResult = commands.remove(packageName)
+
+    override suspend fun disable(packageName: String): ActionResult = commands.disable(packageName)
 
     override suspend fun restore(packageName: String): ActionResult = commands.restore(packageName)
 

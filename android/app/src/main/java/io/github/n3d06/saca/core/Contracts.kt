@@ -1,5 +1,6 @@
 package io.github.n3d06.saca.core
 
+import androidx.annotation.StringRes
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 
@@ -68,11 +69,19 @@ data class AppEntry(
     val status: AppStatus,
     /** Removing it commonly breaks the device. */
     val isCritical: Boolean,
-    /** Known ad, tracking or promotional app that is safe to suggest for removal. */
-    val isJunk: Boolean = false,
+    /** Set for known ad, tracking or promotional apps that are fine to suggest for removal. */
+    val junk: JunkInfo? = null,
     /** Lets the UI read the icon from the APK when PackageManager hides the app. */
     val apkPath: String? = null,
 )
+
+/** @param losesFeature removing it takes away something a few people do use */
+data class JunkInfo(@param:StringRes val description: Int, val losesFeature: Boolean)
+
+/** @param lastUsed epoch milliseconds, 0 when Android has no record of use */
+data class AppStats(val sizeBytes: Long, val lastUsed: Long)
+
+enum class RunMode { REMOVE, DISABLE, RESTORE }
 
 sealed interface ActionResult {
     data object Success : ActionResult
@@ -88,6 +97,9 @@ interface PackageRepository {
 
     /** pm uninstall --user 0, falling back to pm disable-user. Refuses this app itself. */
     suspend fun remove(packageName: String): ActionResult
+
+    /** pm disable-user --user 0: keeps the app and its data. Refuses this app itself. */
+    suspend fun disable(packageName: String): ActionResult
 
     /** Reinstalls a removed system app, or re-enables a disabled app. */
     suspend fun restore(packageName: String): ActionResult

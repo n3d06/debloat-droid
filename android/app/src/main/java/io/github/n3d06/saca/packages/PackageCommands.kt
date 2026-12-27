@@ -40,6 +40,16 @@ internal class PackageCommands(private val adb: AdbClient, private val ownPackag
         return ActionResult.Failure(failureMessage(uninstall))
     }
 
+    suspend fun disable(packageName: String): ActionResult {
+        rejection(packageName)?.let { return it }
+        val output = adb.shell("pm disable-user --user 0 $packageName").output
+        return if (parseNewState(output) == "disabled-user") {
+            ActionResult.Success
+        } else {
+            ActionResult.Failure(failureMessage(output))
+        }
+    }
+
     suspend fun restore(packageName: String): ActionResult {
         rejection(packageName)?.let { return it }
         if (packageName !in listPackages(filter = packageName)) {

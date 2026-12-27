@@ -4,6 +4,8 @@ import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
 import android.os.Build
+import android.text.format.DateUtils
+import android.text.format.Formatter
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
 import androidx.annotation.StringRes
@@ -28,6 +30,7 @@ import androidx.compose.foundation.layout.isImeVisible
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -39,13 +42,14 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Clear
-import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -89,21 +93,31 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.toggleableState
 import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import io.github.n3d06.saca.R
 import io.github.n3d06.saca.core.AppEntry
+import io.github.n3d06.saca.core.AppStats
 import io.github.n3d06.saca.core.AppStatus
+import io.github.n3d06.saca.core.RunMode
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun AppListScreen(state: UiState, viewModel: MainViewModel) {
+fun AppListScreen(
+    state: UiState,
+    viewModel: MainViewModel,
+    onExport: () -> Unit,
+    onImport: () -> Unit,
+) {
     val query = viewModel.query
-    val shown = remember(state.apps, state.tab, query) { filterApps(state.apps, state.tab, query) }
+    val shown = remember(state.apps, state.tab, query, state.sort, state.stats) {
+        sortApps(filterApps(state.apps, state.tab, query), state.sort, state.stats)
+    }
     val targets = remember(state.apps, state.selected, state.tab) {
         actionTargets(state.apps, state.selected, state.tab)
     }
-    var confirming by rememberSaveable { mutableStateOf(false) }
+    var confirming by rememberSaveable { mutableStateOf<RunMode?>(null) }
 
     BackHandler(enabled = query.isNotEmpty() || state.selected.isNotEmpty()) {
         if (query.isNotEmpty()) viewModel.query = "" else viewModel.clearSelection()
@@ -119,9 +133,11 @@ fun AppListScreen(state: UiState, viewModel: MainViewModel) {
     LaunchedEffect(listState.isScrollInProgress) { if (listState.isScrollInProgress) leaveSearch() }
 
     var shownTab by rememberSaveable { mutableStateOf(state.tab) }
-    LaunchedEffect(state.tab) {
-        if (shownTab != state.tab) {
+    var shownSort by rememberSaveable { mutableStateOf(state.sort) }
+    LaunchedEffect(state.tab, state.sort, state.stats) {
+        if (shownTab != state.tab || shownSort != state.sort) {
             shownTab = state.tab
+            shownSort = state.sort
             listState.scrollToItem(0)
         }
     }
@@ -134,7 +150,17 @@ fun AppListScreen(state: UiState, viewModel: MainViewModel) {
             shown = shown,
             onTab = viewModel::selectTab,
             onToggleAll = { viewModel.toggleAll(shown) },
-            onRefresh = viewModel::refresh,
+            onSort = viewModel::selectSort,
+            menu = {
+                MoreMenu(
+                    canRefresh = !state.refreshing && state.run == null,
+                    onOpen = leaveSearch,
+                    onRefresh = viewModel::refresh,
+                    onHistory = { viewModel.showHistory(true) },
+                    onExport = onExport,
+                    onImport = onImport,
+                )
+            },
             onLeaveSearch = leaveSearch,
         )
     }
@@ -157,7 +183,7 @@ fun AppListScreen(state: UiState, viewModel: MainViewModel) {
                     restoring = state.tab.restores,
                     enabled = state.run == null,
                     onClear = viewModel::clearSelection,
-                    onAction = { confirming = true },
+                    onAction = { confirming = it },
                 )
             }
         },
@@ -205,7 +231,12 @@ fun AppListScreen(state: UiState, viewModel: MainViewModel) {
                     }
                 }
                 items(shown, key = { "app:${it.packageName}" }, contentType = { "app" }) { app ->
-                    AppRow(app, app.packageName in state.selected) {
+                    AppRow(
+                        app = app,
+                        selected = app.packageName in state.selected,
+                        detail = state.stats[app.packageName]?.let { detail(it, state.sort) },
+                        explainJunk = state.tab == AppTab.JUNK,
+                    ) {
                         leaveSearch()
                         viewModel.toggleApp(app.packageName)
                     }
@@ -214,15 +245,16 @@ fun AppListScreen(state: UiState, viewModel: MainViewModel) {
         }
     }
 
-    if (confirming && targets.isNotEmpty() && state.run == null) {
+    val mode = confirming
+    if (mode != null && targets.isNotEmpty() && state.run == null) {
         ConfirmDialog(
             targets = targets,
-            restoring = state.tab.restores,
+            mode = mode,
             onConfirm = {
-                confirming = false
-                viewModel.startRun()
+                confirming = null
+                viewModel.startRun(mode)
             },
-            onDismiss = { confirming = false },
+            onDismiss = { confirming = null },
         )
     }
 }
@@ -257,7 +289,8 @@ private fun ListHeader(
     shown: List<AppEntry>,
     onTab: (AppTab) -> Unit,
     onToggleAll: () -> Unit,
-    onRefresh: () -> Unit,
+    onSort: (AppSort) -> Unit,
+    menu: @Composable () -> Unit,
     onLeaveSearch: () -> Unit,
 ) {
     Row(Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 4.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -266,7 +299,8 @@ private fun ListHeader(
             query = query,
             onQuery = onQuery,
             onTab = onTab,
-            onRefresh = onRefresh,
+            onSort = onSort,
+            menu = menu,
             onLeave = onLeaveSearch,
             modifier = Modifier.weight(1f).padding(start = 12.dp),
         )
@@ -296,7 +330,8 @@ private fun SearchBar(
     query: String,
     onQuery: (String) -> Unit,
     onTab: (AppTab) -> Unit,
-    onRefresh: () -> Unit,
+    onSort: (AppSort) -> Unit,
+    menu: @Composable () -> Unit,
     onLeave: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -340,7 +375,8 @@ private fun SearchBar(
                     Icon(Icons.Filled.Clear, stringResource(R.string.list_search_clear))
                 }
             }
-            FilterMenu(state, counts, onTab, onRefresh, onLeave)
+            FilterMenu(state, counts, onTab, onSort, onLeave)
+            menu()
         }
     }
 }
@@ -350,7 +386,7 @@ private fun FilterMenu(
     state: UiState,
     counts: Map<AppTab, Int>,
     onTab: (AppTab) -> Unit,
-    onRefresh: () -> Unit,
+    onSort: (AppSort) -> Unit,
     onLeave: () -> Unit,
 ) {
     var open by rememberSaveable { mutableStateOf(false) }
@@ -380,17 +416,73 @@ private fun FilterMenu(
                 )
             }
             HorizontalDivider()
-            DropdownMenuItem(
-                text = { Text(stringResource(R.string.list_refresh)) },
-                leadingIcon = { Icon(Icons.Filled.Refresh, contentDescription = null) },
-                enabled = !state.refreshing && state.run == null,
-                onClick = {
-                    open = false
-                    onRefresh()
-                },
-            )
+            AppSort.entries.forEach { sort ->
+                DropdownMenuItem(
+                    text = { Text(stringResource(sort.title())) },
+                    leadingIcon = { RadioButton(selected = state.sort == sort, onClick = null) },
+                    onClick = {
+                        open = false
+                        onSort(sort)
+                    },
+                    modifier = Modifier.semantics { selected = state.sort == sort },
+                )
+            }
         }
     }
+}
+
+@Composable
+private fun MoreMenu(
+    canRefresh: Boolean,
+    onOpen: () -> Unit,
+    onRefresh: () -> Unit,
+    onHistory: () -> Unit,
+    onExport: () -> Unit,
+    onImport: () -> Unit,
+) {
+    var open by rememberSaveable { mutableStateOf(false) }
+    Box {
+        IconButton(
+            onClick = {
+                onOpen()
+                open = true
+            },
+        ) {
+            Icon(Icons.Filled.MoreVert, stringResource(R.string.list_more))
+        }
+        DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+            @Composable
+            fun Entry(@StringRes title: Int, enabled: Boolean = true, action: () -> Unit) = DropdownMenuItem(
+                text = { Text(stringResource(title)) },
+                enabled = enabled,
+                onClick = {
+                    open = false
+                    action()
+                },
+            )
+            Entry(R.string.list_refresh, enabled = canRefresh, action = onRefresh)
+            Entry(R.string.history_title, action = onHistory)
+            Entry(R.string.backup_export, action = onExport)
+            Entry(R.string.backup_import, action = onImport)
+        }
+    }
+}
+
+@StringRes
+private fun AppSort.title(): Int = when (this) {
+    AppSort.NAME -> R.string.sort_name
+    AppSort.SIZE -> R.string.sort_size
+    AppSort.LAST_USED -> R.string.sort_last_used
+}
+
+/** The value the list is sorted by; the size when sorted by name. */
+@Composable
+private fun detail(stats: AppStats, sort: AppSort): String = when {
+    sort != AppSort.LAST_USED -> Formatter.formatShortFileSize(LocalContext.current, stats.sizeBytes)
+    stats.lastUsed == 0L -> stringResource(R.string.list_never_used)
+    else -> DateUtils.getRelativeTimeSpanString(
+        stats.lastUsed, System.currentTimeMillis(), DateUtils.DAY_IN_MILLIS,
+    ).toString()
 }
 
 @StringRes
@@ -403,7 +495,13 @@ private fun AppTab.title(): Int = when (this) {
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun AppRow(app: AppEntry, selected: Boolean, onToggle: () -> Unit) {
+private fun AppRow(
+    app: AppEntry,
+    selected: Boolean,
+    detail: String?,
+    explainJunk: Boolean,
+    onToggle: () -> Unit,
+) {
     val context = LocalContext.current
     val colors = MaterialTheme.colorScheme
     Row(
@@ -431,6 +529,18 @@ private fun AppRow(app: AppEntry, selected: Boolean, onToggle: () -> Unit) {
                 maxLines = 1,
                 overflow = TextOverflow.MiddleEllipsis,
             )
+            app.junk?.takeIf { explainJunk }?.let { junk ->
+                Text(
+                    stringResource(junk.description),
+                    style = MaterialTheme.typography.bodySmall,
+                    modifier = Modifier.padding(top = 2.dp),
+                )
+                if (junk.losesFeature) {
+                    Tag(R.string.junk_consider, colors.tertiaryContainer, colors.onTertiaryContainer)
+                } else {
+                    Tag(R.string.junk_safe, colors.secondaryContainer, colors.onSecondaryContainer)
+                }
+            }
             if (app.isCritical || app.status != AppStatus.ENABLED) FlowRow(
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
             ) {
@@ -443,6 +553,15 @@ private fun AppRow(app: AppEntry, selected: Boolean, onToggle: () -> Unit) {
                     AppStatus.ENABLED -> Unit
                 }
             }
+        }
+        if (detail != null) {
+            Text(
+                detail,
+                style = MaterialTheme.typography.labelMedium,
+                color = colors.onSurfaceVariant,
+                textAlign = TextAlign.End,
+                modifier = Modifier.widthIn(max = 88.dp),
+            )
         }
         Checkbox(checked = selected, onCheckedChange = null)
     }
@@ -480,7 +599,7 @@ private fun SelectionBar(
     restoring: Boolean,
     enabled: Boolean,
     onClear: () -> Unit,
-    onAction: () -> Unit,
+    onAction: (RunMode) -> Unit,
 ) {
     val colors = MaterialTheme.colorScheme
     Surface(color = colors.surfaceContainerHigh) {
@@ -503,17 +622,24 @@ private fun SelectionBar(
                     Text(stringResource(R.string.list_hidden, hidden), style = MaterialTheme.typography.bodySmall)
                 }
             }
-            Button(
-                onClick = onAction,
-                enabled = enabled,
-                modifier = Modifier.heightIn(min = 48.dp),
-                colors = if (restoring) {
-                    ButtonDefaults.buttonColors()
-                } else {
-                    ButtonDefaults.buttonColors(containerColor = colors.error, contentColor = colors.onError)
-                },
-            ) {
-                Text(stringResource(if (restoring) R.string.action_restore else R.string.action_remove))
+            if (restoring) {
+                Button(
+                    onClick = { onAction(RunMode.RESTORE) },
+                    enabled = enabled,
+                    modifier = Modifier.heightIn(min = 48.dp),
+                ) { Text(stringResource(R.string.action_restore)) }
+            } else {
+                FilledTonalButton(
+                    onClick = { onAction(RunMode.DISABLE) },
+                    enabled = enabled,
+                    modifier = Modifier.heightIn(min = 48.dp),
+                ) { Text(stringResource(R.string.action_disable)) }
+                Button(
+                    onClick = { onAction(RunMode.REMOVE) },
+                    enabled = enabled,
+                    modifier = Modifier.heightIn(min = 48.dp).padding(start = 4.dp),
+                    colors = ButtonDefaults.buttonColors(containerColor = colors.error, contentColor = colors.onError),
+                ) { Text(stringResource(R.string.action_remove)) }
             }
         }
     }

@@ -134,4 +134,16 @@ class PackageCommandsTest {
         "pm list packages --user 0 com.a" to "",
         "cmd package install-existing --user 0 com.a" to "NameNotFoundException: Package com.a doesn't exist",
     ) { restore("com.a") }
+
+    @Test
+    fun disableKeepsTheApp() = check(
+        ActionResult.Success,
+        "pm disable-user --user 0 com.a" to "Package com.a new state: disabled-user",
+    ) { disable("com.a") }
+
+    @Test
+    fun disableReportsRefusal() = check(
+        ActionResult.Failure("Error: not allowed"),
+        "pm disable-user --user 0 com.a" to "Error: not allowed",
+    ) { disable("com.a") }
 }

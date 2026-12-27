@@ -2,11 +2,15 @@ package io.github.n3d06.saca.ui
 
 import android.app.Application
 import android.content.Context
+import android.content.Intent
 import android.net.ConnectivityManager
 import android.net.Network
 import android.net.NetworkCapabilities
 import android.net.NetworkRequest
+import android.net.Uri
 import android.provider.Settings
+import android.widget.Toast
+import androidx.annotation.StringRes
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -14,12 +18,23 @@ import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.edit
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import io.github.n3d06.saca.R
 import io.github.n3d06.saca.SacaApp
+import io.github.n3d06.saca.core.ActionResult
 import io.github.n3d06.saca.core.AdbError
 import io.github.n3d06.saca.core.AdbException
 import io.github.n3d06.saca.core.AppEntry
+import io.github.n3d06.saca.core.AppStats
 import io.github.n3d06.saca.core.PairingState
 import io.github.n3d06.saca.core.PairingStatus
+import io.github.n3d06.saca.core.RunMode
+import io.github.n3d06.saca.data.HistoryApp
+import io.github.n3d06.saca.data.HistoryBatch
+import io.github.n3d06.saca.data.decodeBackup
+import io.github.n3d06.saca.data.encodeBackup
+import io.github.n3d06.saca.data.with
+import java.io.InputStream
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -27,6 +42,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 enum class Phase { CONNECTING, NOT_CONNECTED, LOADING, LIST }
 
@@ -45,6 +61,13 @@ data class UiState(
     val tab: AppTab = AppTab.USER,
     val selected: Set<String> = emptySet(),
     val run: RunState? = null,
+    val sort: AppSort = AppSort.NAME,
+    /** Empty until usage access is granted. */
+    val stats: Map<String, AppStats> = emptyMap(),
+    /** The sort order waiting for the user to allow usage access. */
+    val sortAwaitingAccess: AppSort? = null,
+    val history: List<HistoryBatch> = emptyList(),
+    val showHistory: Boolean = false,
 )
 
 val PairingState.isActive: Boolean
@@ -53,6 +76,8 @@ val PairingState.isActive: Boolean
 class MainViewModel(app: Application) : AndroidViewModel(app) {
     private val adb = (app as SacaApp).adb
     private val packages = (app as SacaApp).packages
+    private val appStats = (app as SacaApp).appStats
+    private val historyStore = (app as SacaApp).history
     private val prefs = app.getSharedPreferences("ui", Context.MODE_PRIVATE)
     private val connectivity = app.getSystemService(ConnectivityManager::class.java)
 
@@ -69,6 +94,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         private set
 
     private var connectJob: Job? = null
+    private var statsJob: Job? = null
 
     private val wifiCallback = object : ConnectivityManager.NetworkCallback() {
         private val networks = mutableSetOf<Network>()
@@ -94,6 +120,10 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
             // The first value is old news; connect() below covers it.
             PairingStatus.state.drop(1).collect { if (it == PairingState.Success) connect() }
         }
+        viewModelScope.launch {
+            val saved = withContext(Dispatchers.IO) { historyStore.load() }
+            _ui.update { it.copy(history = saved) }
+        }
         connect()
     }
 
@@ -114,6 +144,8 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                 notificationsNeeded = it.notificationsNeeded && !notifications,
             )
         }
+        // Back from the usage access settings
+        if (_ui.value.stats.isEmpty() && _ui.value.apps.isNotEmpty()) loadStats()
         val state = _ui.value
         if (state.phase == Phase.NOT_CONNECTED && state.connectedBefore && state.run == null &&
             state.error != AdbError.NOT_PAIRED && !PairingStatus.state.value.isActive &&
@@ -163,6 +195,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                     selected = it.selected intersect names,
                 )
             }
+            loadStats()
         } catch (e: AdbException) {
             _ui.update {
                 it.copy(phase = Phase.NOT_CONNECTED, error = e.error, checking = false, refreshing = false)
@@ -187,22 +220,76 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
 
     fun clearSelection() = _ui.update { it.copy(selected = emptySet()) }
 
-    fun startRun() {
-        val state = _ui.value
-        val targets = actionTargets(state.apps, state.selected, state.tab)
-        if (targets.isEmpty() || state.run != null) return
-        val restoring = state.tab.restores
-        connectJob?.cancel()
-        _ui.update { it.copy(refreshing = false, run = RunState(restoring, targets)) }
+    fun selectSort(sort: AppSort) {
+        if (sort == AppSort.NAME || appStats.hasAccess()) {
+            _ui.update { it.copy(sort = sort) }
+            if (_ui.value.stats.isEmpty()) loadStats()
+        } else {
+            _ui.update { it.copy(sortAwaitingAccess = sort) }
+        }
+    }
+
+    fun declineUsageAccess() = _ui.update { it.copy(sortAwaitingAccess = null) }
+
+    fun allowUsageAccess() {
+        val sort = _ui.value.sortAwaitingAccess ?: return
+        _ui.update { it.copy(sortAwaitingAccess = null, sort = sort) }
         viewModelScope.launch {
+            val granted = try {
+                appStats.grantAccess()
+            } catch (_: AdbException) {
+                false
+            }
+            if (granted) {
+                loadStats()
+            } else {
+                // Some phones do not let the shell change this; the user still can.
+                toast(R.string.usage_failed)
+                runCatching {
+                    getApplication<Application>().startActivity(
+                        Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+                    )
+                }
+            }
+        }
+    }
+
+    private fun loadStats() {
+        if (!appStats.hasAccess()) return
+        statsJob?.cancel()
+        statsJob = viewModelScope.launch {
+            val stats = appStats.read(_ui.value.apps.map { it.packageName })
+            _ui.update { it.copy(stats = stats) }
+        }
+    }
+
+    fun showHistory(show: Boolean) = _ui.update { it.copy(showHistory = show) }
+
+    fun undo(batch: HistoryBatch) = start(RunMode.RESTORE, restorable(batch, _ui.value.apps))
+
+    fun startRun(mode: RunMode) {
+        val state = _ui.value
+        start(mode, actionTargets(state.apps, state.selected, state.tab))
+    }
+
+    private fun start(mode: RunMode, targets: List<AppEntry>) {
+        if (targets.isEmpty() || _ui.value.run != null) return
+        connectJob?.cancel()
+        _ui.update { it.copy(refreshing = false, run = RunState(mode, targets)) }
+        viewModelScope.launch {
+            val time = System.currentTimeMillis()
             var lost = false
             try {
                 adb.connect()
                 for (app in targets) {
                     if (_ui.value.run?.cancelRequested == true) break
-                    val result =
-                        if (restoring) packages.restore(app.packageName) else packages.remove(app.packageName)
+                    val result = when (mode) {
+                        RunMode.REMOVE -> packages.remove(app.packageName)
+                        RunMode.DISABLE -> packages.disable(app.packageName)
+                        RunMode.RESTORE -> packages.restore(app.packageName)
+                    }
                     updateRun { it.record(result) }
+                    if (result !is ActionResult.Failure) saveHistory(time)
                 }
             } catch (_: AdbException) {
                 lost = true
@@ -214,6 +301,57 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
             }
             if (!lost) refresh()
         }
+    }
+
+    /** After every app, so that a killed process loses nothing. */
+    private suspend fun saveHistory(time: Long) {
+        val run = _ui.value.run ?: return
+        val batch = HistoryBatch(time, run.mode, run.changed.map { HistoryApp(it.packageName, it.label) })
+        _ui.update { it.copy(history = it.history.with(batch)) }
+        val history = _ui.value.history
+        withContext(Dispatchers.IO) { historyStore.save(history) }
+    }
+
+    fun exportBackup(uri: Uri) {
+        val apps = _ui.value.apps
+        viewModelScope.launch {
+            val saved = withContext(Dispatchers.IO) {
+                runCatching {
+                    getApplication<Application>().contentResolver.openOutputStream(uri, "wt")!!
+                        .use { it.write(encodeBackup(apps).toByteArray()) }
+                }.isSuccess
+            }
+            toast(if (saved) R.string.backup_saved else R.string.backup_failed)
+        }
+    }
+
+    /** Only selects the apps: the user still reviews them and picks remove or disable. */
+    fun importBackup(uri: Uri) {
+        viewModelScope.launch {
+            val names = withContext(Dispatchers.IO) {
+                runCatching {
+                    getApplication<Application>().contentResolver.openInputStream(uri)!!
+                        .use { decodeBackup(String(it.readAtMost(MAX_BACKUP_BYTES))) }
+                }.getOrNull()
+            }
+            if (names == null) {
+                toast(R.string.backup_invalid)
+                return@launch
+            }
+            val matches = _ui.value.apps.filter { it.packageName in names && !AppTab.REMOVED.contains(it) }
+            if (matches.isNotEmpty()) {
+                query = ""
+                _ui.update { s ->
+                    s.copy(tab = AppTab.SYSTEM, selected = matches.mapTo(HashSet()) { it.packageName })
+                }
+            }
+            toast(R.string.backup_selected, matches.size, names.size)
+        }
+    }
+
+    private fun toast(@StringRes message: Int, vararg arguments: Any) {
+        val app = getApplication<Application>()
+        Toast.makeText(app, app.getString(message, *arguments), Toast.LENGTH_LONG).show()
     }
 
     fun cancelRun() = updateRun { it.copy(cancelRequested = true) }
@@ -233,6 +371,18 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     private companion object {
+        const val MAX_BACKUP_BYTES = 1_000_000
         const val KEY_CONNECTED = "connected_before"
     }
+}
+
+private fun InputStream.readAtMost(limit: Int): ByteArray {
+    val bytes = ByteArray(limit)
+    var length = 0
+    while (length < limit) {
+        val count = read(bytes, length, limit - length)
+        if (count < 0) break
+        length += count
+    }
+    return bytes.copyOf(length)
 }

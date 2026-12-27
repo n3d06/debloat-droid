@@ -2,7 +2,10 @@ package io.github.n3d06.saca.ui
 
 import io.github.n3d06.saca.core.ActionResult
 import io.github.n3d06.saca.core.AppEntry
+import io.github.n3d06.saca.core.AppStats
 import io.github.n3d06.saca.core.AppStatus
+import io.github.n3d06.saca.core.JunkInfo
+import io.github.n3d06.saca.core.RunMode
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -29,7 +32,7 @@ class AppFilterTest {
 
     @Test
     fun junkTabShowsOnlyEnabledJunk() {
-        val ads = app("com.oem.ads", "Ads", system = true).copy(isJunk = true)
+        val ads = app("com.oem.ads", "Ads", system = true).copy(junk = JunkInfo(0, losesFeature = false))
         val removedAds = ads.copy(packageName = "com.oem.ads2", status = AppStatus.REMOVED)
         val apps = all + ads + removedAds
         assertEquals(listOf(ads), filterApps(apps, AppTab.JUNK, ""))
@@ -55,6 +58,18 @@ class AppFilterTest {
     }
 
     @Test
+    fun sortsBySizeAndLongestUnused() {
+        val stats = mapOf(
+            recorder.packageName to AppStats(sizeBytes = 10, lastUsed = 0),
+            maps.packageName to AppStats(sizeBytes = 99, lastUsed = 500),
+        )
+        val apps = listOf(dialer, maps, recorder)
+        assertEquals(apps, sortApps(apps, AppSort.NAME, stats))
+        assertEquals(listOf(maps, recorder, dialer), sortApps(apps, AppSort.SIZE, stats))
+        assertEquals(listOf(recorder, maps, dialer), sortApps(apps, AppSort.LAST_USED, stats))
+    }
+
+    @Test
     fun toggleShownKeepsOtherSelections() {
         val shown = listOf(recorder, maps)
         val selected = toggleShown(setOf(dialer.packageName, maps.packageName), shown)
@@ -65,12 +80,13 @@ class AppFilterTest {
 
     @Test
     fun runCountsResultsAndReportsWhatIsLeft() {
-        val run = RunState(restoring = false, targets = listOf(recorder, maps, dialer, paused))
+        val run = RunState(RunMode.REMOVE, targets = listOf(recorder, maps, dialer, paused))
             .record(ActionResult.Success)
             .record(ActionResult.Failure("refused"))
             .record(ActionResult.DisabledInstead)
 
         assertEquals(1, run.succeeded)
+        assertEquals(listOf(recorder, dialer), run.changed)
         assertEquals(1, run.disabledInstead)
         assertEquals(listOf(RunFailure(maps, "refused")), run.failures)
         assertEquals(paused, run.current)

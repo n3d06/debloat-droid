@@ -60,23 +60,6 @@ class ConnectActions(
 )
 
 @Composable
-fun LoadingScreen(@StringRes message: Int) {
-    Surface(Modifier.fillMaxSize()) {
-        Column(
-            modifier = Modifier
-                .windowInsetsPadding(WindowInsets.safeDrawing)
-                .padding(24.dp)
-                .semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite },
-            verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically),
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            CircularProgressIndicator()
-            Text(stringResource(message), style = MaterialTheme.typography.bodyLarge)
-        }
-    }
-}
-
-@Composable
 fun ConnectScreen(state: UiState, pairing: PairingState, actions: ConnectActions) {
     var pairAgain by rememberSaveable { mutableStateOf(false) }
     val known = state.connectedBefore && state.error != AdbError.NOT_PAIRED

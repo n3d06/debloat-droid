@@ -41,15 +41,20 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import io.github.n3d06.saca.R
 import io.github.n3d06.saca.core.AppEntry
+import io.github.n3d06.saca.core.RunMode
 
 @Composable
 fun ConfirmDialog(
     targets: List<AppEntry>,
-    restoring: Boolean,
+    mode: RunMode,
     onConfirm: () -> Unit,
     onDismiss: () -> Unit,
 ) {
-    val (critical, others) = if (restoring) emptyList<AppEntry>() to targets else targets.partition { it.isCritical }
+    val (critical, others) = if (mode == RunMode.RESTORE) {
+        emptyList<AppEntry>() to targets
+    } else {
+        targets.partition { it.isCritical }
+    }
     var accepted by rememberSaveable { mutableStateOf(false) }
 
     AlertDialog(
@@ -57,7 +62,11 @@ fun ConfirmDialog(
         title = {
             Text(
                 stringResource(
-                    if (restoring) R.string.confirm_restore_title else R.string.confirm_remove_title,
+                    when (mode) {
+                        RunMode.REMOVE -> R.string.confirm_remove_title
+                        RunMode.DISABLE -> R.string.confirm_disable_title
+                        RunMode.RESTORE -> R.string.confirm_restore_title
+                    },
                     targets.size,
                 ),
             )
@@ -67,11 +76,13 @@ fun ConfirmDialog(
                 if (critical.isNotEmpty()) {
                     item { CriticalWarning(critical, accepted) { accepted = it } }
                 }
-                if (restoring) {
-                    item { Text(stringResource(R.string.confirm_restore_note)) }
-                } else {
-                    if (targets.any { !it.isSystem }) item { Text(stringResource(R.string.confirm_user_note)) }
-                    if (targets.any { it.isSystem }) item { Text(stringResource(R.string.confirm_system_note)) }
+                when (mode) {
+                    RunMode.RESTORE -> item { Text(stringResource(R.string.confirm_restore_note)) }
+                    RunMode.DISABLE -> item { Text(stringResource(R.string.confirm_disable_note)) }
+                    RunMode.REMOVE -> {
+                        if (targets.any { !it.isSystem }) item { Text(stringResource(R.string.confirm_user_note)) }
+                        if (targets.any { it.isSystem }) item { Text(stringResource(R.string.confirm_system_note)) }
+                    }
                 }
                 if (critical.isNotEmpty() && others.isNotEmpty()) {
                     item { SectionTitle(stringResource(R.string.confirm_other_title, others.size)) }
@@ -83,14 +94,22 @@ fun ConfirmDialog(
             TextButton(
                 onClick = onConfirm,
                 enabled = critical.isEmpty() || accepted,
-                colors = if (restoring) {
-                    ButtonDefaults.textButtonColors()
-                } else {
+                colors = if (mode == RunMode.REMOVE) {
                     ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error)
+                } else {
+                    ButtonDefaults.textButtonColors()
                 },
                 modifier = Modifier.heightIn(min = 48.dp),
             ) {
-                Text(stringResource(if (restoring) R.string.action_restore else R.string.action_remove))
+                Text(
+                    stringResource(
+                        when (mode) {
+                            RunMode.REMOVE -> R.string.action_remove
+                            RunMode.DISABLE -> R.string.action_disable
+                            RunMode.RESTORE -> R.string.action_restore
+                        },
+                    ),
+                )
             }
         },
         dismissButton = {
@@ -134,6 +153,24 @@ private fun CriticalWarning(critical: List<AppEntry>, accepted: Boolean, onAccep
     }
 }
 
+/** Asks before the app gives itself a permission over ADB. */
+@Composable
+fun UsageAccessDialog(onAllow: () -> Unit, onDecline: () -> Unit) = AlertDialog(
+    onDismissRequest = onDecline,
+    title = { Text(stringResource(R.string.usage_title)) },
+    text = { Text(stringResource(R.string.usage_body)) },
+    confirmButton = {
+        TextButton(onClick = onAllow, modifier = Modifier.heightIn(min = 48.dp)) {
+            Text(stringResource(R.string.usage_allow))
+        }
+    },
+    dismissButton = {
+        TextButton(onClick = onDecline, modifier = Modifier.heightIn(min = 48.dp)) {
+            Text(stringResource(R.string.action_cancel))
+        }
+    },
+)
+
 @Composable
 fun RunDialog(run: RunState, onCancel: () -> Unit, onDismiss: () -> Unit) {
     if (!run.finished) KeepScreenOn()
@@ -147,7 +184,8 @@ fun RunDialog(run: RunState, onCancel: () -> Unit, onDismiss: () -> Unit) {
                         run.connectionLost -> R.string.run_lost
                         run.finished && run.unprocessed.isNotEmpty() -> R.string.run_cancelled
                         run.finished -> R.string.run_done
-                        run.restoring -> R.string.run_restoring
+                        run.mode == RunMode.RESTORE -> R.string.run_restoring
+                        run.mode == RunMode.DISABLE -> R.string.run_disabling
                         else -> R.string.run_removing
                     },
                 ),
@@ -221,11 +259,15 @@ private fun Counts(run: RunState) {
     ) {
         Text(
             stringResource(
-                if (run.restoring) R.string.run_count_restored else R.string.run_count_removed,
+                when (run.mode) {
+                    RunMode.REMOVE -> R.string.run_count_removed
+                    RunMode.DISABLE -> R.string.run_count_disabled_ok
+                    RunMode.RESTORE -> R.string.run_count_restored
+                },
                 run.succeeded,
             ),
         )
-        if (!run.restoring) Text(stringResource(R.string.run_count_disabled, run.disabledInstead))
+        if (run.mode == RunMode.REMOVE) Text(stringResource(R.string.run_count_disabled, run.disabledInstead))
         Text(stringResource(R.string.run_count_failed, run.failures.size))
     }
 }

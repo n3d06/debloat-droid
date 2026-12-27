@@ -28,7 +28,16 @@ APK từ các lần build khác nhau có thể có chữ ký khác nhau. Nếu m
 | Thông báo | Hiện trạng thái ghép nối và ô nhập mã |
 | Mạng | Tìm và kết nối tới dịch vụ gỡ lỗi trên chính máy này |
 | Dịch vụ chạy nền | Giữ việc ghép nối hoạt động khi bạn đang ở trong Cài đặt |
+| Truy cập dữ liệu sử dụng (chỉ khi bạn đồng ý) | Hiện dung lượng và sắp xếp theo lần dùng cuối. Dữ liệu chỉ nằm trên máy. |
 | Xem danh sách ứng dụng (một số máy như Xiaomi hỏi riêng) | Hiện tên và icon các ứng dụng đã cài |
+
+## Tính năng
+
+- **Tắt** app để giữ dữ liệu và bật lại được, hoặc **Gỡ** hẳn.
+- **App rác**: gợi ý app quảng cáo, theo dõi kèm giải thích và mức độ an toàn. Danh sách do dự án tự chọn, đã đối chiếu với [UAD-ng](https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation) và [android-debloat-list](https://github.com/MuntashirAkon/android-debloat-list).
+- **Lịch sử**: xem từng lượt đã làm và hoàn tác cả lượt.
+- **Sao lưu**: lưu danh sách app đã gỡ hoặc tắt ra file, rồi áp dụng lại sau khi khôi phục cài đặt gốc hoặc trên máy khác.
+- **Sắp xếp** theo tên, dung lượng hoặc lần dùng cuối.
 
 ## Rủi ro và cách khôi phục
 

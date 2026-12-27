@@ -58,16 +58,16 @@
         <aapt:attr name="android:animation">
             <set>
                 <objectAnimator
-                    android:duration="260"
-                    android:interpolator="@android:interpolator/overshoot"
+                    android:duration="380"
+                    android:interpolator="@android:interpolator/decelerate_cubic"
                     android:propertyName="scaleX"
                     android:startOffset="0"
                     android:valueFrom="0"
                     android:valueTo="1"
                     android:valueType="floatType" />
                 <objectAnimator
-                    android:duration="260"
-                    android:interpolator="@android:interpolator/overshoot"
+                    android:duration="380"
+                    android:interpolator="@android:interpolator/decelerate_cubic"
                     android:propertyName="scaleY"
                     android:startOffset="0"
                     android:valueFrom="0"
@@ -80,18 +80,18 @@
         <aapt:attr name="android:animation">
             <set>
                 <objectAnimator
-                    android:duration="260"
-                    android:interpolator="@android:interpolator/overshoot"
+                    android:duration="380"
+                    android:interpolator="@android:interpolator/decelerate_cubic"
                     android:propertyName="scaleX"
-                    android:startOffset="70"
+                    android:startOffset="60"
                     android:valueFrom="0"
                     android:valueTo="1"
                     android:valueType="floatType" />
                 <objectAnimator
-                    android:duration="260"
-                    android:interpolator="@android:interpolator/overshoot"
+                    android:duration="380"
+                    android:interpolator="@android:interpolator/decelerate_cubic"
                     android:propertyName="scaleY"
-                    android:startOffset="70"
+                    android:startOffset="60"
                     android:valueFrom="0"
                     android:valueTo="1"
                     android:valueType="floatType" />
@@ -102,18 +102,18 @@
         <aapt:attr name="android:animation">
             <set>
                 <objectAnimator
-                    android:duration="260"
-                    android:interpolator="@android:interpolator/overshoot"
+                    android:duration="380"
+                    android:interpolator="@android:interpolator/decelerate_cubic"
                     android:propertyName="scaleX"
-                    android:startOffset="140"
+                    android:startOffset="120"
                     android:valueFrom="0"
                     android:valueTo="1"
                     android:valueType="floatType" />
                 <objectAnimator
-                    android:duration="260"
-                    android:interpolator="@android:interpolator/overshoot"
+                    android:duration="380"
+                    android:interpolator="@android:interpolator/decelerate_cubic"
                     android:propertyName="scaleY"
-                    android:startOffset="140"
+                    android:startOffset="120"
                     android:valueFrom="0"
                     android:valueTo="1"
                     android:valueType="floatType" />
@@ -124,18 +124,18 @@
         <aapt:attr name="android:animation">
             <set>
                 <objectAnimator
-                    android:duration="260"
-                    android:interpolator="@android:interpolator/overshoot"
+                    android:duration="380"
+                    android:interpolator="@android:interpolator/decelerate_cubic"
                     android:propertyName="scaleX"
-                    android:startOffset="210"
+                    android:startOffset="180"
                     android:valueFrom="0"
                     android:valueTo="1"
                     android:valueType="floatType" />
                 <objectAnimator
-                    android:duration="260"
-                    android:interpolator="@android:interpolator/overshoot"
+                    android:duration="380"
+                    android:interpolator="@android:interpolator/decelerate_cubic"
                     android:propertyName="scaleY"
-                    android:startOffset="210"
+                    android:startOffset="180"
                     android:valueFrom="0"
                     android:valueTo="1"
                     android:valueType="floatType" />
@@ -145,10 +145,10 @@
     <target android:name="red_tile">
         <aapt:attr name="android:animation">
             <objectAnimator
-                android:duration="200"
+                android:duration="280"
                 android:interpolator="@android:interpolator/fast_out_slow_in"
                 android:propertyName="pathData"
-                android:startOffset="480"
+                android:startOffset="400"
                 android:valueFrom="M61,33 h9 a5,5 0 0 1 5,5 v9 a5,5 0 0 1 -5,5 h-9 a5,5 0 0 1 -5,-5 v-9 a5,5 0 0 1 5,-5 z"
                 android:valueTo="M60,38.5 h11 a4,4 0 0 1 4,4 v0 a4,4 0 0 1 -4,4 h-11 a4,4 0 0 1 -4,-4 v-0 a4,4 0 0 1 4,-4 z"
                 android:valueType="pathType" />
