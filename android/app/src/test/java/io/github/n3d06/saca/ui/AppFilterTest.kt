@@ -28,6 +28,16 @@ class AppFilterTest {
     }
 
     @Test
+    fun junkTabShowsOnlyEnabledJunk() {
+        val ads = app("com.oem.ads", "Ads", system = true).copy(isJunk = true)
+        val removedAds = ads.copy(packageName = "com.oem.ads2", status = AppStatus.REMOVED)
+        val apps = all + ads + removedAds
+        assertEquals(listOf(ads), filterApps(apps, AppTab.JUNK, ""))
+        assertEquals(listOf(dialer, ads), filterApps(apps, AppTab.SYSTEM, ""))
+        assertEquals(listOf(ads), actionTargets(apps, setOf(ads.packageName, removedAds.packageName), AppTab.JUNK))
+    }
+
+    @Test
     fun searchMatchesLabelWithoutAccentsAndPackageName() {
         assertEquals(listOf(recorder), filterApps(all, AppTab.USER, " GHI AM "))
         assertEquals(listOf(maps), filterApps(all, AppTab.USER, "ban do"))

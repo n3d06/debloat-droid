@@ -2,14 +2,17 @@ package io.github.n3d06.saca.ui
 
 import androidx.activity.compose.BackHandler
 import androidx.annotation.StringRes
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.calculateEndPadding
+import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -21,9 +24,10 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
@@ -33,18 +37,18 @@ import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Checkbox
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilterChip
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
-import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TriStateCheckbox
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -55,19 +59,25 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import io.github.n3d06.saca.R
 import io.github.n3d06.saca.core.AppEntry
 import io.github.n3d06.saca.core.AppStatus
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AppListScreen(state: UiState, viewModel: MainViewModel) {
     val query = viewModel.query
@@ -98,6 +108,7 @@ fun AppListScreen(state: UiState, viewModel: MainViewModel) {
             shown = shown,
             onTab = viewModel::selectTab,
             onToggleAll = { viewModel.toggleAll(shown) },
+            onRefresh = viewModel::refresh,
         )
     }
     // On short windows or with large text, a fixed header would leave no room for the list.
@@ -107,16 +118,6 @@ fun AppListScreen(state: UiState, viewModel: MainViewModel) {
     Scaffold(
         modifier = Modifier.imePadding(),
         contentWindowInsets = WindowInsets.safeDrawing,
-        topBar = {
-            TopAppBar(
-                title = { Text(stringResource(R.string.list_title)) },
-                actions = {
-                    IconButton(onClick = viewModel::refresh, enabled = !state.refreshing && state.run == null) {
-                        Icon(Icons.Filled.Refresh, stringResource(R.string.list_refresh))
-                    }
-                },
-            )
-        },
         bottomBar = {
             if (targets.isNotEmpty()) {
                 SelectionBar(
@@ -130,7 +131,14 @@ fun AppListScreen(state: UiState, viewModel: MainViewModel) {
             }
         },
     ) { padding ->
-        Column(Modifier.fillMaxSize().padding(padding)) {
+        val direction = LocalLayoutDirection.current
+        Column(
+            Modifier.fillMaxSize().padding(
+                start = padding.calculateStartPadding(direction),
+                top = padding.calculateTopPadding(),
+                end = padding.calculateEndPadding(direction),
+            ),
+        ) {
             if (state.refreshing) {
                 val refreshing = stringResource(R.string.list_refreshing)
                 LinearProgressIndicator(
@@ -138,7 +146,12 @@ fun AppListScreen(state: UiState, viewModel: MainViewModel) {
                 )
             }
             if (fixedHeader) header()
-            LazyColumn(Modifier.fillMaxWidth().weight(1f), state = listState) {
+            // The list scrolls behind the navigation bar.
+            LazyColumn(
+                Modifier.fillMaxWidth().weight(1f),
+                state = listState,
+                contentPadding = PaddingValues(bottom = padding.calculateBottomPadding()),
+            ) {
                 if (!fixedHeader) item(key = "header") { header() }
                 if (shown.isEmpty()) {
                     item(key = "empty") {
@@ -147,6 +160,16 @@ fun AppListScreen(state: UiState, viewModel: MainViewModel) {
                             style = MaterialTheme.typography.bodyLarge,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.padding(24.dp),
+                        )
+                    }
+                }
+                if (state.tab == AppTab.JUNK && shown.isNotEmpty()) {
+                    item(key = "junk-note") {
+                        Text(
+                            stringResource(R.string.list_junk_note),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
                         )
                     }
                 }
@@ -174,6 +197,7 @@ fun AppListScreen(state: UiState, viewModel: MainViewModel) {
 private fun emptyMessage(tab: AppTab, query: String): Int = when {
     query.isNotBlank() -> R.string.list_empty_search
     tab == AppTab.USER -> R.string.list_empty_user
+    tab == AppTab.JUNK -> R.string.list_empty_junk
     tab == AppTab.SYSTEM -> R.string.list_empty_system
     else -> R.string.list_empty_removed
 }
@@ -186,55 +210,125 @@ private fun ListHeader(
     shown: List<AppEntry>,
     onTab: (AppTab) -> Unit,
     onToggleAll: () -> Unit,
+    onRefresh: () -> Unit,
 ) {
-    val focus = LocalFocusManager.current
-    val counts = remember(state.apps) { state.apps.groupingBy { it.tab() }.eachCount() }
-    Column(Modifier.fillMaxWidth()) {
-        OutlinedTextField(
-            value = query,
-            onValueChange = onQuery,
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
-            label = { Text(stringResource(R.string.list_search)) },
-            leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null) },
-            trailingIcon = if (query.isEmpty()) {
-                null
-            } else {
-                {
-                    IconButton(onClick = { onQuery("") }) {
-                        Icon(Icons.Filled.Clear, stringResource(R.string.list_search_clear))
-                    }
-                }
-            },
-            singleLine = true,
-            keyboardOptions = KeyboardOptions(autoCorrectEnabled = false, imeAction = ImeAction.Search),
-            keyboardActions = KeyboardActions(onSearch = { focus.clearFocus() }),
+    Row(Modifier.fillMaxWidth().padding(top = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+        SearchBar(
+            state = state,
+            query = query,
+            onQuery = onQuery,
+            onTab = onTab,
+            onRefresh = onRefresh,
+            modifier = Modifier.weight(1f).padding(start = 12.dp),
         )
-        Row(
-            Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 4.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            AppTab.entries.forEach { tab ->
-                FilterChip(
-                    selected = state.tab == tab,
-                    onClick = { onTab(tab) },
-                    label = { Text(stringResource(tab.title(), counts[tab] ?: 0)) },
-                    modifier = Modifier.heightIn(min = 48.dp),
-                )
-            }
+        val all = allSelected(state.selected, shown)
+        val description = if (all) {
+            stringResource(R.string.list_clear_shown)
+        } else {
+            stringResource(R.string.list_select_shown, shown.size)
         }
-        if (shown.isNotEmpty()) {
-            TextButton(
-                onClick = onToggleAll,
-                modifier = Modifier.padding(horizontal = 8.dp).heightIn(min = 48.dp),
-            ) {
-                Text(
-                    if (allSelected(state.selected, shown)) {
-                        stringResource(R.string.list_clear_shown)
-                    } else {
-                        stringResource(R.string.list_select_shown, shown.size)
+        // Lines up with the row checkboxes below.
+        TriStateCheckbox(
+            state = when {
+                all -> ToggleableState.On
+                shown.any { it.packageName in state.selected } -> ToggleableState.Indeterminate
+                else -> ToggleableState.Off
+            },
+            onClick = onToggleAll,
+            enabled = shown.isNotEmpty(),
+            modifier = Modifier.padding(horizontal = 2.dp).semantics { contentDescription = description },
+        )
+    }
+}
+
+@Composable
+private fun SearchBar(
+    state: UiState,
+    query: String,
+    onQuery: (String) -> Unit,
+    onTab: (AppTab) -> Unit,
+    onRefresh: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val colors = MaterialTheme.colorScheme
+    val focus = LocalFocusManager.current
+    val counts = remember(state.apps) { AppTab.entries.associateWith { state.apps.count(it::contains) } }
+    // The hint doubles as the label of the current filter.
+    val hint = stringResource(R.string.list_search, stringResource(state.tab.title(), counts.getValue(state.tab)))
+    Surface(modifier.fillMaxWidth(), shape = CircleShape, color = colors.surfaceContainerHigh) {
+        Row(Modifier.heightIn(min = 48.dp).padding(start = 16.dp), verticalAlignment = Alignment.CenterVertically) {
+            Icon(Icons.Filled.Search, contentDescription = null, tint = colors.onSurfaceVariant)
+            BasicTextField(
+                value = query,
+                onValueChange = onQuery,
+                modifier = Modifier
+                    .weight(1f)
+                    .padding(horizontal = 12.dp, vertical = 12.dp)
+                    .semantics { contentDescription = hint },
+                singleLine = true,
+                textStyle = MaterialTheme.typography.bodyLarge.copy(color = colors.onSurface),
+                cursorBrush = SolidColor(colors.primary),
+                keyboardOptions = KeyboardOptions(autoCorrectEnabled = false, imeAction = ImeAction.Search),
+                keyboardActions = KeyboardActions(onSearch = { focus.clearFocus() }),
+                decorationBox = { field ->
+                    Box(contentAlignment = Alignment.CenterStart) {
+                        if (query.isEmpty()) {
+                            Text(
+                                hint,
+                                style = MaterialTheme.typography.bodyLarge,
+                                color = colors.onSurfaceVariant,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier.clearAndSetSemantics {},
+                            )
+                        }
+                        field()
+                    }
+                },
+            )
+            if (query.isNotEmpty()) {
+                IconButton(onClick = { onQuery("") }) {
+                    Icon(Icons.Filled.Clear, stringResource(R.string.list_search_clear))
+                }
+            }
+            FilterMenu(state, counts, onTab, onRefresh)
+        }
+    }
+}
+
+@Composable
+private fun FilterMenu(state: UiState, counts: Map<AppTab, Int>, onTab: (AppTab) -> Unit, onRefresh: () -> Unit) {
+    var open by rememberSaveable { mutableStateOf(false) }
+    Box {
+        IconButton(onClick = { open = true }) {
+            Icon(
+                painterResource(R.drawable.ic_filter),
+                stringResource(R.string.list_filter),
+                tint = MaterialTheme.colorScheme.primary,
+            )
+        }
+        DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+            AppTab.entries.forEach { tab ->
+                DropdownMenuItem(
+                    text = { Text(stringResource(tab.title(), counts.getValue(tab))) },
+                    leadingIcon = { RadioButton(selected = state.tab == tab, onClick = null) },
+                    onClick = {
+                        open = false
+                        onTab(tab)
                     },
+                    modifier = Modifier.semantics { selected = state.tab == tab },
                 )
             }
+            HorizontalDivider()
+            DropdownMenuItem(
+                text = { Text(stringResource(R.string.list_refresh)) },
+                leadingIcon = { Icon(Icons.Filled.Refresh, contentDescription = null) },
+                enabled = !state.refreshing && state.run == null,
+                onClick = {
+                    open = false
+                    onRefresh()
+                },
+            )
         }
     }
 }
@@ -242,6 +336,7 @@ private fun ListHeader(
 @StringRes
 private fun AppTab.title(): Int = when (this) {
     AppTab.USER -> R.string.list_tab_user
+    AppTab.JUNK -> R.string.list_tab_junk
     AppTab.SYSTEM -> R.string.list_tab_system
     AppTab.REMOVED -> R.string.list_tab_removed
 }
@@ -254,10 +349,10 @@ private fun AppRow(app: AppEntry, selected: Boolean, onToggle: () -> Unit) {
         modifier = Modifier
             .fillMaxWidth()
             .toggleable(value = selected, role = Role.Checkbox, onValueChange = { onToggle() })
-            .heightIn(min = 72.dp)
-            .padding(horizontal = 16.dp, vertical = 10.dp),
+            .heightIn(min = 56.dp)
+            .padding(horizontal = 16.dp, vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(16.dp),
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         AppIcon(app)
         Column(Modifier.weight(1f)) {
@@ -266,6 +361,8 @@ private fun AppRow(app: AppEntry, selected: Boolean, onToggle: () -> Unit) {
                 app.packageName,
                 style = MaterialTheme.typography.bodySmall,
                 color = colors.onSurfaceVariant,
+                maxLines = 1,
+                overflow = TextOverflow.MiddleEllipsis,
             )
             FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 if (app.isCritical) {
@@ -288,12 +385,12 @@ private fun Tag(@StringRes text: Int, container: Color, content: Color) {
         color = container,
         contentColor = content,
         shape = RoundedCornerShape(6.dp),
-        modifier = Modifier.padding(top = 4.dp),
+        modifier = Modifier.padding(top = 2.dp),
     ) {
         Text(
             stringResource(text),
-            style = MaterialTheme.typography.labelMedium,
-            modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
+            style = MaterialTheme.typography.labelSmall,
+            modifier = Modifier.padding(horizontal = 6.dp, vertical = 1.dp),
         )
     }
 }
@@ -315,7 +412,7 @@ private fun SelectionBar(
                 .windowInsetsPadding(
                     WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom),
                 )
-                .padding(start = 4.dp, end = 16.dp, top = 8.dp, bottom = 8.dp),
+                .padding(start = 4.dp, end = 12.dp, top = 4.dp, bottom = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(4.dp),
         ) {

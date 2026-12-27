@@ -50,11 +50,14 @@
     <string name="pair_failed_not_paired">The phone did not accept SACA. Open a new pairing code and try again.</string>
     <string name="pair_failed_lost">The connection dropped while pairing. Check Wi-Fi and try again.</string>
     <string name="pair_failed_unknown">Something went wrong. Turn Wireless debugging off and on, then try again.</string>
-    <string name="list_title">Apps</string>
     <string name="list_tab_user">User apps (%1$d)</string>
+    <string name="list_tab_junk">Junk apps (%1$d)</string>
+    <string name="list_empty_junk">No known junk apps found.</string>
+    <string name="list_junk_note">Suggested from a list of known ad and tracking apps. Check before removing.</string>
     <string name="list_tab_system">System apps (%1$d)</string>
     <string name="list_tab_removed">Removed or disabled (%1$d)</string>
-    <string name="list_search">Search by name or package</string>
+    <string name="list_search">Search: %1$s</string>
+    <string name="list_filter">Filter apps</string>
     <string name="list_search_clear">Clear search</string>
     <string name="list_refresh">Refresh the list</string>
     <string name="list_refreshing">Refreshing the list</string>
@@ -77,7 +80,7 @@
     <string name="confirm_remove_title">Remove these apps? (%1$d)</string>
     <string name="confirm_restore_title">Restore these apps? (%1$d)</string>
     <string name="confirm_user_note">Apps you installed lose their data. To get them back you must install them again.</string>
-    <string name="confirm_system_note">System apps can be restored later from the “Removed or disabled” list, but their data may be lost.</string>
+    <string name="confirm_system_note">System apps can be restored later from the “Removed or disabled” filter, but their data may be lost.</string>
     <string name="confirm_restore_note">These apps will be installed or turned on again. Data that was deleted does not come back.</string>
     <string name="confirm_critical_title">Critical apps (%1$d)</string>
     <string name="confirm_critical_body">Removing these can stop calls, networking or the screen from working, or keep the phone from starting. You may need a factory reset to recover.</string>

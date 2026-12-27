@@ -7,15 +7,20 @@ import java.text.Normalizer
 import java.util.Locale
 
 enum class AppTab {
-    USER, SYSTEM, REMOVED;
+    USER, JUNK, SYSTEM, REMOVED;
 
     val restores: Boolean get() = this == REMOVED
 }
 
-fun AppEntry.tab(): AppTab = when {
-    status != AppStatus.ENABLED -> AppTab.REMOVED
-    isSystem -> AppTab.SYSTEM
-    else -> AppTab.USER
+/** Junk apps are also listed under user or system apps. */
+fun AppTab.contains(app: AppEntry): Boolean {
+    val enabled = app.status == AppStatus.ENABLED
+    return when (this) {
+        AppTab.USER -> enabled && !app.isSystem
+        AppTab.JUNK -> enabled && app.isJunk
+        AppTab.SYSTEM -> enabled && app.isSystem
+        AppTab.REMOVED -> !enabled
+    }
 }
 
 private val combiningMarks = Regex("\\p{Mn}+")
@@ -28,7 +33,7 @@ fun normalizeForSearch(text: String): String =
         .replace('đ', 'd')
 
 fun filterApps(apps: List<AppEntry>, tab: AppTab, query: String): List<AppEntry> {
-    val inTab = apps.filter { it.tab() == tab }
+    val inTab = apps.filter(tab::contains)
     val needle = normalizeForSearch(query.trim())
     if (needle.isEmpty()) return inTab
     return inTab.filter {
@@ -36,9 +41,9 @@ fun filterApps(apps: List<AppEntry>, tab: AppTab, query: String): List<AppEntry>
     }
 }
 
-/** Selected apps the current tab's action applies to: remove covers user and system apps. */
+/** Selected apps the current tab's action applies to: remove covers every enabled app. */
 fun actionTargets(apps: List<AppEntry>, selected: Set<String>, tab: AppTab): List<AppEntry> =
-    apps.filter { it.packageName in selected && it.tab().restores == tab.restores }
+    apps.filter { it.packageName in selected && AppTab.REMOVED.contains(it) == tab.restores }
 
 fun toggle(selected: Set<String>, packageName: String): Set<String> =
     if (packageName in selected) selected - packageName else selected + packageName

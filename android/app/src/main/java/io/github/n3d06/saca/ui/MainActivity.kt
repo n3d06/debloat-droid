@@ -9,6 +9,7 @@ import android.media.projection.MediaProjectionConfig
 import android.media.projection.MediaProjectionManager
 import android.os.Build
 import android.os.Bundle
+import android.os.SystemClock
 import android.provider.Settings
 import android.widget.Toast
 import androidx.activity.ComponentActivity
@@ -20,6 +21,7 @@ import androidx.compose.runtime.getValue
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import androidx.core.os.bundleOf
+import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.n3d06.saca.R
 import io.github.n3d06.saca.core.PairingStatus
@@ -42,6 +44,11 @@ class MainActivity : ComponentActivity() {
         }
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        val startedAt = SystemClock.elapsedRealtime()
+        // Bridges a quick reconnect, but never hides a slow one.
+        installSplashScreen().setKeepOnScreenCondition {
+            viewModel.ui.value.phase == Phase.CONNECTING && SystemClock.elapsedRealtime() - startedAt < SPLASH_MAX_MS
+        }
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         setContent {
@@ -149,5 +156,9 @@ class MainActivity : ComponentActivity() {
             }
         }
         Toast.makeText(this, R.string.connect_settings_failed, Toast.LENGTH_LONG).show()
+    }
+
+    private companion object {
+        const val SPLASH_MAX_MS = 800L
     }
 }

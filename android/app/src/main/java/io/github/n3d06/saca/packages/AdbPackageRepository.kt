@@ -29,12 +29,14 @@ class AdbPackageRepository(context: Context, adb: AdbClient) : PackageRepository
         val inUse = packagesInUse()
         states
             .map {
+                val critical = isKnownCritical(it.name) || it.name in inUse
                 AppEntry(
                     packageName = it.name,
                     label = labels[it.name] ?: it.name,
                     isSystem = it.isSystem,
                     status = it.status,
-                    isCritical = isKnownCritical(it.name) || it.name in inUse,
+                    isCritical = critical,
+                    isJunk = !critical && isKnownJunk(it.name),
                 )
             }
             .sortedWith(compareBy(Collator.getInstance()) { it.label })

@@ -68,6 +68,8 @@ data class AppEntry(
     val status: AppStatus,
     /** Removing it commonly breaks the device. */
     val isCritical: Boolean,
+    /** Known ad, tracking or promotional app that is safe to suggest for removal. */
+    val isJunk: Boolean = false,
 )
 
 sealed interface ActionResult {
