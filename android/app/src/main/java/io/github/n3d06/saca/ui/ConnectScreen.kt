@@ -97,7 +97,11 @@ private fun ReconnectContent(state: UiState, actions: ConnectActions, onPairAgai
     }
     ConnectLayout(
         bottom = {
-            PrimaryButton(R.string.connect_open_settings, actions.openDeveloperSettings)
+            if (state.wifi) {
+                PrimaryButton(R.string.connect_open_settings, actions.openDeveloperSettings)
+            } else {
+                PrimaryButton(R.string.connect_wifi_button, actions.openWifi)
+            }
             SecondaryButton(R.string.connect_retry, actions.retry)
         },
     ) {
@@ -105,7 +109,7 @@ private fun ReconnectContent(state: UiState, actions: ConnectActions, onPairAgai
         // The Wi-Fi notice below already says what to do.
         if (state.wifi) Text(stringResource(body), style = MaterialTheme.typography.bodyLarge)
         if (state.checking) StatusCard(R.string.connect_checking, null, busy = true)
-        EnvironmentNotices(state, actions)
+        EnvironmentNotices(state, actions, wifiBelow = true)
         LinkButton(R.string.connect_pair_again, onPairAgain)
     }
 }
@@ -119,6 +123,10 @@ private fun PairingContent(state: UiState, pairing: PairingState, actions: Conne
                 active -> {
                     PrimaryButton(R.string.connect_open_settings, actions.openDeveloperSettings)
                     SecondaryButton(R.string.connect_cancel, actions.cancelPairing)
+                }
+                !state.wifi -> {
+                    PrimaryButton(R.string.connect_wifi_button, actions.openWifi)
+                    SecondaryButton(R.string.connect_button) { actions.pair(false) }
                 }
                 !state.developerOptions -> {
                     PrimaryButton(R.string.connect_dev_button, actions.openAboutPhone)
@@ -144,7 +152,7 @@ private fun PairingContent(state: UiState, pairing: PairingState, actions: Conne
                 StatusCard(R.string.pair_failed_title, pairing.error.pairingMessage(), isError = true)
             PairingState.Idle, PairingState.Success -> ConnectErrorCard(state)
         }
-        EnvironmentNotices(state, actions)
+        EnvironmentNotices(state, actions, wifiBelow = !active, developerBelow = !active && state.wifi)
         if (!active) {
             Text(stringResource(R.string.connect_intro), style = MaterialTheme.typography.bodyLarge)
             Steps()
@@ -178,18 +186,24 @@ private fun ConnectErrorCard(state: UiState) {
     }
 }
 
+/** The flags say which step the bottom button already offers, so it is not shown twice. */
 @Composable
-private fun EnvironmentNotices(state: UiState, actions: ConnectActions) {
+private fun EnvironmentNotices(
+    state: UiState,
+    actions: ConnectActions,
+    wifiBelow: Boolean = false,
+    developerBelow: Boolean = false,
+) {
     if (!state.wifi) {
         Notice(
             R.string.connect_wifi_title, R.string.connect_wifi_body,
-            warning = true, action = R.string.connect_wifi_button, onAction = actions.openWifi,
+            warning = true, action = R.string.connect_wifi_button.takeUnless { wifiBelow }, onAction = actions.openWifi,
         )
     }
     if (!state.developerOptions) {
         Notice(
             R.string.connect_dev_title, R.string.connect_dev_body,
-            warning = true, action = R.string.connect_dev_button, onAction = actions.openAboutPhone,
+            warning = true, action = R.string.connect_dev_button.takeUnless { developerBelow }, onAction = actions.openAboutPhone,
         )
     }
     if (state.notificationsNeeded) {
@@ -212,7 +226,7 @@ private fun ConnectLayout(bottom: @Composable () -> Unit, content: @Composable (
                         .windowInsetsPadding(
                             WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom),
                         )
-                        .padding(horizontal = 20.dp, vertical = 12.dp),
+                        .padding(horizontal = 16.dp, vertical = 12.dp),
                     contentAlignment = Alignment.Center,
                 ) {
                     Column(
@@ -228,7 +242,7 @@ private fun ConnectLayout(bottom: @Composable () -> Unit, content: @Composable (
             contentAlignment = Alignment.TopCenter,
         ) {
             Column(
-                Modifier.widthIn(max = 600.dp).fillMaxWidth().padding(20.dp),
+                Modifier.widthIn(max = 600.dp).fillMaxWidth().padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp),
             ) { content() }
         }
@@ -373,7 +387,7 @@ private fun Notice(
         ) {
             Text(stringResource(body), style = MaterialTheme.typography.bodyMedium)
             if (action != null) {
-                OutlinedButton(onClick = onAction, modifier = Modifier.heightIn(min = 48.dp)) {
+                OutlinedButton(onClick = onAction, modifier = Modifier.padding(top = 4.dp).heightIn(min = 48.dp)) {
                     Text(stringResource(action))
                 }
             }

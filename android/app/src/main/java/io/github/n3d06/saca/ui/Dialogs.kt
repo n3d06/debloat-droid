@@ -144,7 +144,7 @@ private fun CriticalWarning(critical: List<AppEntry>, accepted: Boolean, onAccep
                     .toggleable(value = accepted, role = Role.Checkbox, onValueChange = onAccepted)
                     .heightIn(min = 48.dp),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 Checkbox(checked = accepted, onCheckedChange = null)
                 Text(stringResource(R.string.confirm_critical_check), Modifier.weight(1f))
@@ -193,8 +193,7 @@ fun RunDialog(run: RunState, onCancel: () -> Unit, onDismiss: () -> Unit) {
         },
         text = {
             LazyColumn(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                if (!run.finished) item { Progress(run) }
-                item { Counts(run) }
+                if (run.finished) item { Counts(run) } else item { Progress(run) }
                 if (run.connectionLost) item { Text(stringResource(R.string.run_lost_body)) }
                 if (run.finished && run.disabledInstead > 0) {
                     item { Text(stringResource(R.string.run_disabled_note)) }
@@ -250,13 +249,7 @@ private fun Progress(run: RunState) {
 
 @Composable
 private fun Counts(run: RunState) {
-    Column(
-        if (run.finished) {
-            Modifier.semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite }
-        } else {
-            Modifier
-        },
-    ) {
+    Column(Modifier.semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite }) {
         Text(
             stringResource(
                 when (run.mode) {
@@ -267,8 +260,8 @@ private fun Counts(run: RunState) {
                 run.succeeded,
             ),
         )
-        if (run.mode == RunMode.REMOVE) Text(stringResource(R.string.run_count_disabled, run.disabledInstead))
-        Text(stringResource(R.string.run_count_failed, run.failures.size))
+        if (run.disabledInstead > 0) Text(stringResource(R.string.run_count_disabled, run.disabledInstead))
+        if (run.failures.isNotEmpty()) Text(stringResource(R.string.run_count_failed, run.failures.size))
     }
 }
 

@@ -1,76 +1,73 @@
 package io.github.n3d06.saca.ui
 
-import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.dynamicDarkColorScheme
-import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
+
+// Neutral greys with a pale blue accent, the same on every phone whatever its wallpaper.
+// Keep background in step with window_background in colors.xml.
 
 private val LightColors = lightColorScheme(
-    primary = Color(0xFF00696B),
-    onPrimary = Color.White,
-    primaryContainer = Color(0xFFCDE8E6),
-    onPrimaryContainer = Color(0xFF002020),
-    secondary = Color(0xFF4A6362),
-    onSecondary = Color.White,
-    secondaryContainer = Color(0xFFCDE8E6),
-    onSecondaryContainer = Color(0xFF051F1F),
-    background = Color(0xFFF7FAF9),
-    onBackground = Color(0xFF191C1C),
-    surface = Color(0xFFF7FAF9),
-    onSurface = Color(0xFF191C1C),
-    surfaceVariant = Color(0xFFDAE5E3),
-    onSurfaceVariant = Color(0xFF3F4948),
-    outline = Color(0xFF6F7978),
-    outlineVariant = Color(0xFFBEC9C7),
-    surfaceTint = Color(0xFF00696B),
-    surfaceContainerLowest = Color.White,
-    surfaceContainerLow = Color(0xFFF1F5F4),
-    surfaceContainer = Color(0xFFEBEFEE),
-    surfaceContainerHigh = Color(0xFFE5E9E8),
-    surfaceContainerHighest = Color(0xFFDFE4E3),
+    primary = Color(0xFF585E6C),
+    onPrimary = Color(0xFFFFFFFF),
+    primaryContainer = Color(0xFFDCE2F2),
+    onPrimaryContainer = Color(0xFF414753),
+    secondary = Color(0xFF5D5E62),
+    onSecondary = Color(0xFFFFFFFF),
+    secondaryContainer = Color(0xFFE3E2E7),
+    onSecondaryContainer = Color(0xFF46474B),
+    tertiary = Color(0xFF685C50),
+    onTertiary = Color(0xFFFFFFFF),
+    tertiaryContainer = Color(0xFFF1E0CF),
+    onTertiaryContainer = Color(0xFF4F4539),
+    background = Color(0xFFFBF9FA),
+    onBackground = Color(0xFF1B1B1D),
+    surface = Color(0xFFFBF9FA),
+    onSurface = Color(0xFF1B1B1D),
+    surfaceVariant = Color(0xFFE4E2E3),
+    onSurfaceVariant = Color(0xFF474648),
+    outline = Color(0xFF78767A),
+    outlineVariant = Color(0xFFC8C6C7),
+    surfaceTint = Color(0xFF585E6C),
+    surfaceContainerLowest = Color(0xFFFFFFFF),
+    surfaceContainerLow = Color(0xFFF5F3F4),
+    surfaceContainer = Color(0xFFEFEDEE),
+    surfaceContainerHigh = Color(0xFFE9E7E8),
+    surfaceContainerHighest = Color(0xFFE4E2E3),
 )
 
 private val DarkColors = darkColorScheme(
-    primary = Color(0xFF80D4D2),
-    onPrimary = Color(0xFF003737),
-    primaryContainer = Color(0xFF1E4E4E),
-    onPrimaryContainer = Color(0xFFCDE8E6),
-    secondary = Color(0xFFB1CCCA),
-    onSecondary = Color(0xFF1C3534),
-    secondaryContainer = Color(0xFF334B4A),
-    onSecondaryContainer = Color(0xFFCDE8E6),
-    background = Color(0xFF0F1514),
-    onBackground = Color(0xFFDEE4E2),
-    surface = Color(0xFF0F1514),
-    onSurface = Color(0xFFDEE4E2),
-    surfaceVariant = Color(0xFF3F4948),
-    onSurfaceVariant = Color(0xFFBEC9C7),
-    outline = Color(0xFF899392),
-    outlineVariant = Color(0xFF3F4948),
-    surfaceTint = Color(0xFF80D4D2),
-    surfaceContainerLowest = Color(0xFF0A0F0F),
-    surfaceContainerLow = Color(0xFF171D1C),
-    surfaceContainer = Color(0xFF1B2120),
-    surfaceContainerHigh = Color(0xFF252B2B),
-    surfaceContainerHighest = Color(0xFF303635),
+    primary = Color(0xFFC0C6D6),
+    onPrimary = Color(0xFF2A303C),
+    primaryContainer = Color(0xFF414753),
+    onPrimaryContainer = Color(0xFFDCE2F2),
+    secondary = Color(0xFFC6C6CB),
+    onSecondary = Color(0xFF2F3034),
+    secondaryContainer = Color(0xFF46474B),
+    onSecondaryContainer = Color(0xFFE3E2E7),
+    tertiary = Color(0xFFD4C4B4),
+    onTertiary = Color(0xFF382F24),
+    tertiaryContainer = Color(0xFF4F4539),
+    onTertiaryContainer = Color(0xFFF1E0CF),
+    background = Color(0xFF131315),
+    onBackground = Color(0xFFE4E2E3),
+    surface = Color(0xFF131315),
+    onSurface = Color(0xFFE4E2E3),
+    surfaceVariant = Color(0xFF474648),
+    onSurfaceVariant = Color(0xFFC8C6C7),
+    outline = Color(0xFF929093),
+    outlineVariant = Color(0xFF474648),
+    surfaceTint = Color(0xFFC0C6D6),
+    surfaceContainerLowest = Color(0xFF0E0E10),
+    surfaceContainerLow = Color(0xFF1B1B1D),
+    surfaceContainer = Color(0xFF1F1F21),
+    surfaceContainerHigh = Color(0xFF2A2A2A),
+    surfaceContainerHighest = Color(0xFF353537),
 )
 
 @Composable
-fun SacaTheme(content: @Composable () -> Unit) {
-    val dark = isSystemInDarkTheme()
-    val context = LocalContext.current
-    val colors = when {
-        // Colours from the wallpaper, Android 12+
-        Build.VERSION.SDK_INT >= Build.VERSION_CODES.S ->
-            if (dark) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
-        dark -> DarkColors
-        else -> LightColors
-    }
-    MaterialTheme(colorScheme = colors, content = content)
-}
+fun SacaTheme(content: @Composable () -> Unit) =
+    MaterialTheme(colorScheme = if (isSystemInDarkTheme()) DarkColors else LightColors, content = content)

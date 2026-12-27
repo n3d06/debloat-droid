@@ -49,12 +49,12 @@
     <string name="pair_failed_not_paired">Điện thoại chưa chấp nhận SACA. Hãy mở mã ghép nối mới rồi thử lại.</string>
     <string name="pair_failed_lost">Mất kết nối khi đang ghép nối. Kiểm tra Wi-Fi rồi thử lại.</string>
     <string name="pair_failed_unknown">Đã có lỗi xảy ra. Hãy tắt rồi bật lại Gỡ lỗi không dây và thử lại.</string>
-    <string name="list_tab_user">App đã cài (%1$d)</string>
-    <string name="list_tab_junk">App rác (%1$d)</string>
+    <string name="list_tab_user">App đã cài</string>
+    <string name="list_tab_junk">App rác</string>
     <string name="list_empty_junk">Không thấy app rác nào đã biết.</string>
     <string name="list_junk_note">Đã đối chiếu nhiều danh sách cộng đồng. Hãy đọc ghi chú dưới từng app trước khi gỡ.</string>
-    <string name="list_tab_system">App hệ thống (%1$d)</string>
-    <string name="list_tab_removed">Đã gỡ hoặc tắt (%1$d)</string>
+    <string name="list_tab_system">App hệ thống</string>
+    <string name="list_tab_removed">Đã gỡ, tắt</string>
     <string name="list_search">Tìm: %1$s</string>
     <string name="list_filter">Lọc ứng dụng</string>
     <string name="list_search_clear">Xóa nội dung tìm</string>
@@ -81,7 +81,7 @@
     <string name="confirm_remove_title">Gỡ các app này? (%1$d)</string>
     <string name="confirm_restore_title">Khôi phục các app này? (%1$d)</string>
     <string name="confirm_user_note">App bạn tự cài sẽ mất dữ liệu. Muốn dùng lại, bạn phải cài lại.</string>
-    <string name="confirm_system_note">App hệ thống có thể khôi phục sau trong bộ lọc “Đã gỡ hoặc tắt”, nhưng dữ liệu của app có thể bị mất.</string>
+    <string name="confirm_system_note">App hệ thống có thể khôi phục sau trong bộ lọc “Đã gỡ, tắt”, nhưng dữ liệu của app có thể bị mất.</string>
     <string name="confirm_restore_note">Các app này sẽ được cài lại hoặc bật lại. Dữ liệu đã xóa sẽ không quay lại.</string>
     <string name="confirm_critical_title">App quan trọng (%1$d)</string>
     <string name="confirm_critical_body">Gỡ hoặc tắt các app này có thể làm hỏng cuộc gọi, mạng, màn hình, hoặc khiến máy không khởi động được. Có thể bạn phải khôi phục cài đặt gốc.</string>
@@ -114,7 +114,7 @@
     <string name="action_disable">Tắt</string>
     <string name="action_back">Quay lại</string>
     <string name="confirm_disable_title">Tắt các app này? (%1$d)</string>
-    <string name="confirm_disable_note">App sẽ ẩn đi và ngừng chạy nhưng vẫn giữ dữ liệu. Bạn có thể bật lại trong bộ lọc “Đã gỡ hoặc tắt”.</string>
+    <string name="confirm_disable_note">App sẽ ẩn đi và ngừng chạy nhưng vẫn giữ dữ liệu. Bạn có thể bật lại trong bộ lọc “Đã gỡ, tắt”.</string>
     <string name="run_disabling">Đang tắt app…</string>
     <string name="run_count_disabled_ok">Đã tắt: %1$d</string>
     <string name="history_title">Lịch sử</string>

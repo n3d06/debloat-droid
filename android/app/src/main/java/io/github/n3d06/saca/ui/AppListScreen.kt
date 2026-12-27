@@ -104,7 +104,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.toggleableState
 import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.text.input.ImeAction
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import io.github.n3d06.saca.R
@@ -336,7 +335,7 @@ private fun ListHeader(
             onSort = onSort,
             menu = menu,
             onLeave = onLeaveSearch,
-            modifier = Modifier.weight(1f).padding(start = 12.dp),
+            modifier = Modifier.weight(1f).padding(start = 16.dp),
         )
         val all = allSelected(state.selected, shown)
         val description = if (all) {
@@ -353,7 +352,7 @@ private fun ListHeader(
             },
             onClick = onToggleAll,
             enabled = shown.isNotEmpty(),
-            modifier = Modifier.padding(horizontal = 2.dp).semantics { contentDescription = description },
+            modifier = Modifier.padding(end = 4.dp).semantics { contentDescription = description },
         )
     }
 }
@@ -372,7 +371,8 @@ private fun SearchBar(
     val colors = MaterialTheme.colorScheme
     val counts = remember(state.apps) { AppTab.entries.associateWith { state.apps.count(it::contains) } }
     // The hint doubles as the label of the current filter.
-    val hint = stringResource(R.string.list_search, stringResource(state.tab.title(), counts.getValue(state.tab)))
+    val hint = stringResource(state.tab.title())
+    val searchLabel = stringResource(R.string.list_search, hint)
     Surface(modifier.fillMaxWidth(), shape = CircleShape, color = colors.surfaceContainerHigh) {
         Row(Modifier.heightIn(min = 48.dp).padding(start = 16.dp), verticalAlignment = Alignment.CenterVertically) {
             Icon(Icons.Filled.Search, contentDescription = null, tint = colors.onSurfaceVariant)
@@ -382,7 +382,7 @@ private fun SearchBar(
                 modifier = Modifier
                     .weight(1f)
                     .padding(horizontal = 12.dp, vertical = 12.dp)
-                    .semantics { contentDescription = hint },
+                    .semantics { contentDescription = searchLabel },
                 singleLine = true,
                 textStyle = MaterialTheme.typography.bodyLarge.copy(color = colors.onSurface),
                 cursorBrush = SolidColor(colors.primary),
@@ -440,7 +440,7 @@ private fun FilterMenu(
         DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
             AppTab.entries.forEach { tab ->
                 DropdownMenuItem(
-                    text = { Text(stringResource(tab.title(), counts.getValue(tab))) },
+                    text = { Text(stringResource(R.string.list_tab_count, stringResource(tab.title()), counts.getValue(tab))) },
                     leadingIcon = { RadioButton(selected = state.tab == tab, onClick = null) },
                     onClick = {
                         open = false
@@ -538,7 +538,7 @@ private fun AppRow(
 ) {
     val context = LocalContext.current
     val colors = MaterialTheme.colorScheme
-    Row(
+    Column(
         modifier = Modifier
             .fillMaxWidth()
             .combinedClickable(
@@ -548,56 +548,78 @@ private fun AppRow(
                 onClick = onToggle,
             )
             .semantics { toggleableState = ToggleableState(selected) }
-            .heightIn(min = 56.dp)
             .padding(horizontal = 16.dp, vertical = 6.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        AppIcon(app)
-        Column(Modifier.weight(1f)) {
-            Text(app.label, style = MaterialTheme.typography.bodyLarge)
-            Text(
-                app.packageName,
-                style = MaterialTheme.typography.bodySmall,
-                color = colors.onSurfaceVariant,
-                maxLines = 1,
-                overflow = TextOverflow.MiddleEllipsis,
-            )
-            app.junk?.takeIf { explainJunk }?.let { junk ->
+        // The icon and the checkbox stay level with the name, whatever follows below.
+        Row(
+            modifier = Modifier.heightIn(min = 44.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            AppIcon(app)
+            Column(Modifier.weight(1f)) {
                 Text(
-                    stringResource(junk.description),
-                    style = MaterialTheme.typography.bodySmall,
-                    modifier = Modifier.padding(top = 2.dp),
+                    app.label,
+                    style = MaterialTheme.typography.bodyLarge,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
                 )
-                if (junk.losesFeature) {
-                    Tag(R.string.junk_consider, colors.tertiaryContainer, colors.onTertiaryContainer)
-                } else {
-                    Tag(R.string.junk_safe, colors.secondaryContainer, colors.onSecondaryContainer)
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(
+                        app.packageName,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = colors.onSurfaceVariant,
+                        maxLines = 1,
+                        overflow = TextOverflow.MiddleEllipsis,
+                        modifier = Modifier.weight(1f),
+                    )
+                    if (detail != null) {
+                        Text(
+                            detail,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = colors.onSurfaceVariant,
+                            maxLines = 1,
+                        )
+                    }
                 }
             }
-            if (app.isCritical || app.status != AppStatus.ENABLED) FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
-            ) {
-                if (app.isCritical) {
-                    Tag(R.string.list_critical, colors.errorContainer, colors.onErrorContainer)
+            Checkbox(checked = selected, onCheckedChange = null)
+        }
+        val junk = app.junk?.takeIf { explainJunk }
+        if (junk != null || app.isCritical || app.status != AppStatus.ENABLED) {
+            // Same left and right edge as the name: past the icon, up to the checkbox.
+            Column(Modifier.padding(start = 52.dp, end = 36.dp)) {
+                if (junk != null) {
+                    Text(
+                        stringResource(junk.description),
+                        style = MaterialTheme.typography.bodySmall,
+                        modifier = Modifier.padding(top = 2.dp),
+                    )
                 }
-                when (app.status) {
-                    AppStatus.REMOVED -> Tag(R.string.list_status_removed, colors.surfaceVariant, colors.onSurfaceVariant)
-                    AppStatus.DISABLED -> Tag(R.string.list_status_disabled, colors.surfaceVariant, colors.onSurfaceVariant)
-                    AppStatus.ENABLED -> Unit
+                FlowRow(
+                    modifier = Modifier.padding(top = 4.dp, bottom = 2.dp),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    verticalArrangement = Arrangement.spacedBy(4.dp),
+                ) {
+                    when {
+                        junk == null -> Unit
+                        junk.losesFeature ->
+                            Tag(R.string.junk_consider, colors.tertiaryContainer, colors.onTertiaryContainer)
+                        else -> Tag(R.string.junk_safe, colors.secondaryContainer, colors.onSecondaryContainer)
+                    }
+                    if (app.isCritical) {
+                        Tag(R.string.list_critical, colors.errorContainer, colors.onErrorContainer)
+                    }
+                    when (app.status) {
+                        AppStatus.REMOVED ->
+                            Tag(R.string.list_status_removed, colors.surfaceVariant, colors.onSurfaceVariant)
+                        AppStatus.DISABLED ->
+                            Tag(R.string.list_status_disabled, colors.surfaceVariant, colors.onSurfaceVariant)
+                        AppStatus.ENABLED -> Unit
+                    }
                 }
             }
         }
-        if (detail != null) {
-            Text(
-                detail,
-                style = MaterialTheme.typography.labelMedium,
-                color = colors.onSurfaceVariant,
-                textAlign = TextAlign.End,
-                modifier = Modifier.widthIn(max = 88.dp),
-            )
-        }
-        Checkbox(checked = selected, onCheckedChange = null)
     }
 }
 
@@ -616,7 +638,6 @@ private fun Tag(@StringRes text: Int, container: Color, content: Color) {
         color = container,
         contentColor = content,
         shape = RoundedCornerShape(6.dp),
-        modifier = Modifier.padding(top = 2.dp),
     ) {
         Text(
             stringResource(text),
@@ -643,7 +664,7 @@ private fun SelectionBar(
             .windowInsetsPadding(
                 WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom),
             )
-            .padding(horizontal = 12.dp, vertical = 8.dp),
+            .padding(horizontal = 16.dp, vertical = 8.dp),
         contentAlignment = Alignment.Center,
     ) {
         Surface(
@@ -655,7 +676,6 @@ private fun SelectionBar(
             Row(
                 Modifier.fillMaxWidth().padding(4.dp),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(4.dp),
             ) {
                 IconButton(onClick = onClear) {
                     Icon(Icons.Filled.Clear, stringResource(R.string.list_clear_all))

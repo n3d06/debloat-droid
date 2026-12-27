@@ -1,6 +1,6 @@
 package io.github.n3d06.saca.ui
 
-import android.text.format.DateUtils
+import android.text.format.DateFormat
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -33,6 +33,7 @@ import androidx.compose.ui.unit.dp
 import io.github.n3d06.saca.R
 import io.github.n3d06.saca.core.RunMode
 import io.github.n3d06.saca.data.HistoryBatch
+import java.util.Date
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -53,8 +54,8 @@ fun HistoryScreen(state: UiState, onUndo: (HistoryBatch) -> Unit, onBack: () -> 
     ) { padding ->
         LazyColumn(
             contentPadding = PaddingValues(
-                start = 12.dp, end = 12.dp,
-                top = padding.calculateTopPadding(), bottom = padding.calculateBottomPadding() + 12.dp,
+                start = 16.dp, end = 16.dp,
+                top = padding.calculateTopPadding(), bottom = padding.calculateBottomPadding() + 16.dp,
             ),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
@@ -64,7 +65,7 @@ fun HistoryScreen(state: UiState, onUndo: (HistoryBatch) -> Unit, onBack: () -> 
                         stringResource(R.string.history_empty),
                         style = MaterialTheme.typography.bodyLarge,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.padding(12.dp),
+                        modifier = Modifier.padding(vertical = 12.dp),
                     )
                 }
             }
@@ -94,10 +95,11 @@ private fun BatchCard(batch: HistoryBatch, state: UiState, onUndo: (HistoryBatch
                 style = MaterialTheme.typography.titleMedium,
             )
             Text(
-                DateUtils.formatDateTime(
-                    context, batch.time,
-                    DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_SHOW_TIME or DateUtils.FORMAT_SHOW_YEAR,
-                ),
+                remember(batch.time) {
+                    val time = Date(batch.time)
+                    DateFormat.getMediumDateFormat(context).format(time) + " · " +
+                        DateFormat.getTimeFormat(context).format(time)
+                },
                 style = MaterialTheme.typography.bodySmall,
                 color = colors.onSurfaceVariant,
             )
@@ -119,7 +121,7 @@ private fun BatchCard(batch: HistoryBatch, state: UiState, onUndo: (HistoryBatch
                     FilledTonalButton(
                         onClick = { onUndo(batch) },
                         enabled = state.run == null,
-                        modifier = Modifier.heightIn(min = 48.dp),
+                        modifier = Modifier.padding(top = 4.dp).heightIn(min = 48.dp),
                     ) { Text(stringResource(R.string.history_undo, undoable)) }
                 }
             }

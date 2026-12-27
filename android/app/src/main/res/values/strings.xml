@@ -50,12 +50,12 @@
     <string name="pair_failed_not_paired">The phone did not accept SACA. Open a new pairing code and try again.</string>
     <string name="pair_failed_lost">The connection dropped while pairing. Check Wi-Fi and try again.</string>
     <string name="pair_failed_unknown">Something went wrong. Turn Wireless debugging off and on, then try again.</string>
-    <string name="list_tab_user">User apps (%1$d)</string>
-    <string name="list_tab_junk">Junk apps (%1$d)</string>
+    <string name="list_tab_user">User apps</string>
+    <string name="list_tab_junk">Junk apps</string>
     <string name="list_empty_junk">No known junk apps found.</string>
     <string name="list_junk_note">Checked against several community lists. Read the note under each app before removing.</string>
-    <string name="list_tab_system">System apps (%1$d)</string>
-    <string name="list_tab_removed">Removed or disabled (%1$d)</string>
+    <string name="list_tab_system">System apps</string>
+    <string name="list_tab_removed">Removed or disabled</string>
     <string name="list_search">Search: %1$s</string>
     <string name="list_filter">Filter apps</string>
     <string name="list_search_clear">Clear search</string>
@@ -137,4 +137,5 @@
     <string name="usage_body">To show app sizes and when each app was last used, SACA needs Android’s usage access. SACA turns it on over the current connection. The data stays on this phone, and you can turn it off in Settings at any time.</string>
     <string name="usage_allow">Allow</string>
     <string name="usage_failed">The phone did not allow this. Turn on usage access for SACA here.</string>
+    <string name="list_tab_count" translatable="false">%1$s (%2$d)</string>
 </resources>
