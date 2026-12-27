@@ -5,12 +5,14 @@ import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
@@ -40,12 +42,14 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import io.github.n3d06.saca.R
 import io.github.n3d06.saca.core.AdbError
 import io.github.n3d06.saca.core.PairingState
@@ -102,9 +106,7 @@ private fun ReconnectContent(state: UiState, actions: ConnectActions, onPairAgai
         if (state.wifi) Text(stringResource(body), style = MaterialTheme.typography.bodyLarge)
         if (state.checking) StatusCard(R.string.connect_checking, null, busy = true)
         EnvironmentNotices(state, actions)
-        TextButton(onClick = onPairAgain, modifier = Modifier.heightIn(min = 48.dp)) {
-            Text(stringResource(R.string.connect_pair_again))
-        }
+        LinkButton(R.string.connect_pair_again, onPairAgain)
     }
 }
 
@@ -147,9 +149,7 @@ private fun PairingContent(state: UiState, pairing: PairingState, actions: Conne
             Text(stringResource(R.string.connect_intro), style = MaterialTheme.typography.bodyLarge)
             Steps()
             Notice(R.string.connect_capture_title, R.string.connect_capture_body)
-            TextButton(onClick = { actions.pair(true) }, modifier = Modifier.heightIn(min = 48.dp)) {
-                Text(stringResource(R.string.connect_manual_button))
-            }
+            LinkButton(R.string.connect_manual_button) { actions.pair(true) }
         }
     }
 }
@@ -281,11 +281,37 @@ private fun Steps() {
                     "${index + 1}.",
                     style = MaterialTheme.typography.titleMedium,
                     color = MaterialTheme.colorScheme.primary,
+                    // "1" is narrower than the other digits in many fonts.
+                    modifier = Modifier.widthIn(min = with(LocalDensity.current) { 18.sp.toDp() }),
                 )
                 Text(stringResource(step), style = MaterialTheme.typography.bodyLarge)
             }
         }
     }
+}
+
+/** The icon is centred on the title at every text size; the rest lines up under the title. */
+@Composable
+private fun CardContent(@StringRes title: Int, icon: @Composable () -> Unit, rest: (@Composable () -> Unit)?) {
+    Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Box(Modifier.size(24.dp)) { icon() }
+            Text(stringResource(title), style = MaterialTheme.typography.titleMedium)
+        }
+        if (rest != null) {
+            Column(Modifier.padding(start = 36.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) { rest() }
+        }
+    }
+}
+
+/** Its text, not its touch area, lines up with the text above. */
+@Composable
+private fun LinkButton(@StringRes text: Int, onClick: () -> Unit) {
+    TextButton(
+        onClick = onClick,
+        contentPadding = PaddingValues(horizontal = 12.dp),
+        modifier = Modifier.offset(x = (-12).dp).heightIn(min = 48.dp),
+    ) { Text(stringResource(text)) }
 }
 
 @Composable
@@ -305,21 +331,21 @@ private fun StatusCard(
             liveRegion = LiveRegionMode.Polite
         },
     ) {
-        Row(Modifier.padding(16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            if (busy) {
-                CircularProgressIndicator(
-                    Modifier.size(24.dp),
-                    color = colors.onPrimaryContainer,
-                    strokeWidth = 3.dp,
-                )
-            } else {
-                Icon(if (isError) Icons.Filled.Warning else Icons.Filled.Info, contentDescription = null)
-            }
-            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text(stringResource(title), style = MaterialTheme.typography.titleMedium)
-                if (body != null) Text(stringResource(body), style = MaterialTheme.typography.bodyMedium)
-            }
-        }
+        CardContent(
+            title,
+            icon = {
+                if (busy) {
+                    CircularProgressIndicator(
+                        Modifier.size(24.dp),
+                        color = colors.onPrimaryContainer,
+                        strokeWidth = 3.dp,
+                    )
+                } else {
+                    Icon(if (isError) Icons.Filled.Warning else Icons.Filled.Info, contentDescription = null)
+                }
+            },
+            rest = body?.let { { Text(stringResource(it), style = MaterialTheme.typography.bodyMedium) } },
+        )
     }
 }
 
@@ -335,19 +361,20 @@ private fun Notice(
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
         modifier = Modifier.fillMaxWidth(),
     ) {
-        Row(Modifier.padding(16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            Icon(
-                if (warning) Icons.Filled.Warning else Icons.Filled.Info,
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.primary,
-            )
-            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text(stringResource(title), style = MaterialTheme.typography.titleMedium)
-                Text(stringResource(body), style = MaterialTheme.typography.bodyMedium)
-                if (action != null) {
-                    OutlinedButton(onClick = onAction, modifier = Modifier.heightIn(min = 48.dp)) {
-                        Text(stringResource(action))
-                    }
+        CardContent(
+            title,
+            icon = {
+                Icon(
+                    if (warning) Icons.Filled.Warning else Icons.Filled.Info,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.primary,
+                )
+            },
+        ) {
+            Text(stringResource(body), style = MaterialTheme.typography.bodyMedium)
+            if (action != null) {
+                OutlinedButton(onClick = onAction, modifier = Modifier.heightIn(min = 48.dp)) {
+                    Text(stringResource(action))
                 }
             }
         }
