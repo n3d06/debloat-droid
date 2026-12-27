@@ -36,6 +36,9 @@ interface AdbClient {
     /** Connects to this device's adbd. No-op when already connected. */
     suspend fun connect()
 
+    /** Asks adbd for a sign of life over the current connection. Never opens a new one. */
+    suspend fun isAlive(): Boolean
+
     /** Runs a command as the shell user. Merges stderr into output. */
     suspend fun shell(command: String): ShellResult
 

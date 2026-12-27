@@ -3,6 +3,7 @@ package io.github.n3d06.saca.ui
 import android.app.Application
 import android.content.Context
 import android.content.Intent
+import android.database.ContentObserver
 import android.net.ConnectivityManager
 import android.net.Network
 import android.net.NetworkCapabilities
@@ -23,6 +24,7 @@ import io.github.n3d06.saca.SacaApp
 import io.github.n3d06.saca.core.ActionResult
 import io.github.n3d06.saca.core.AdbError
 import io.github.n3d06.saca.core.AdbException
+import io.github.n3d06.saca.core.AdbState
 import io.github.n3d06.saca.core.AppEntry
 import io.github.n3d06.saca.core.AppStats
 import io.github.n3d06.saca.core.PairingState
@@ -36,6 +38,8 @@ import io.github.n3d06.saca.data.with
 import java.io.InputStream
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -54,6 +58,8 @@ data class UiState(
     /** Retrying in the background while the connect screen stays usable. */
     val checking: Boolean = false,
     val refreshing: Boolean = false,
+    /** The list is still shown, but nothing can be changed until the connection is back. */
+    val linkLost: Boolean = false,
     val wifi: Boolean = true,
     val developerOptions: Boolean = true,
     val notificationsNeeded: Boolean = false,
@@ -96,18 +102,30 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     private var connectJob: Job? = null
     private var statsJob: Job? = null
 
+    /** Something happened that may have cut the connection or made it possible again. */
+    private val linkEvents = Channel<Unit>(Channel.CONFLATED)
+
+    /** Wireless debugging was switched on or off. */
+    private val debuggingObserver = object : ContentObserver(null) {
+        override fun onChange(selfChange: Boolean) {
+            linkEvents.trySend(Unit)
+        }
+    }
+
     private val wifiCallback = object : ConnectivityManager.NetworkCallback() {
         private val networks = mutableSetOf<Network>()
 
         override fun onAvailable(network: Network) {
             networks += network
             _ui.update { it.copy(wifi = true) }
+            linkEvents.trySend(Unit)
         }
 
         override fun onLost(network: Network) {
             networks -= network
             val connected = networks.isNotEmpty()
             _ui.update { it.copy(wifi = connected) }
+            linkEvents.trySend(Unit)
         }
     }
 
@@ -116,6 +134,24 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
             NetworkRequest.Builder().addTransportType(NetworkCapabilities.TRANSPORT_WIFI).build(),
             wifiCallback,
         )
+        app.contentResolver.registerContentObserver(
+            Settings.Global.getUriFor("adb_wifi_enabled"), false, debuggingObserver,
+        )
+        viewModelScope.launch {
+            adb.state.collect { state ->
+                when (state) {
+                    AdbState.CONNECTED -> _ui.update { it.copy(linkLost = false) }
+                    AdbState.DISCONNECTED -> _ui.update { it.copy(linkLost = it.phase == Phase.LIST) }
+                    AdbState.CONNECTING -> Unit
+                }
+            }
+        }
+        viewModelScope.launch {
+            for (event in linkEvents) {
+                delay(LINK_SETTLE_MS) // Android needs a moment to start or stop adbd
+                recheckLink()
+            }
+        }
         viewModelScope.launch {
             // The first value is old news; connect() below covers it.
             PairingStatus.state.drop(1).collect { if (it == PairingState.Success) connect() }
@@ -129,6 +165,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
 
     override fun onCleared() {
         connectivity.unregisterNetworkCallback(wifiCallback)
+        getApplication<Application>().contentResolver.unregisterContentObserver(debuggingObserver)
     }
 
     fun onResume() {
@@ -146,13 +183,29 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         }
         // Back from the usage access settings
         if (_ui.value.stats.isEmpty() && _ui.value.apps.isNotEmpty()) loadStats()
-        val state = _ui.value
-        if (state.phase == Phase.NOT_CONNECTED && state.connectedBefore && state.run == null &&
-            state.error != AdbError.NOT_PAIRED && !PairingStatus.state.value.isActive &&
-            connectJob?.isActive != true
-        ) {
-            connect(quiet = true)
+        linkEvents.trySend(Unit)
+    }
+
+    /** Notices a dead connection and quietly tries to get it back. */
+    private suspend fun recheckLink() {
+        if (!mayReconnect()) return
+        if (_ui.value.phase == Phase.LIST) {
+            val alive = try {
+                adb.isAlive()
+            } catch (_: AdbException) {
+                false
+            }
+            // Without Wi-Fi there is no wireless debugging to find.
+            if (alive || !_ui.value.wifi || !mayReconnect()) return
         }
+        connect(quiet = true)
+    }
+
+    private fun mayReconnect(): Boolean {
+        val state = _ui.value
+        return (state.phase == Phase.LIST || state.phase == Phase.NOT_CONNECTED) &&
+            state.connectedBefore && state.run == null && state.error != AdbError.NOT_PAIRED &&
+            !PairingStatus.state.value.isActive && connectJob?.isActive != true
     }
 
     fun connect(quiet: Boolean = false) {
@@ -160,7 +213,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         _ui.update {
             if (quiet) it.copy(checking = true) else it.copy(phase = Phase.CONNECTING, checking = false)
         }
-        connectJob = viewModelScope.launch { connectAndLoad() }
+        connectJob = viewModelScope.launch { connectAndLoad(quiet) }
     }
 
     fun refresh() {
@@ -169,7 +222,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         connectJob = viewModelScope.launch { connectAndLoad() }
     }
 
-    private suspend fun connectAndLoad() {
+    private suspend fun connectAndLoad(quiet: Boolean = false) {
         try {
             adb.connect()
             // An old pairing failure must not reappear when the connection drops later.
@@ -191,6 +244,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                     error = null,
                     checking = false,
                     refreshing = false,
+                    linkLost = adb.state.value == AdbState.DISCONNECTED,
                     apps = apps,
                     selected = it.selected intersect names,
                 )
@@ -198,7 +252,9 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
             loadStats()
         } catch (e: AdbException) {
             _ui.update {
-                it.copy(phase = Phase.NOT_CONNECTED, error = e.error, checking = false, refreshing = false)
+                // A failed background attempt must not take the list away.
+                val phase = if (quiet && it.phase == Phase.LIST) Phase.LIST else Phase.NOT_CONNECTED
+                it.copy(phase = phase, error = e.error, checking = false, refreshing = false)
             }
         }
     }
@@ -371,6 +427,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     private companion object {
+        const val LINK_SETTLE_MS = 800L
         const val MAX_BACKUP_BYTES = 1_000_000
         const val KEY_CONNECTED = "connected_before"
     }

@@ -12,6 +12,14 @@ import io.github.n3d06.saca.core.AdbError
 import io.github.n3d06.saca.core.AdbException
 import io.github.n3d06.saca.core.AdbState
 import io.github.n3d06.saca.core.ShellResult
+import java.io.ByteArrayOutputStream
+import java.io.File
+import java.io.IOException
+import java.net.ConnectException
+import java.util.UUID
+import java.util.concurrent.TimeUnit
+import javax.net.ssl.SSLHandshakeException
+import kotlin.concurrent.thread
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -29,14 +37,6 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
-import java.io.ByteArrayOutputStream
-import java.io.File
-import java.io.IOException
-import java.net.ConnectException
-import java.util.UUID
-import java.util.concurrent.TimeUnit
-import javax.net.ssl.SSLHandshakeException
-import kotlin.concurrent.thread
 
 /** adbd listens on every interface, so loopback works and does not depend on the Wi-Fi address. */
 internal const val LOOPBACK = "127.0.0.1"
@@ -79,6 +79,19 @@ class WirelessAdbClient(context: Context) : AdbClient {
 
     override suspend fun connect() {
         exclusive { ensureConnected() }
+    }
+
+    override suspend fun isAlive(): Boolean = exclusive {
+        val link = connection ?: return@exclusive false
+        val alive = try {
+            withTimeoutOrNull(ALIVE_TIMEOUT_MS) { runInterruptible { execute(link, "true").ok } } == true
+        } catch (e: CancellationException) {
+            throw e
+        } catch (_: Exception) {
+            false
+        }
+        if (!alive) drop(link)
+        alive
     }
 
     override suspend fun shell(command: String): ShellResult = exclusive {
@@ -230,6 +243,7 @@ class WirelessAdbClient(context: Context) : AdbClient {
         const val PAIR_TIMEOUT_MS = 15_000L
         const val CONNECT_TIMEOUT_MS = 10_000L
         const val SHELL_TIMEOUT_MS = 120_000L
+        const val ALIVE_TIMEOUT_MS = 3_000L
         const val KEY_SAVE_GRACE_MS = 5_000L
         const val LINK_CHECK_MS = 2_000L
         const val TAIL_LENGTH = 64

@@ -137,4 +137,7 @@
     <string name="usage_body">To show app sizes and when each app was last used, SACA needs Android’s usage access. SACA turns it on over the current connection. The data stays on this phone, and you can turn it off in Settings at any time.</string>
     <string name="usage_allow">Allow</string>
     <string name="usage_failed">The phone did not allow this. Turn on usage access for SACA here.</string>
+    <string name="link_lost_wifi">Disconnected: Wi-Fi is off. Turn on Wi-Fi and Wireless debugging to continue.</string>
+    <string name="link_lost_checking">Disconnected. Trying to reconnect…</string>
+    <string name="link_lost_debugging">Disconnected. Check that Wireless debugging is on.</string>
 </resources>

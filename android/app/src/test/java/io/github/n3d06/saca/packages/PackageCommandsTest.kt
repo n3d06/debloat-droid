@@ -22,6 +22,7 @@ private class FakeAdb(vararg replies: Pair<String, String>) : AdbClient {
     override val state = MutableStateFlow(AdbState.CONNECTED)
 
     override suspend fun pair(code: String) = Unit
+    override suspend fun isAlive() = true
     override suspend fun connect() = Unit
     override suspend fun disconnect() = Unit
     override suspend fun shell(command: String): ShellResult {

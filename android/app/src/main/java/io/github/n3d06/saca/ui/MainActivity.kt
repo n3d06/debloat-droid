@@ -130,6 +130,7 @@ class MainActivity : ComponentActivity() {
                     Screen.HISTORY -> HistoryScreen(
                         state = state,
                         onUndo = viewModel::undo,
+                        onReconnect = { viewModel.connect() },
                         onBack = { viewModel.showHistory(false) },
                     )
                     Screen.LIST -> {

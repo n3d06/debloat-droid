@@ -136,4 +136,7 @@
     <string name="usage_body">Để hiện dung lượng và lần dùng cuối của từng app, SACA cần quyền truy cập dữ liệu sử dụng. SACA sẽ tự bật quyền này qua kết nối hiện tại. Dữ liệu chỉ nằm trên máy, và bạn có thể tắt quyền trong Cài đặt bất cứ lúc nào.</string>
     <string name="usage_allow">Cho phép</string>
     <string name="usage_failed">Máy không cho tự bật. Hãy bật quyền cho SACA tại đây.</string>
+    <string name="link_lost_wifi">Đã ngắt kết nối vì không có Wi-Fi. Bật lại Wi-Fi và Gỡ lỗi không dây để tiếp tục.</string>
+    <string name="link_lost_checking">Đã ngắt kết nối. Đang thử kết nối lại…</string>
+    <string name="link_lost_debugging">Đã ngắt kết nối. Kiểm tra Gỡ lỗi không dây còn bật không.</string>
 </resources>
