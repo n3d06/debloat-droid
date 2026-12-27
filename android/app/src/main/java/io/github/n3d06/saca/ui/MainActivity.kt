@@ -54,9 +54,16 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         val startedAt = SystemClock.elapsedRealtime()
-        // Bridges a quick reconnect, but never hides a slow one.
-        installSplashScreen().setKeepOnScreenCondition {
-            viewModel.ui.value.phase == Phase.CONNECTING && SystemClock.elapsedRealtime() - startedAt < SPLASH_MAX_MS
+        val minimum = if (savedInstanceState == null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) SPLASH_MS else 0L
+        installSplashScreen().apply {
+            // Lets the animation finish and bridges a quick reconnect, but never hides a slow one.
+            setKeepOnScreenCondition {
+                val shown = SystemClock.elapsedRealtime() - startedAt
+                shown < minimum || (viewModel.ui.value.phase == Phase.CONNECTING && shown < SPLASH_MAX_MS)
+            }
+            setOnExitAnimationListener { splash ->
+                splash.view.animate().alpha(0f).setDuration(180).withEndAction(splash::remove).start()
+            }
         }
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
@@ -185,7 +192,8 @@ class MainActivity : ComponentActivity() {
     }
 
     private companion object {
-        const val SPLASH_MAX_MS = 800L
+        const val SPLASH_MS = 700L
+        const val SPLASH_MAX_MS = 900L
         const val GET_INSTALLED_APPS = "com.android.permission.GET_INSTALLED_APPS"
     }
 }

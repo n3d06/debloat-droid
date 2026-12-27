@@ -65,11 +65,16 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.focusTarget
+import androidx.compose.ui.graphics.BlendMode
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
@@ -174,9 +179,9 @@ fun AppListScreen(state: UiState, viewModel: MainViewModel) {
             if (fixedHeader) header()
             // The list scrolls behind the navigation bar.
             LazyColumn(
-                Modifier.fillMaxWidth().weight(1f),
+                Modifier.fillMaxWidth().weight(1f).fadingTop(),
                 state = listState,
-                contentPadding = PaddingValues(bottom = padding.calculateBottomPadding()),
+                contentPadding = PaddingValues(top = 4.dp, bottom = padding.calculateBottomPadding()),
             ) {
                 if (!fixedHeader) item(key = "header") { header() }
                 if (shown.isEmpty()) {
@@ -222,6 +227,19 @@ fun AppListScreen(state: UiState, viewModel: MainViewModel) {
     }
 }
 
+/** Rows fade out under the search bar instead of being cut off. */
+private fun Modifier.fadingTop(): Modifier = this
+    .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
+    .drawWithContent {
+        drawContent()
+        val height = 16.dp.toPx()
+        drawRect(
+            brush = Brush.verticalGradient(listOf(Color.Transparent, Color.Black), endY = height),
+            size = size.copy(height = height),
+            blendMode = BlendMode.DstIn,
+        )
+    }
+
 @StringRes
 private fun emptyMessage(tab: AppTab, query: String): Int = when {
     query.isNotBlank() -> R.string.list_empty_search
@@ -242,7 +260,7 @@ private fun ListHeader(
     onRefresh: () -> Unit,
     onLeaveSearch: () -> Unit,
 ) {
-    Row(Modifier.fillMaxWidth().padding(top = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+    Row(Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 4.dp), verticalAlignment = Alignment.CenterVertically) {
         SearchBar(
             state = state,
             query = query,
