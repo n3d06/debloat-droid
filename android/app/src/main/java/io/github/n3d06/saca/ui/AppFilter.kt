@@ -1,0 +1,77 @@
+package io.github.n3d06.saca.ui
+
+import io.github.n3d06.saca.core.ActionResult
+import io.github.n3d06.saca.core.AppEntry
+import io.github.n3d06.saca.core.AppStatus
+import java.text.Normalizer
+import java.util.Locale
+
+enum class AppTab {
+    USER, SYSTEM, REMOVED;
+
+    val restores: Boolean get() = this == REMOVED
+}
+
+fun AppEntry.tab(): AppTab = when {
+    status != AppStatus.ENABLED -> AppTab.REMOVED
+    isSystem -> AppTab.SYSTEM
+    else -> AppTab.USER
+}
+
+private val combiningMarks = Regex("\\p{Mn}+")
+
+/** Lower-cases and drops accents, so "ghi am" finds "Ghi âm". */
+fun normalizeForSearch(text: String): String =
+    Normalizer.normalize(text, Normalizer.Form.NFD)
+        .replace(combiningMarks, "")
+        .lowercase(Locale.ROOT)
+        .replace('đ', 'd')
+
+fun filterApps(apps: List<AppEntry>, tab: AppTab, query: String): List<AppEntry> {
+    val inTab = apps.filter { it.tab() == tab }
+    val needle = normalizeForSearch(query.trim())
+    if (needle.isEmpty()) return inTab
+    return inTab.filter {
+        normalizeForSearch(it.label).contains(needle) || it.packageName.lowercase(Locale.ROOT).contains(needle)
+    }
+}
+
+/** Selected apps the current tab's action applies to: remove covers user and system apps. */
+fun actionTargets(apps: List<AppEntry>, selected: Set<String>, tab: AppTab): List<AppEntry> =
+    apps.filter { it.packageName in selected && it.tab().restores == tab.restores }
+
+fun toggle(selected: Set<String>, packageName: String): Set<String> =
+    if (packageName in selected) selected - packageName else selected + packageName
+
+/** Selects every shown app, or clears them when all are already selected. */
+fun toggleShown(selected: Set<String>, shown: List<AppEntry>): Set<String> {
+    val names = shown.mapTo(HashSet()) { it.packageName }
+    return if (allSelected(selected, shown)) selected - names else selected + names
+}
+
+fun allSelected(selected: Set<String>, shown: List<AppEntry>): Boolean =
+    shown.isNotEmpty() && shown.all { it.packageName in selected }
+
+data class RunFailure(val app: AppEntry, val message: String)
+
+/** Progress, then the result, of one remove or restore run. */
+data class RunState(
+    val restoring: Boolean,
+    val targets: List<AppEntry>,
+    val succeeded: Int = 0,
+    val disabledInstead: Int = 0,
+    val failures: List<RunFailure> = emptyList(),
+    val cancelRequested: Boolean = false,
+    val connectionLost: Boolean = false,
+    val finished: Boolean = false,
+) {
+    val processed: Int get() = succeeded + disabledInstead + failures.size
+    val current: AppEntry? get() = if (finished) null else targets.getOrNull(processed)
+    val unprocessed: List<AppEntry> get() = targets.drop(processed)
+
+    fun record(result: ActionResult): RunState = when (result) {
+        ActionResult.Success -> copy(succeeded = succeeded + 1)
+        ActionResult.DisabledInstead -> copy(disabledInstead = disabledInstead + 1)
+        is ActionResult.Failure -> copy(failures = failures + RunFailure(targets[processed], result.message))
+    }
+}

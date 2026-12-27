@@ -41,6 +41,12 @@ Open [http://localhost:3000](http://localhost:3000) to use the app.
 
 ---
 
+## 📱 Android App (prototype)
+
+An Android 11+ app that removes and restores apps directly on the phone through Wireless debugging, with no computer needed. It has not been tested on real devices yet. See [android/README.md](android/README.md) (in Vietnamese).
+
+---
+
 ## 🌐 Deployment (Cloudflare Pages)
 
 This project is configured for static export (`output: 'export'`), producing pure static files in the `out/` directory.
