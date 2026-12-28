@@ -16,13 +16,22 @@ android {
         versionName = "0.6.0"
         ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") } // phones only, halves the APK
     }
+    // The release key is kept outside the repository. Without it, builds use the debug key.
+    val releaseKey = System.getenv("SACA_KEYSTORE")?.takeIf { it.isNotEmpty() }
+    signingConfigs {
+        if (releaseKey != null) create("release") {
+            storeFile = file(releaseKey)
+            storePassword = System.getenv("SACA_KEYSTORE_PASSWORD")
+            keyAlias = "saca"
+            keyPassword = System.getenv("SACA_KEYSTORE_PASSWORD")
+        }
+    }
     buildTypes {
         release {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-            // Prototype only: a real release needs its own key.
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.getByName(if (releaseKey != null) "release" else "debug")
         }
     }
     androidResources { generateLocaleConfig = true } // per-app language in Settings, Android 13+

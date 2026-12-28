@@ -12,13 +12,13 @@ App chạy ngay trên điện thoại để gỡ, tắt và khôi phục ứng d
 
 ## Cài đặt và ghép nối
 
-1. Mở tab **Actions** của repo trên GitHub, chọn lần chạy **Android** mới nhất, tải `saca-apk` (cần đăng nhập GitHub), giải nén rồi cài file APK. Bạn cũng có thể tự build theo hướng dẫn bên dưới.
+1. Mở mục **Releases** của repo trên GitHub, tải file `saca-….apk` mới nhất rồi cài.
 2. Mở SACA, bấm **Kết nối** và đồng ý ghi màn hình. Nếu máy hỏi, hãy chọn ghi **toàn bộ màn hình**.
 3. Trong Tùy chọn nhà phát triển, bật **Gỡ lỗi không dây**, rồi chọn **Ghép nối thiết bị bằng mã ghép nối**.
 4. Giữ hộp thoại có mã 6 số trên màn hình. App tự đọc mã, ghép nối và kết nối.
 5. Nếu app không đọc được mã, hãy nhập mã vào thông báo của SACA. Đừng đóng hộp thoại mã trong lúc nhập.
 
-APK từ các lần build khác nhau có thể có chữ ký khác nhau. Nếu máy không cho cập nhật, hãy gỡ bản SACA cũ rồi cài lại và ghép nối lại.
+Các bản trong **Releases** dùng chung một chữ ký nên cài đè để cập nhật được. APK từ tab **Actions** hoặc tự build có chữ ký khác: muốn chuyển qua lại, hãy gỡ SACA rồi cài lại và ghép nối lại.
 
 ## Quyền và lý do
 
@@ -76,3 +76,5 @@ Cần JDK 21 và Android SDK (API 36). Chạy trong thư mục `android/`:
 ```
 
 APK nằm ở `app/build/outputs/apk/release/app-release.apk`.
+
+Mặc định APK được ký bằng khóa debug. Để ký bản phát hành, đặt biến môi trường `SACA_KEYSTORE` (đường dẫn file khóa) và `SACA_KEYSTORE_PASSWORD` trước khi build. Không đưa file khóa hay mật khẩu vào repo.
