@@ -24,7 +24,28 @@ defaults:
     working-directory: android
 
 jobs:
+  # A commit pushed together with its version tag is built by the Release workflow instead.
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      build: ${{ steps.tag.outputs.build }}
+    steps:
+      - id: tag
+        working-directory: ${{ github.workspace }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tagged=$(gh api "repos/$GITHUB_REPOSITORY/tags" --jq '.[] | select(.name | startswith("v")) | .commit.sha')
+          if [ "$GITHUB_EVENT_NAME" = push ] && grep -qx "$GITHUB_SHA" <<< "$tagged"; then
+            echo "build=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "build=true" >> "$GITHUB_OUTPUT"
+          fi
+
   test:
+    needs: check
+    if: needs.check.outputs.build == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -39,6 +60,8 @@ jobs:
       - run: ./gradlew testDebugUnitTest
 
   apk:
+    needs: check
+    if: needs.check.outputs.build == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:

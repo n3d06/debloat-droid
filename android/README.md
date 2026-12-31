@@ -81,7 +81,8 @@ Mặc định APK được ký bằng khóa debug. Để ký bản phát hành, 
 
 ## Phát hành
 
-1. Tăng `versionCode` và `versionName` trong `app/build.gradle.kts`, sửa `release-notes.md`, rồi đưa vào `main`.
-2. Đẩy tag trùng với `versionName`, ví dụ `git tag v1.0.1` rồi `git push origin v1.0.1`. GitHub Actions sẽ chạy test, build, ký và đăng APK lên **Releases**.
+1. Tăng `versionCode` và `versionName` trong `app/build.gradle.kts`, sửa `release-notes.md` rồi commit vào `main`.
+2. Tạo tag trùng với `versionName`, ví dụ `git tag v1.0.1`.
+3. Đẩy code và tag **cùng lúc**: `git push --atomic origin main v1.0.1`. Chỉ workflow Release build, còn Build tự bỏ qua. Release chạy test, ký APK và đăng lên **Releases**.
 
 Khóa ký nằm trong hai secret `RELEASE_KEYSTORE_BASE64` và `RELEASE_KEYSTORE_PASSWORD` của repo, alias là `debloat-droid`. GitHub không cho tải secret về, nên hãy giữ một bản sao lưu file khóa và mật khẩu ở nơi khác: mất khóa thì không phát hành được bản cập nhật cài đè.
