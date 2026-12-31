@@ -1,44 +1,49 @@
+<div align="center">
+
 <img src="design/logo.svg" width="96" alt="SACA logo">
 
-# SACA - System ADB Cleaner Assistant
+# SACA
 
-An Android app that removes, disables and restores apps, including preinstalled ones, directly on the phone. It connects to the phone's own **Wireless debugging**, so it needs no computer, root, Shizuku or accessibility permission.
+**Remove, disable and restore Android apps, right on the phone.**<br>
+No computer, no root, no Shizuku.
 
-Developed by **3ky4r0**.
+[Hướng dẫn tiếng Việt](android/README.md)
 
-> **Early version.** It has been tried on very few phones. Back up your data first, and do not remove packages you do not recognise.
+<img src="design/screenshots.png" width="800" alt="Three SACA screens: pairing with the phone, the junk app list with three apps selected, and the history">
+
+</div>
 
 ## Features
 
-- **Pairs by itself**: reads the 6-digit pairing code from the screen, on the device. You can also type it in the notification.
-- **Remove, disable or restore** several apps at once, with a separate warning for critical ones.
-- **Junk apps**: suggestions with a short explanation and a safety label.
-- **History** with undo, and a **backup** of the removed list to apply after a reset or on another phone.
-- **Search, filter and sort** by name, size or last use.
-- **Languages**: English, Vietnamese, Spanish, Portuguese (Brazil), Indonesian, Hindi, Russian and Simplified Chinese.
+- **Pairs by itself** by reading the 6-digit Wireless debugging code on your screen
+- **Junk app suggestions**, each with a short explanation
+- **History with undo**, and a backup of the removed list
+- **8 languages**: English, Vietnamese, Spanish, Portuguese, Indonesian, Hindi, Russian, Chinese
 
-## Requirements
+> [!WARNING]
+> Early version, tried on very few phones. Back up your data first, and do not remove apps you do not recognise. Apps you installed yourself are removed for good, with their data.
 
-- Android 11 or later, connected to Wi-Fi
-- Developer options turned on
+## Get started
 
-## Install and build
+You need Android 11 or later, Wi-Fi, and Developer options turned on.
 
-See [android/README.md](android/README.md) (in Vietnamese) for installation, permissions, risks and recovery.
+1. Build the APK (below) and install it.
+2. Open SACA and tap **Connect**.
+3. Turn on **Wireless debugging** and tap **Pair device with pairing code**. SACA does the rest.
 
-To build it yourself you need JDK 21 and the Android SDK (API 36):
+## Build
+
+With JDK 21 and the Android SDK (API 36):
 
 ```bash
 cd android
 ./gradlew testDebugUnitTest assembleRelease
 ```
 
-## Translations
-
-Texts are in `android/app/src/main/res/values*/`. Translations other than English and Vietnamese have not been reviewed by native speakers; corrections are welcome.
+The APK is in `android/app/build/outputs/apk/release/`.
 
 ## License
 
-[MIT License](LICENSE) - Copyright (c) 2026 **3ky4r0**.
+[MIT](LICENSE) © 2026 3ky4r0
 
 The app icon is modified from the Android robot, which is reproduced or modified from work created and shared by Google and used according to terms described in the [Creative Commons 3.0 Attribution License](https://creativecommons.org/licenses/by/3.0/).
