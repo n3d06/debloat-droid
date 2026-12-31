@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="junk_fb">Meta की सेवा, जो उसके ऐप बैकग्राउंड में इंस्टॉल और अपडेट करती है। Facebook ऐप फिर भी चलता रहेगा।</string>
+    <string name="junk_netflix">फ़ोन के साथ मिले Netflix ऑफ़र चालू करता है।</string>
+    <string name="junk_installer">प्रायोजित ऐप अपने-आप इंस्टॉल करता है या उनके सुझाव देता है।</string>
+    <string name="junk_ads">फ़ोन कंपनी के ऐप में विज्ञापन और प्रायोजित सुझाव दिखाता है।</string>
+    <string name="junk_telemetry">इस्तेमाल का डेटा इकट्ठा करके फ़ोन कंपनी या उसके पार्टनर को भेजता है।</string>
+    <string name="junk_personal">विज्ञापन और सुझाव आपके हिसाब से दिखाने के लिए आपकी आदतें सीखता है। Samsung के सुझाव बंद हो सकते हैं।</string>
+    <string name="junk_lockscreen">लॉक स्क्रीन पर तस्वीरें, खबरें और प्रमोशन दिखाता है।</string>
+    <string name="junk_feedback">गड़बड़ी की रिपोर्ट और सुझाव Xiaomi को भेजता है।</string>
+    <string name="junk_yellowpage">कारोबारी नंबरों की डायरेक्ट्री। कुछ कॉल करने वालों के नाम दिखना बंद हो सकते हैं।</string>
+    <string name="junk_quickapps">मिनी ऐप बिना इंस्टॉल किए चलाता है, जो अक्सर विज्ञापनों से खुलते हैं।</string>
+    <string name="junk_browser">फ़ोन कंपनी का ब्राउज़र, जिसमें खबरें और विज्ञापन हैं। पहले कोई दूसरा ब्राउज़र इंस्टॉल करें।</string>
+    <string name="junk_feed">होम स्क्रीन के बगल में खबरों और विजेट का पेज।</string>
+    <string name="junk_games">विज्ञापन और प्रमोशन वाला गेम पोर्टल।</string>
+    <string name="junk_store">फ़ोन कंपनी का ऐप स्टोर, जो अक्सर प्रमोशन भेजता है। उसके कुछ ऐप अपडेट होना बंद हो सकते हैं।</string>
+    <string name="junk_video">Xiaomi का वीडियो प्लेयर, जिसमें विज्ञापन हैं। पहले कोई दूसरा प्लेयर इंस्टॉल करें।</string>
+    <string name="junk_shop">फ़ोन कंपनी का दुकान और कम्यूनिटी ऐप।</string>
+    <string name="junk_tips">फ़ोन इस्तेमाल करने के सुझाव, सूचनाओं के साथ।</string>
+    <string name="junk_ar">AR स्टिकर और इमोजी। कैमरे के ये मोड हट जाएंगे।</string>
+    <string name="junk_bixby">Bixby असिस्टेंट। बोलकर दिए जाने वाले निर्देश और Bixby बटन काम करना बंद कर देंगे।</string>
+    <string name="junk_kids">Samsung Kids इंस्टॉल करता है। अगर कोई बच्चा यह फ़ोन इस्तेमाल करता है, तो इसे रहने दें।</string>
+    <string name="junk_assistant">फ़ोन कंपनी का वॉइस असिस्टेंट, जिसमें विज्ञापन हैं।</string>
+</resources>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pairing_channel">Emparejamiento</string>
+    <string name="pairing_auto_title">SACA espera el código</string>
+    <string name="pairing_auto_text">Abre Depuración inalámbrica y toca “Emparejar dispositivo con código de sincronización”. El código se lee solo, o puedes escribirlo aquí.</string>
+    <string name="pairing_manual_title">Escribe aquí el código de emparejamiento</string>
+    <string name="pairing_manual_text">Abre Depuración inalámbrica y toca “Emparejar dispositivo con código de sincronización”. Deja abierto ese cuadro, baja esta notificación y escribe los 6 dígitos.</string>
+    <string name="pairing_problem_wrong_code">Ese código no fue aceptado. Vuelve a abrir el cuadro de emparejamiento para obtener uno nuevo.</string>
+    <string name="pairing_problem_not_found">No se encontró el cuadro de emparejamiento. Déjalo abierto mientras escribes el código.</string>
+    <string name="pairing_problem_other">No se pudo emparejar. Vuelve a intentarlo.</string>
+    <string name="pairing_problem_format">El código debe tener 6 dígitos.</string>
+    <string name="pairing_reply">Escribir código</string>
+    <string name="pairing_reply_hint">6 dígitos</string>
+    <string name="pairing_cancel">Cancelar</string>
+    <string name="pairing_working_title">Conectando…</string>
+    <string name="pairing_working_text">Emparejando con este teléfono. Tarda unos segundos.</string>
+    <string name="pairing_success_title">Conectado</string>
+    <string name="pairing_success_text">Toca para abrir SACA.</string>
+    <string name="pairing_failed_title">No se pudo conectar</string>
+    <string name="pairing_failed_text">Toca para abrir SACA y vuelve a intentarlo.</string>
+</resources>

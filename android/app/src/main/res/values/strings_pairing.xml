@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pairing_channel">Pairing</string>
+    <string name="pairing_auto_title">SACA is waiting for the code</string>
+    <string name="pairing_auto_text">Open Wireless debugging, then tap “Pair device with pairing code”. The code is read automatically, or you can type it here.</string>
+    <string name="pairing_manual_title">Type the pairing code here</string>
+    <string name="pairing_manual_text">Open Wireless debugging and tap “Pair device with pairing code”. Keep that dialog open, pull down this notification and type the 6 digits.</string>
+    <string name="pairing_problem_wrong_code">That code was not accepted. Open the pairing dialog again to get a new one.</string>
+    <string name="pairing_problem_not_found">The pairing dialog was not found. Keep it open while you enter the code.</string>
+    <string name="pairing_problem_other">Pairing did not work. Try again.</string>
+    <string name="pairing_problem_format">The code must have 6 digits.</string>
+    <string name="pairing_reply">Enter code</string>
+    <string name="pairing_reply_hint">6 digits</string>
+    <string name="pairing_cancel">Cancel</string>
+    <string name="pairing_working_title">Connecting…</string>
+    <string name="pairing_working_text">Pairing with this phone. This takes a few seconds.</string>
+    <string name="pairing_success_title">Connected</string>
+    <string name="pairing_success_text">Tap to open SACA.</string>
+    <string name="pairing_failed_title">Could not connect</string>
+    <string name="pairing_failed_text">Tap to open SACA and try again.</string>
+</resources>

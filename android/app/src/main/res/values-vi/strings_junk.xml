@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="junk_fb">Dịch vụ của Meta ngầm cài và cập nhật app. App Facebook vẫn dùng được.</string>
+    <string name="junk_netflix">Kích hoạt ưu đãi Netflix đi kèm máy.</string>
+    <string name="junk_installer">Tự cài hoặc gợi ý cài app được tài trợ.</string>
+    <string name="junk_ads">Hiện quảng cáo và gợi ý tài trợ trong app của hãng.</string>
+    <string name="junk_telemetry">Thu thập dữ liệu sử dụng và gửi về hãng hoặc đối tác.</string>
+    <string name="junk_personal">Ghi nhận thói quen để cá nhân hóa quảng cáo và gợi ý. Các gợi ý của Samsung có thể ngừng.</string>
+    <string name="junk_lockscreen">Đưa ảnh, tin tức và nội dung quảng bá lên màn hình khóa.</string>
+    <string name="junk_feedback">Gửi báo lỗi và góp ý về Xiaomi.</string>
+    <string name="junk_yellowpage">Danh bạ số doanh nghiệp. Một số tên người gọi có thể không còn hiện.</string>
+    <string name="junk_quickapps">Chạy app mini không cần cài, thường mở ra từ quảng cáo.</string>
+    <string name="junk_browser">Trình duyệt của hãng, có tin và quảng cáo. Hãy có sẵn trình duyệt khác trước khi gỡ.</string>
+    <string name="junk_feed">Trang tin tức và tiện ích cạnh màn hình chính.</string>
+    <string name="junk_games">Cổng game có quảng cáo và khuyến mãi.</string>
+    <string name="junk_store">Chợ ứng dụng của hãng, hay gửi quảng bá. Một số app của hãng có thể không tự cập nhật nữa.</string>
+    <string name="junk_video">Trình phát video của Xiaomi, có quảng cáo. Hãy có sẵn trình phát khác trước khi gỡ.</string>
+    <string name="junk_shop">App mua sắm và cộng đồng của hãng.</string>
+    <string name="junk_tips">Mẹo dùng máy, hay gửi thông báo.</string>
+    <string name="junk_ar">Nhãn dán và biểu tượng AR. Các chế độ này trong camera sẽ mất.</string>
+    <string name="junk_bixby">Trợ lý Bixby. Lệnh thoại và phím Bixby sẽ ngừng hoạt động.</string>
+    <string name="junk_kids">Cài chế độ Samsung Kids. Nên giữ nếu có trẻ em dùng máy.</string>
+    <string name="junk_assistant">Trợ lý giọng nói của hãng, có quảng cáo.</string>
+</resources>

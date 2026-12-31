@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="junk_fb">Служба Meta, которая устанавливает и обновляет её приложения в фоне. Приложение Facebook продолжит работать.</string>
+    <string name="junk_netflix">Активирует предложения Netflix, полученные вместе с телефоном.</string>
+    <string name="junk_installer">Само устанавливает или предлагает рекламируемые приложения.</string>
+    <string name="junk_ads">Показывает рекламу и спонсорские рекомендации в приложениях производителя.</string>
+    <string name="junk_telemetry">Собирает данные об использовании и отправляет их производителю или его партнёрам.</string>
+    <string name="junk_personal">Изучает ваши привычки, чтобы подбирать рекламу и рекомендации. Подсказки Samsung могут перестать появляться.</string>
+    <string name="junk_lockscreen">Показывает картинки, новости и акции на экране блокировки.</string>
+    <string name="junk_feedback">Отправляет отчёты об ошибках и отзывы в Xiaomi.</string>
+    <string name="junk_yellowpage">Справочник номеров компаний. Имена некоторых звонящих могут больше не отображаться.</string>
+    <string name="junk_quickapps">Запускает мини-приложения без установки, часто из рекламы.</string>
+    <string name="junk_browser">Браузер производителя с новостями и рекламой. Сначала установите другой браузер.</string>
+    <string name="junk_feed">Страница с новостями и виджетами рядом с главным экраном.</string>
+    <string name="junk_games">Игровой портал с рекламой и акциями.</string>
+    <string name="junk_store">Магазин приложений производителя, часто присылает рекламу. Некоторые его приложения могут перестать обновляться.</string>
+    <string name="junk_video">Видеоплеер Xiaomi с рекламой. Сначала установите другой плеер.</string>
+    <string name="junk_shop">Магазин и сообщество производителя.</string>
+    <string name="junk_tips">Советы по использованию телефона, с уведомлениями.</string>
+    <string name="junk_ar">AR-стикеры и эмодзи. Эти режимы камеры исчезнут.</string>
+    <string name="junk_bixby">Помощник Bixby. Голосовые команды и кнопка Bixby перестанут работать.</string>
+    <string name="junk_kids">Устанавливает Samsung Kids. Оставьте, если телефоном пользуется ребёнок.</string>
+    <string name="junk_assistant">Голосовой помощник производителя с рекламой.</string>
+</resources>

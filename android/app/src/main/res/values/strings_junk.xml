@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="junk_fb">Meta service that installs and updates its apps in the background. The Facebook app still works.</string>
+    <string name="junk_netflix">Activates Netflix offers that came with the phone.</string>
+    <string name="junk_installer">Installs or suggests sponsored apps by itself.</string>
+    <string name="junk_ads">Shows ads and sponsored suggestions in the phone maker’s apps.</string>
+    <string name="junk_telemetry">Collects usage data and sends it to the phone maker or its partners.</string>
+    <string name="junk_personal">Learns your habits to personalise ads and suggestions. Samsung suggestions may stop.</string>
+    <string name="junk_lockscreen">Puts pictures, news and promotions on the lock screen.</string>
+    <string name="junk_feedback">Sends error reports and feedback to Xiaomi.</string>
+    <string name="junk_yellowpage">Directory of business numbers. Some caller names may no longer show.</string>
+    <string name="junk_quickapps">Runs mini apps without installing them, often opened from ads.</string>
+    <string name="junk_browser">The phone maker’s browser, with news and ads. Install another browser first.</string>
+    <string name="junk_feed">Page of news and widgets next to the home screen.</string>
+    <string name="junk_games">Game portal with ads and promotions.</string>
+    <string name="junk_store">The phone maker’s app store, often sends promotions. Some of its apps may stop updating.</string>
+    <string name="junk_video">Xiaomi’s video player, with ads. Install another player first.</string>
+    <string name="junk_shop">Shop and community app of the phone maker.</string>
+    <string name="junk_tips">Tips on using the phone, with notifications.</string>
+    <string name="junk_ar">AR stickers and emoji. These camera modes will be gone.</string>
+    <string name="junk_bixby">Bixby assistant. Voice commands and the Bixby key will stop working.</string>
+    <string name="junk_kids">Installs Samsung Kids. Keep it if a child uses this phone.</string>
+    <string name="junk_assistant">The phone maker’s voice assistant, with ads.</string>
+</resources>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pairing_channel">Pareamento</string>
+    <string name="pairing_auto_title">O SACA está aguardando o código</string>
+    <string name="pairing_auto_text">Abra Depuração por Wi-Fi e toque em “Parear o dispositivo com um código de pareamento”. O código é lido automaticamente, ou você pode digitá-lo aqui.</string>
+    <string name="pairing_manual_title">Digite aqui o código de pareamento</string>
+    <string name="pairing_manual_text">Abra Depuração por Wi-Fi e toque em “Parear o dispositivo com um código de pareamento”. Deixe essa janela aberta, puxe esta notificação e digite os 6 dígitos.</string>
+    <string name="pairing_problem_wrong_code">Esse código não foi aceito. Abra a janela de pareamento de novo para obter outro.</string>
+    <string name="pairing_problem_not_found">A janela de pareamento não foi encontrada. Deixe-a aberta enquanto digita o código.</string>
+    <string name="pairing_problem_other">O pareamento não funcionou. Tente de novo.</string>
+    <string name="pairing_problem_format">O código precisa ter 6 dígitos.</string>
+    <string name="pairing_reply">Digitar código</string>
+    <string name="pairing_reply_hint">6 dígitos</string>
+    <string name="pairing_cancel">Cancelar</string>
+    <string name="pairing_working_title">Conectando…</string>
+    <string name="pairing_working_text">Pareando com este celular. Leva alguns segundos.</string>
+    <string name="pairing_success_title">Conectado</string>
+    <string name="pairing_success_text">Toque para abrir o SACA.</string>
+    <string name="pairing_failed_title">Não foi possível conectar</string>
+    <string name="pairing_failed_text">Toque para abrir o SACA e tentar de novo.</string>
+</resources>
