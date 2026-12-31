@@ -1,0 +1,85 @@
+name: Release
+
+# Push a tag such as v1.0.0. It must match versionName in android/app/build.gradle.kts.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: android
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: ./gradlew testDebugUnitTest
+
+  release:
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    env:
+      # SHA-256 of the release certificate. An APK signed with any other key is not published.
+      CERT_SHA256: 07b217537958900db2673f939ee105fd23e4764d69015e72d8fd5d0e6ba828e6
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Check that the tag matches the app version
+        run: |
+          version=$(sed -n 's/.*versionName = "\(.*\)".*/\1/p' app/build.gradle.kts)
+          if [ "$GITHUB_REF_NAME" != "v$version" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match versionName $version."
+            exit 1
+          fi
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+      - name: Unpack the signing key
+        env:
+          KEYSTORE_BASE64: ${{ secrets.SACA_KEYSTORE_BASE64 }}
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ]; then
+            echo "::error::Add the secrets SACA_KEYSTORE_BASE64 and SACA_KEYSTORE_PASSWORD first."
+            exit 1
+          fi
+          printf '%s' "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
+      - name: Build
+        env:
+          SACA_KEYSTORE: ${{ runner.temp }}/release.jks
+          SACA_KEYSTORE_PASSWORD: ${{ secrets.SACA_KEYSTORE_PASSWORD }}
+        run: ./gradlew assembleRelease
+      - name: Remove the signing key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/release.jks"
+      - name: Check the signature
+        run: |
+          apksigner=$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
+          "$apksigner" verify --print-certs app/build/outputs/apk/release/app-release.apk | tee "$RUNNER_TEMP/certs.txt"
+          grep -q "$CERT_SHA256" "$RUNNER_TEMP/certs.txt"
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd "$RUNNER_TEMP"
+          apk="debloat-droid-$VERSION.apk"
+          cp "$GITHUB_WORKSPACE/android/app/build/outputs/apk/release/app-release.apk" "$apk"
+          sha256sum "$apk" > "$apk.sha256"
+          gh release create "$GITHUB_REF_NAME" "$apk" "$apk.sha256" --repo "$GITHUB_REPOSITORY" --verify-tag \
+            --title "Debloat Droid $VERSION" --notes-file "$GITHUB_WORKSPACE/android/release-notes.md" --latest

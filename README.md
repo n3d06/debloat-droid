@@ -27,7 +27,7 @@ No computer, no root, no Shizuku.
 
 You need Android 11 or later, Wi-Fi, and Developer options turned on.
 
-1. Build the APK (below) and install it.
+1. Download the APK from [Releases](https://github.com/n3d06/debloat-droid/releases/latest) and install it.
 2. Open Debloat Droid and tap **Connect**.
 3. Turn on **Wireless debugging** and tap **Pair device with pairing code**. Debloat Droid does the rest.
 
@@ -44,6 +44,6 @@ The APK is in `android/app/build/outputs/apk/release/`.
 
 ## License
 
-[MIT](LICENSE) © 2026 3ky4r0
+[MIT](LICENSE) © 2026 n3d06
 
 The app icon is modified from the Android robot, which is reproduced or modified from work created and shared by Google and used according to terms described in the [Creative Commons 3.0 Attribution License](https://creativecommons.org/licenses/by/3.0/).
