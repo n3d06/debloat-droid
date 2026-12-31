@@ -1,3 +1,5 @@
+<img src="design/logo.svg" width="96" alt="SACA logo">
+
 # SACA - System ADB Cleaner Assistant
 
 An Android app that removes, disables and restores apps, including preinstalled ones, directly on the phone. It connects to the phone's own **Wireless debugging**, so it needs no computer, root, Shizuku or accessibility permission.
@@ -38,3 +40,5 @@ Texts are in `android/app/src/main/res/values*/`. Translations other than Englis
 ## License
 
 [MIT License](LICENSE) - Copyright (c) 2026 **3ky4r0**.
+
+The app icon is modified from the Android robot, which is reproduced or modified from work created and shared by Google and used according to terms described in the [Creative Commons 3.0 Attribution License](https://creativecommons.org/licenses/by/3.0/).

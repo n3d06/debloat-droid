@@ -27,7 +27,10 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.vector.PathParser
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
@@ -75,18 +78,15 @@ fun LoadingScreen(@StringRes message: Int, animate: Boolean) {
 /** What Android uses for a splash icon without a background. */
 private val SPLASH_ICON_SIZE = 288.dp
 
-private class Tile(val color: Color, val centerX: Float, val centerY: Float)
-
 // Same geometry as ic_launcher_foreground.xml, on its 108 unit grid
-private val tiles = listOf(
-    Tile(Color(0xFF4285F4), 42.5f, 42.5f),
-    Tile(Color(0xFFEA4335), 65.5f, 42.5f),
-    Tile(Color(0xFF34A853), 42.5f, 65.5f),
-    Tile(Color(0xFFFBBC04), 65.5f, 65.5f),
-)
-private const val RED = 1
+private val LOGO_GREEN = Color(0xFF3DDC84)
+private const val HEAD = "M37,51.5 a0.8,0.8 0 0 1 -0.8,-0.8 a17.8,17.8 0 0 1 35.6,0 a0.8,0.8 0 0 1 -0.8,0.8 z"
+private const val CAN = "M37,54 h34 a0.8,0.8 0 0 1 0.8,0.9 l-2.3,19.9 a3.6,3.6 0 0 1 -3.6,3.2 h-23.8 " +
+    "a3.6,3.6 0 0 1 -3.6,-3.2 l-2.3,-19.9 a0.8,0.8 0 0 1 0.8,-0.9 z"
+private val eyes = listOf(46.5f, 61.5f)
+private val ribs = listOf(46.8f, 54f, 61.2f)
 
-/** The four tiles breathe in a wave while the red one opens to a tile and closes to a minus sign. */
+/** The robot blinks while the ribs of its can shrink and grow in a wave. */
 @Composable
 private fun Logo(animate: Boolean, modifier: Modifier) {
     // Read only while drawing, so a frame costs no recomposition.
@@ -97,19 +97,19 @@ private fun Logo(animate: Boolean, modifier: Modifier) {
     } else {
         remember { mutableStateOf(0f) }
     }
+    val body = remember { listOf(HEAD, CAN).map { PathParser().parsePathString(it).toPath() } }
+    val hole = MaterialTheme.colorScheme.surface
     Canvas(modifier) {
-        val unit = size.width / 108f
-        tiles.forEachIndexed { index, tile ->
-            val scale = 1f - 0.2f * bump((time.value - index * 0.09f) / 0.5f)
-            val open = if (index == RED) bump((time.value - 0.25f) / 0.7f) else 1f
-            val width = 19f * scale
-            val height = (8f + 11f * open) * scale
-            drawRoundRect(
-                color = tile.color,
-                topLeft = Offset((tile.centerX - width / 2) * unit, (tile.centerY - height / 2) * unit),
-                size = Size(width * unit, height * unit),
-                cornerRadius = CornerRadius((4f + open) * scale * unit),
-            )
+        scale(size.width / 108f, pivot = Offset.Zero) {
+            drawLine(LOGO_GREEN, Offset(46.4f, 36.6f), Offset(42f, 29.2f), 2.3f, StrokeCap.Round)
+            drawLine(LOGO_GREEN, Offset(61.6f, 36.6f), Offset(66f, 29.2f), 2.3f, StrokeCap.Round)
+            body.forEach { drawPath(it, LOGO_GREEN) }
+            val eyeHeight = 4f * (1f - 0.85f * bump((time.value - 0.7f) / 0.15f))
+            eyes.forEach { drawOval(hole, Offset(it - 2f, 43.6f - eyeHeight / 2), Size(4f, eyeHeight)) }
+            ribs.forEachIndexed { index, x ->
+                val height = 13f * (1f - 0.55f * bump((time.value - index * 0.12f) / 0.5f))
+                drawRoundRect(hole, Offset(x - 1.3f, 66f - height / 2), Size(2.6f, height), CornerRadius(1.3f))
+            }
         }
     }
 }
