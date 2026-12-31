@@ -5,11 +5,11 @@ plugins {
 }
 
 android {
-    namespace = "io.github.n3d06.saca"
+    namespace = "io.github.n3d06.debloatdroid"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "io.github.n3d06.saca"
+        applicationId = "io.github.n3d06.debloatdroid"
         minSdk = 30 // Wireless debugging with pairing codes starts at Android 11
         targetSdk = 36
         versionCode = 15
@@ -17,13 +17,13 @@ android {
         ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") } // phones only, halves the APK
     }
     // The release key is kept outside the repository. Without it, builds use the debug key.
-    val releaseKey = System.getenv("SACA_KEYSTORE")?.takeIf { it.isNotEmpty() }
+    val releaseKey = System.getenv("RELEASE_KEYSTORE")?.takeIf { it.isNotEmpty() }
     signingConfigs {
         if (releaseKey != null) create("release") {
             storeFile = file(releaseKey)
-            storePassword = System.getenv("SACA_KEYSTORE_PASSWORD")
-            keyAlias = "saca"
-            keyPassword = System.getenv("SACA_KEYSTORE_PASSWORD")
+            storePassword = System.getenv("RELEASE_KEYSTORE_PASSWORD")
+            keyAlias = "debloat-droid"
+            keyPassword = System.getenv("RELEASE_KEYSTORE_PASSWORD")
         }
     }
     buildTypes {
