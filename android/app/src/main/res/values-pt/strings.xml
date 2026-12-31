@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="connect_title">Conectar a este celular</string>
-    <string name="connect_intro">O SACA remove e restaura apps pela Depuração por Wi-Fi do próprio Android. Não precisa de computador.</string>
+    <string name="connect_intro">O Debloat Droid remove e restaura apps pela Depuração por Wi-Fi do próprio Android. Não precisa de computador.</string>
     <string name="connect_connecting">Conectando…</string>
     <string name="connect_loading_apps">Carregando seus apps…</string>
     <string name="connect_checking">Verificando a conexão…</string>
@@ -9,7 +9,7 @@
     <string name="connect_step_1">Toque em Conectar e permita as notificações e a captura de tela.</string>
     <string name="connect_step_2">Em Opções do desenvolvedor, ative Depuração por Wi-Fi e toque no nome para abrir.</string>
     <string name="connect_step_3">Toque em “Parear o dispositivo com um código de pareamento” e deixe o código de 6 dígitos aberto.</string>
-    <string name="connect_step_4">O SACA lê o código e se conecta. Depois, volte aqui.</string>
+    <string name="connect_step_4">O Debloat Droid lê o código e se conecta. Depois, volte aqui.</string>
     <string name="connect_capture_title">Por que capturar a tela?</string>
     <string name="connect_capture_body">Só para ler por você o código de pareamento de 6 dígitos. Ele é lido neste celular, nada é salvo nem enviado, e a captura para assim que o pareamento termina.</string>
     <string name="connect_button">Conectar</string>
@@ -25,9 +25,9 @@
     <string name="connect_wifi_body">A Depuração por Wi-Fi só funciona no Wi-Fi.</string>
     <string name="connect_wifi_button">Abrir configurações de Wi-Fi</string>
     <string name="connect_notif_title">As notificações estão desativadas</string>
-    <string name="connect_notif_body">Sem a captura de tela, você digita o código em uma notificação. Permita as notificações do SACA e tente de novo.</string>
+    <string name="connect_notif_body">Sem a captura de tela, você digita o código em uma notificação. Permita as notificações do Debloat Droid e tente de novo.</string>
     <string name="connect_notif_button">Permitir notificações</string>
-    <string name="connect_manual_toast">Digite o código de 6 dígitos na notificação do SACA.</string>
+    <string name="connect_manual_toast">Digite o código de 6 dígitos na notificação do Debloat Droid.</string>
     <string name="connect_settings_failed">Não foi possível abrir esta tela. Abra as Configurações você mesmo.</string>
     <string name="connect_off_title">A Depuração por Wi-Fi está desativada</string>
     <string name="connect_off_body">Ative de novo e volte aqui.</string>
@@ -36,17 +36,17 @@
     <string name="connect_unknown_title">Não foi possível conectar</string>
     <string name="connect_unknown_body">Algo deu errado. Desative e ative a Depuração por Wi-Fi e tente de novo.</string>
     <string name="connect_not_paired_title">É preciso parear</string>
-    <string name="connect_not_paired_body">Este celular não se lembra mais do SACA. Faça o pareamento mais uma vez para continuar.</string>
+    <string name="connect_not_paired_body">Este celular não se lembra mais do Debloat Droid. Faça o pareamento mais uma vez para continuar.</string>
     <string name="pair_waiting_auto_title">Aguardando o código</string>
-    <string name="pair_waiting_auto_body">Abra Depuração por Wi-Fi, toque em “Parear o dispositivo com um código de pareamento” e deixe o código na tela. O SACA lê sozinho.</string>
+    <string name="pair_waiting_auto_body">Abra Depuração por Wi-Fi, toque em “Parear o dispositivo com um código de pareamento” e deixe o código na tela. O Debloat Droid lê sozinho.</string>
     <string name="pair_waiting_manual_title">Digite o código na notificação</string>
-    <string name="pair_waiting_manual_body">Abra Depuração por Wi-Fi e toque em “Parear o dispositivo com um código de pareamento”. Deixe o código aberto, puxe a aba de notificações e digite na notificação do SACA.</string>
+    <string name="pair_waiting_manual_body">Abra Depuração por Wi-Fi e toque em “Parear o dispositivo com um código de pareamento”. Deixe o código aberto, puxe a aba de notificações e digite na notificação do Debloat Droid.</string>
     <string name="pair_working_title">Pareando…</string>
     <string name="pair_working_body">Deixe o código aberto mais um momento.</string>
     <string name="pair_failed_title">O pareamento não funcionou</string>
     <string name="pair_failed_code">O código não foi aceito. Ele muda a cada vez, então feche, abra um novo e tente de novo.</string>
-    <string name="pair_failed_service">A tela de pareamento não foi encontrada. Verifique se o Wi-Fi está ativado e deixe o código aberto até o SACA terminar.</string>
-    <string name="pair_failed_not_paired">O celular não aceitou o SACA. Abra um novo código de pareamento e tente de novo.</string>
+    <string name="pair_failed_service">A tela de pareamento não foi encontrada. Verifique se o Wi-Fi está ativado e deixe o código aberto até o Debloat Droid terminar.</string>
+    <string name="pair_failed_not_paired">O celular não aceitou o Debloat Droid. Abra um novo código de pareamento e tente de novo.</string>
     <string name="pair_failed_lost">A conexão caiu durante o pareamento. Verifique o Wi-Fi e tente de novo.</string>
     <string name="pair_failed_unknown">Algo deu errado. Desative e ative a Depuração por Wi-Fi e tente de novo.</string>
     <string name="list_tab_user">Meus apps</string>
@@ -100,7 +100,7 @@
     <string name="run_disabled_note">O Android não permitiu remover alguns apps, então eles foram desativados. Você pode ativá-los de novo depois.</string>
     <string name="run_failed_title">Com falha</string>
     <string name="run_unprocessed_title">Não processados (%1$d)</string>
-    <string name="run_lost_body">A conexão caiu e o SACA parou. O primeiro app abaixo pode ou não ter sido alterado. Conecte de novo para verificar.</string>
+    <string name="run_lost_body">A conexão caiu e o Debloat Droid parou. O primeiro app abaixo pode ou não ter sido alterado. Conecte de novo para verificar.</string>
     <string name="run_stop">Parar depois deste app</string>
     <string name="run_stopping">Parando…</string>
     <string name="run_reconnect">Conectar de novo</string>
@@ -118,7 +118,7 @@
     <string name="run_disabling">Desativando apps…</string>
     <string name="run_count_disabled_ok">Desativados: %1$d</string>
     <string name="history_title">Histórico</string>
-    <string name="history_empty">Nada foi alterado com o SACA ainda.</string>
+    <string name="history_empty">Nada foi alterado com o Debloat Droid ainda.</string>
     <string name="history_removed">Apps removidos: %1$d</string>
     <string name="history_disabled">Apps desativados: %1$d</string>
     <string name="history_restored">Apps restaurados: %1$d</string>
@@ -126,14 +126,14 @@
     <string name="history_gone">Não estão mais no celular: %1$d. Instale de novo pela loja.</string>
     <string name="backup_export">Salvar lista de removidos</string>
     <string name="backup_import">Aplicar um backup</string>
-    <string name="backup_file_name">saca-removed-apps.json</string>
+    <string name="backup_file_name">debloat-droid-removed-apps.json</string>
     <string name="backup_saved">Lista salva.</string>
     <string name="backup_failed">Não foi possível salvar o arquivo.</string>
-    <string name="backup_invalid">Este arquivo não é um backup do SACA.</string>
+    <string name="backup_invalid">Este arquivo não é um backup do Debloat Droid.</string>
     <string name="backup_selected">Apps do arquivo selecionados: %1$d de %2$d. Confira e depois remova ou desative.</string>
     <string name="backup_no_picker">Este celular não tem seletor de arquivos.</string>
     <string name="usage_title">Permitir acesso ao uso?</string>
-    <string name="usage_body">Para mostrar o tamanho dos apps e quando cada um foi usado pela última vez, o SACA precisa do acesso ao uso do Android. O SACA ativa isso pela conexão atual. Os dados ficam neste celular, e você pode desativar nas Configurações quando quiser.</string>
+    <string name="usage_body">Para mostrar o tamanho dos apps e quando cada um foi usado pela última vez, o Debloat Droid precisa do acesso ao uso do Android. O Debloat Droid ativa isso pela conexão atual. Os dados ficam neste celular, e você pode desativar nas Configurações quando quiser.</string>
     <string name="usage_allow">Permitir</string>
-    <string name="usage_failed">O celular não permitiu. Ative aqui o acesso ao uso para o SACA.</string>
+    <string name="usage_failed">O celular não permitiu. Ative aqui o acesso ao uso para o Debloat Droid.</string>
 </resources>

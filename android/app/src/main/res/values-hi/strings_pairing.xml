@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="pairing_channel">जोड़ना</string>
-    <string name="pairing_auto_title">SACA को कोड का इंतज़ार है</string>
+    <string name="pairing_auto_title">कोड का इंतज़ार है</string>
     <string name="pairing_auto_text">वॉयरलेस डीबगिंग खोलें, फिर “जोड़ने का कोड इस्तेमाल करके, डिवाइस जोड़ें” पर टैप करें। कोड अपने-आप पढ़ा जाता है, या आप उसे यहां डाल सकते हैं।</string>
     <string name="pairing_manual_title">जोड़ने का कोड यहां डालें</string>
     <string name="pairing_manual_text">वॉयरलेस डीबगिंग खोलें और “जोड़ने का कोड इस्तेमाल करके, डिवाइस जोड़ें” पर टैप करें। वह डायलॉग खुला रखें, यह सूचना नीचे खींचें और 6 अंक डालें।</string>
@@ -15,7 +15,7 @@
     <string name="pairing_working_title">कनेक्ट हो रहा है…</string>
     <string name="pairing_working_text">इस फ़ोन से जोड़ा जा रहा है। इसमें कुछ सेकंड लगते हैं।</string>
     <string name="pairing_success_title">कनेक्ट हो गया</string>
-    <string name="pairing_success_text">SACA खोलने के लिए टैप करें।</string>
+    <string name="pairing_success_text">Debloat Droid खोलने के लिए टैप करें।</string>
     <string name="pairing_failed_title">कनेक्ट नहीं हो सका</string>
-    <string name="pairing_failed_text">SACA खोलकर फिर से कोशिश करने के लिए टैप करें।</string>
+    <string name="pairing_failed_text">Debloat Droid खोलकर फिर से कोशिश करने के लिए टैप करें।</string>
 </resources>

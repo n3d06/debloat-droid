@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name" translatable="false">SACA</string>
+    <string name="app_name" translatable="false">Debloat Droid</string>
     <string name="connect_title">Connect to this phone</string>
-    <string name="connect_intro">SACA removes and restores apps through Android\'s own Wireless debugging. No computer is needed.</string>
+    <string name="connect_intro">Debloat Droid removes and restores apps through Android\'s own Wireless debugging. No computer is needed.</string>
     <string name="connect_connecting">Connecting…</string>
     <string name="connect_loading_apps">Loading your apps…</string>
     <string name="connect_checking">Checking the connection…</string>
@@ -10,7 +10,7 @@
     <string name="connect_step_1">Tap Connect and allow notifications and screen capture.</string>
     <string name="connect_step_2">In Developer options, turn on Wireless debugging, then tap its name to open it.</string>
     <string name="connect_step_3">Tap “Pair device with pairing code” and leave the 6-digit code open.</string>
-    <string name="connect_step_4">SACA reads the code and connects. Then come back here.</string>
+    <string name="connect_step_4">Debloat Droid reads the code and connects. Then come back here.</string>
     <string name="connect_capture_title">Why screen capture?</string>
     <string name="connect_capture_body">Only to read the 6-digit pairing code for you. It is read on this phone, nothing is saved or sent, and capture stops as soon as pairing ends.</string>
     <string name="connect_button">Connect</string>
@@ -26,9 +26,9 @@
     <string name="connect_wifi_body">Wireless debugging only works on Wi-Fi.</string>
     <string name="connect_wifi_button">Open Wi-Fi settings</string>
     <string name="connect_notif_title">Notifications are off</string>
-    <string name="connect_notif_body">Without screen capture, you type the code in a notification. Allow notifications for SACA, then try again.</string>
+    <string name="connect_notif_body">Without screen capture, you type the code in a notification. Allow notifications for Debloat Droid, then try again.</string>
     <string name="connect_notif_button">Allow notifications</string>
-    <string name="connect_manual_toast">Type the 6-digit code in the SACA notification.</string>
+    <string name="connect_manual_toast">Type the 6-digit code in the Debloat Droid notification.</string>
     <string name="connect_settings_failed">Could not open this screen. Please open Settings yourself.</string>
     <string name="connect_off_title">Wireless debugging is off</string>
     <string name="connect_off_body">Turn it on again, then come back here.</string>
@@ -37,17 +37,17 @@
     <string name="connect_unknown_title">Could not connect</string>
     <string name="connect_unknown_body">Something went wrong. Turn Wireless debugging off and on, then try again.</string>
     <string name="connect_not_paired_title">Pairing needed</string>
-    <string name="connect_not_paired_body">This phone no longer remembers SACA. Pair once more to continue.</string>
+    <string name="connect_not_paired_body">This phone no longer remembers Debloat Droid. Pair once more to continue.</string>
     <string name="pair_waiting_auto_title">Waiting for the code</string>
-    <string name="pair_waiting_auto_body">Open Wireless debugging, tap “Pair device with pairing code” and keep the code on screen. SACA reads it by itself.</string>
+    <string name="pair_waiting_auto_body">Open Wireless debugging, tap “Pair device with pairing code” and keep the code on screen. Debloat Droid reads it by itself.</string>
     <string name="pair_waiting_manual_title">Type the code in the notification</string>
-    <string name="pair_waiting_manual_body">Open Wireless debugging and tap “Pair device with pairing code”. Keep the code open, pull down the notification shade and type it in the SACA notification.</string>
+    <string name="pair_waiting_manual_body">Open Wireless debugging and tap “Pair device with pairing code”. Keep the code open, pull down the notification shade and type it in the Debloat Droid notification.</string>
     <string name="pair_working_title">Pairing…</string>
     <string name="pair_working_body">Keep the code open for a moment.</string>
     <string name="pair_failed_title">Pairing did not work</string>
     <string name="pair_failed_code">The code was not accepted. It changes each time, so close it, open a new one and try again.</string>
-    <string name="pair_failed_service">The pairing screen was not found. Check that Wi-Fi is on and keep the code open until SACA says it is done.</string>
-    <string name="pair_failed_not_paired">The phone did not accept SACA. Open a new pairing code and try again.</string>
+    <string name="pair_failed_service">The pairing screen was not found. Check that Wi-Fi is on and keep the code open until Debloat Droid says it is done.</string>
+    <string name="pair_failed_not_paired">The phone did not accept Debloat Droid. Open a new pairing code and try again.</string>
     <string name="pair_failed_lost">The connection dropped while pairing. Check Wi-Fi and try again.</string>
     <string name="pair_failed_unknown">Something went wrong. Turn Wireless debugging off and on, then try again.</string>
     <string name="list_tab_user">User apps</string>
@@ -101,7 +101,7 @@
     <string name="run_disabled_note">Android did not allow removing some apps, so they were turned off. You can turn them on again later.</string>
     <string name="run_failed_title">Failed</string>
     <string name="run_unprocessed_title">Not processed (%1$d)</string>
-    <string name="run_lost_body">The connection dropped, so SACA stopped. The first app below may or may not have been changed. Reconnect to check.</string>
+    <string name="run_lost_body">The connection dropped, so Debloat Droid stopped. The first app below may or may not have been changed. Reconnect to check.</string>
     <string name="run_stop">Stop after this app</string>
     <string name="run_stopping">Stopping…</string>
     <string name="run_reconnect">Reconnect</string>
@@ -119,7 +119,7 @@
     <string name="run_disabling">Disabling apps…</string>
     <string name="run_count_disabled_ok">Disabled: %1$d</string>
     <string name="history_title">History</string>
-    <string name="history_empty">Nothing has been changed with SACA yet.</string>
+    <string name="history_empty">Nothing has been changed with Debloat Droid yet.</string>
     <string name="history_removed">Removed: %1$d apps</string>
     <string name="history_disabled">Disabled: %1$d apps</string>
     <string name="history_restored">Restored: %1$d apps</string>
@@ -127,15 +127,15 @@
     <string name="history_gone">%1$d no longer on this phone; install them again from the store.</string>
     <string name="backup_export">Back up removed list</string>
     <string name="backup_import">Apply a backup</string>
-    <string name="backup_file_name">saca-removed-apps.json</string>
+    <string name="backup_file_name">debloat-droid-removed-apps.json</string>
     <string name="backup_saved">List saved.</string>
     <string name="backup_failed">The file could not be saved.</string>
-    <string name="backup_invalid">This is not a SACA backup.</string>
+    <string name="backup_invalid">This is not a Debloat Droid backup.</string>
     <string name="backup_selected">%1$d of %2$d apps from the file are selected. Review them, then remove or disable.</string>
     <string name="backup_no_picker">This phone has no file picker.</string>
     <string name="usage_title">Allow usage access?</string>
-    <string name="usage_body">To show app sizes and when each app was last used, SACA needs Android’s usage access. SACA turns it on over the current connection. The data stays on this phone, and you can turn it off in Settings at any time.</string>
+    <string name="usage_body">To show app sizes and when each app was last used, Debloat Droid needs Android’s usage access. Debloat Droid turns it on over the current connection. The data stays on this phone, and you can turn it off in Settings at any time.</string>
     <string name="usage_allow">Allow</string>
-    <string name="usage_failed">The phone did not allow this. Turn on usage access for SACA here.</string>
+    <string name="usage_failed">The phone did not allow this. Turn on usage access for Debloat Droid here.</string>
     <string name="list_tab_count" translatable="false">%1$s (%2$d)</string>
 </resources>

@@ -15,5 +15,5 @@ dependencyResolutionManagement {
         }
     }
 }
-rootProject.name = "saca-android"
+rootProject.name = "debloat-droid"
 include(":app")

@@ -79,7 +79,7 @@ class PackageCommandsTest {
     fun rejectsBadNamesAndItselfWithoutRunningAnything() {
         check(ActionResult.Failure("Invalid package name")) { remove("com.a; reboot") }
         check(ActionResult.Failure("Invalid package name")) { restore("--user") }
-        check(ActionResult.Failure("SACA cannot change itself")) { remove(OWN) }
+        check(ActionResult.Failure("Debloat Droid cannot change itself")) { remove(OWN) }
     }
 
     @Test

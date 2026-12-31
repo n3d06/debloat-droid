@@ -1,15 +1,15 @@
 <div align="center">
 
-<img src="design/logo.svg" width="96" alt="SACA logo">
+<img src="design/logo.svg" width="96" alt="Debloat Droid logo">
 
-# SACA
+# Debloat Droid
 
 **Remove, disable and restore Android apps, right on the phone.**<br>
 No computer, no root, no Shizuku.
 
 [Hướng dẫn tiếng Việt](android/README.md)
 
-<img src="design/screenshots.png" width="800" alt="Three SACA screens: pairing with the phone, the junk app list with three apps selected, and the history">
+<img src="design/screenshots.png" width="800" alt="Three Debloat Droid screens: pairing with the phone, the junk app list with three apps selected, and the history">
 
 </div>
 
@@ -28,8 +28,8 @@ No computer, no root, no Shizuku.
 You need Android 11 or later, Wi-Fi, and Developer options turned on.
 
 1. Build the APK (below) and install it.
-2. Open SACA and tap **Connect**.
-3. Turn on **Wireless debugging** and tap **Pair device with pairing code**. SACA does the rest.
+2. Open Debloat Droid and tap **Connect**.
+3. Turn on **Wireless debugging** and tap **Pair device with pairing code**. Debloat Droid does the rest.
 
 ## Build
 

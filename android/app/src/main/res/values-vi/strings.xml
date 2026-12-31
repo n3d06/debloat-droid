@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="connect_title">Kết nối với điện thoại này</string>
-    <string name="connect_intro">SACA gỡ và khôi phục app qua tính năng Gỡ lỗi không dây có sẵn trong Android. Không cần máy tính.</string>
+    <string name="connect_intro">Debloat Droid gỡ và khôi phục app qua tính năng Gỡ lỗi không dây có sẵn trong Android. Không cần máy tính.</string>
     <string name="connect_connecting">Đang kết nối…</string>
     <string name="connect_loading_apps">Đang tải danh sách app…</string>
     <string name="connect_checking">Đang kiểm tra kết nối…</string>
@@ -9,7 +9,7 @@
     <string name="connect_step_1">Bấm Kết nối, rồi cho phép thông báo và ghi màn hình.</string>
     <string name="connect_step_2">Trong Tùy chọn cho nhà phát triển, bật Gỡ lỗi không dây (có máy ghi là “Gỡ lỗi qua Wi-Fi”), rồi bấm vào tên mục đó để mở.</string>
     <string name="connect_step_3">Bấm “Ghép nối thiết bị bằng mã ghép nối” và để nguyên màn hình có mã 6 số.</string>
-    <string name="connect_step_4">SACA tự đọc mã và kết nối. Xong thì quay lại đây.</string>
+    <string name="connect_step_4">Debloat Droid tự đọc mã và kết nối. Xong thì quay lại đây.</string>
     <string name="connect_capture_title">Vì sao cần ghi màn hình?</string>
     <string name="connect_capture_body">Chỉ để đọc giúp bạn mã ghép nối 6 số. Mã được đọc ngay trên máy, không lưu hay gửi đi đâu, và việc ghi dừng ngay khi ghép nối xong.</string>
     <string name="connect_button">Kết nối</string>
@@ -25,9 +25,9 @@
     <string name="connect_wifi_body">Gỡ lỗi không dây chỉ chạy khi có Wi-Fi.</string>
     <string name="connect_wifi_button">Mở cài đặt Wi-Fi</string>
     <string name="connect_notif_title">Thông báo đang tắt</string>
-    <string name="connect_notif_body">Khi không ghi màn hình, bạn nhập mã trong thông báo. Hãy cho phép SACA gửi thông báo rồi thử lại.</string>
+    <string name="connect_notif_body">Khi không ghi màn hình, bạn nhập mã trong thông báo. Hãy cho phép Debloat Droid gửi thông báo rồi thử lại.</string>
     <string name="connect_notif_button">Cho phép thông báo</string>
-    <string name="connect_manual_toast">Nhập mã 6 số trong thông báo của SACA.</string>
+    <string name="connect_manual_toast">Nhập mã 6 số trong thông báo của Debloat Droid.</string>
     <string name="connect_settings_failed">Không mở được màn hình này. Bạn hãy tự mở Cài đặt.</string>
     <string name="connect_off_title">Gỡ lỗi không dây đang tắt</string>
     <string name="connect_off_body">Bật lại mục này rồi quay về đây.</string>
@@ -36,17 +36,17 @@
     <string name="connect_unknown_title">Không kết nối được</string>
     <string name="connect_unknown_body">Đã có lỗi xảy ra. Hãy tắt rồi bật lại Gỡ lỗi không dây và thử lại.</string>
     <string name="connect_not_paired_title">Cần ghép nối</string>
-    <string name="connect_not_paired_body">Điện thoại không còn nhớ SACA. Hãy ghép nối lại một lần để tiếp tục.</string>
+    <string name="connect_not_paired_body">Điện thoại không còn nhớ Debloat Droid. Hãy ghép nối lại một lần để tiếp tục.</string>
     <string name="pair_waiting_auto_title">Đang chờ mã</string>
-    <string name="pair_waiting_auto_body">Mở Gỡ lỗi không dây, bấm “Ghép nối thiết bị bằng mã ghép nối” và để mã trên màn hình. SACA sẽ tự đọc.</string>
+    <string name="pair_waiting_auto_body">Mở Gỡ lỗi không dây, bấm “Ghép nối thiết bị bằng mã ghép nối” và để mã trên màn hình. Debloat Droid sẽ tự đọc.</string>
     <string name="pair_waiting_manual_title">Nhập mã trong thông báo</string>
-    <string name="pair_waiting_manual_body">Mở Gỡ lỗi không dây và bấm “Ghép nối thiết bị bằng mã ghép nối”. Giữ nguyên màn hình có mã, kéo thanh thông báo xuống rồi nhập mã vào thông báo của SACA.</string>
+    <string name="pair_waiting_manual_body">Mở Gỡ lỗi không dây và bấm “Ghép nối thiết bị bằng mã ghép nối”. Giữ nguyên màn hình có mã, kéo thanh thông báo xuống rồi nhập mã vào thông báo của Debloat Droid.</string>
     <string name="pair_working_title">Đang ghép nối…</string>
     <string name="pair_working_body">Giữ màn hình có mã thêm chút nữa.</string>
     <string name="pair_failed_title">Ghép nối chưa được</string>
     <string name="pair_failed_code">Mã không được chấp nhận. Mã đổi sau mỗi lần mở, nên hãy đóng lại, mở mã mới rồi thử lại.</string>
-    <string name="pair_failed_service">Không tìm thấy màn hình ghép nối. Kiểm tra Wi-Fi đang bật và giữ nguyên màn hình có mã đến khi SACA báo xong.</string>
-    <string name="pair_failed_not_paired">Điện thoại chưa chấp nhận SACA. Hãy mở mã ghép nối mới rồi thử lại.</string>
+    <string name="pair_failed_service">Không tìm thấy màn hình ghép nối. Kiểm tra Wi-Fi đang bật và giữ nguyên màn hình có mã đến khi Debloat Droid báo xong.</string>
+    <string name="pair_failed_not_paired">Điện thoại chưa chấp nhận Debloat Droid. Hãy mở mã ghép nối mới rồi thử lại.</string>
     <string name="pair_failed_lost">Mất kết nối khi đang ghép nối. Kiểm tra Wi-Fi rồi thử lại.</string>
     <string name="pair_failed_unknown">Đã có lỗi xảy ra. Hãy tắt rồi bật lại Gỡ lỗi không dây và thử lại.</string>
     <string name="list_tab_user">App đã cài</string>
@@ -97,10 +97,10 @@
     <string name="run_count_restored">Đã khôi phục: %1$d</string>
     <string name="run_count_disabled">Chỉ tắt được: %1$d</string>
     <string name="run_count_failed">Không được: %1$d</string>
-    <string name="run_disabled_note">Android không cho gỡ một số app nên SACA đã tắt chúng. Bạn có thể bật lại sau.</string>
+    <string name="run_disabled_note">Android không cho gỡ một số app nên Debloat Droid đã tắt chúng. Bạn có thể bật lại sau.</string>
     <string name="run_failed_title">Không thực hiện được</string>
     <string name="run_unprocessed_title">Chưa xử lý (%1$d)</string>
-    <string name="run_lost_body">Kết nối bị ngắt nên SACA đã dừng. App đầu tiên bên dưới có thể đã hoặc chưa được thay đổi. Hãy kết nối lại để kiểm tra.</string>
+    <string name="run_lost_body">Kết nối bị ngắt nên Debloat Droid đã dừng. App đầu tiên bên dưới có thể đã hoặc chưa được thay đổi. Hãy kết nối lại để kiểm tra.</string>
     <string name="run_stop">Dừng sau app này</string>
     <string name="run_stopping">Đang dừng…</string>
     <string name="run_reconnect">Kết nối lại</string>
@@ -118,7 +118,7 @@
     <string name="run_disabling">Đang tắt app…</string>
     <string name="run_count_disabled_ok">Đã tắt: %1$d</string>
     <string name="history_title">Lịch sử</string>
-    <string name="history_empty">Chưa có thay đổi nào qua SACA.</string>
+    <string name="history_empty">Chưa có thay đổi nào qua Debloat Droid.</string>
     <string name="history_removed">Đã gỡ %1$d app</string>
     <string name="history_disabled">Đã tắt %1$d app</string>
     <string name="history_restored">Đã khôi phục %1$d app</string>
@@ -126,14 +126,14 @@
     <string name="history_gone">%1$d app không còn trên máy, cần cài lại từ cửa hàng.</string>
     <string name="backup_export">Sao lưu danh sách đã gỡ</string>
     <string name="backup_import">Áp dụng bản sao lưu</string>
-    <string name="backup_file_name">saca-danh-sach-da-go.json</string>
+    <string name="backup_file_name">debloat-droid-danh-sach-da-go.json</string>
     <string name="backup_saved">Đã lưu danh sách.</string>
     <string name="backup_failed">Không lưu được file.</string>
-    <string name="backup_invalid">Đây không phải bản sao lưu của SACA.</string>
+    <string name="backup_invalid">Đây không phải bản sao lưu của Debloat Droid.</string>
     <string name="backup_selected">Đã chọn %1$d trên %2$d app trong file. Hãy xem lại rồi bấm Gỡ hoặc Tắt.</string>
     <string name="backup_no_picker">Máy này không có trình chọn file.</string>
     <string name="usage_title">Cho phép xem dữ liệu sử dụng?</string>
-    <string name="usage_body">Để hiện dung lượng và lần dùng cuối của từng app, SACA cần quyền truy cập dữ liệu sử dụng. SACA sẽ tự bật quyền này qua kết nối hiện tại. Dữ liệu chỉ nằm trên máy, và bạn có thể tắt quyền trong Cài đặt bất cứ lúc nào.</string>
+    <string name="usage_body">Để hiện dung lượng và lần dùng cuối của từng app, Debloat Droid cần quyền truy cập dữ liệu sử dụng. Debloat Droid sẽ tự bật quyền này qua kết nối hiện tại. Dữ liệu chỉ nằm trên máy, và bạn có thể tắt quyền trong Cài đặt bất cứ lúc nào.</string>
     <string name="usage_allow">Cho phép</string>
-    <string name="usage_failed">Máy không cho tự bật. Hãy bật quyền cho SACA tại đây.</string>
+    <string name="usage_failed">Máy không cho tự bật. Hãy bật quyền cho Debloat Droid tại đây.</string>
 </resources>

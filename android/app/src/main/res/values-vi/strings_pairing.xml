@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="pairing_channel">Ghép nối</string>
-    <string name="pairing_auto_title">SACA đang chờ mã</string>
+    <string name="pairing_auto_title">Đang chờ mã ghép nối</string>
     <string name="pairing_auto_text">Mở Gỡ lỗi qua Wi-Fi (Gỡ lỗi không dây), rồi bấm ghép nối thiết bị bằng mã. Mã sẽ được đọc tự động, hoặc bạn có thể nhập tại đây.</string>
     <string name="pairing_manual_title">Nhập mã ghép nối tại đây</string>
     <string name="pairing_manual_text">Mở Gỡ lỗi qua Wi-Fi (Gỡ lỗi không dây), rồi bấm ghép nối thiết bị bằng mã. Giữ nguyên hộp thoại đó, kéo thông báo này xuống và nhập 6 chữ số.</string>
@@ -15,7 +15,7 @@
     <string name="pairing_working_title">Đang kết nối…</string>
     <string name="pairing_working_text">Đang ghép nối với điện thoại này, mất vài giây.</string>
     <string name="pairing_success_title">Đã kết nối</string>
-    <string name="pairing_success_text">Bấm để mở SACA.</string>
+    <string name="pairing_success_text">Bấm để mở Debloat Droid.</string>
     <string name="pairing_failed_title">Không kết nối được</string>
-    <string name="pairing_failed_text">Bấm để mở SACA và thử lại.</string>
+    <string name="pairing_failed_text">Bấm để mở Debloat Droid và thử lại.</string>
 </resources>

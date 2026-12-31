@@ -70,7 +70,7 @@ internal class PackageCommands(private val adb: AdbClient, private val ownPackag
 
     private fun rejection(packageName: String): ActionResult.Failure? = when {
         !isValidPackageName(packageName) -> ActionResult.Failure("Invalid package name")
-        packageName == ownPackage -> ActionResult.Failure("SACA cannot change itself")
+        packageName == ownPackage -> ActionResult.Failure("Debloat Droid cannot change itself")
         else -> null
     }
 

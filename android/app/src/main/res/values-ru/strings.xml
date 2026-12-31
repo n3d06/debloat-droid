@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="connect_title">Подключение к этому телефону</string>
-    <string name="connect_intro">SACA удаляет и восстанавливает приложения через встроенную в Android отладку по Wi-Fi. Компьютер не нужен.</string>
+    <string name="connect_intro">Debloat Droid удаляет и восстанавливает приложения через встроенную в Android отладку по Wi-Fi. Компьютер не нужен.</string>
     <string name="connect_connecting">Подключение…</string>
     <string name="connect_loading_apps">Загрузка приложений…</string>
     <string name="connect_checking">Проверка подключения…</string>
@@ -9,7 +9,7 @@
     <string name="connect_step_1">Нажмите «Подключить» и разрешите уведомления и запись экрана.</string>
     <string name="connect_step_2">В разделе «Для разработчиков» включите «Отладка по Wi-Fi» и нажмите на её название, чтобы открыть.</string>
     <string name="connect_step_3">Нажмите «Подключить устройство с помощью кода подключения» и не закрывайте 6-значный код.</string>
-    <string name="connect_step_4">SACA прочитает код и подключится. Затем вернитесь сюда.</string>
+    <string name="connect_step_4">Debloat Droid прочитает код и подключится. Затем вернитесь сюда.</string>
     <string name="connect_capture_title">Зачем нужна запись экрана?</string>
     <string name="connect_capture_body">Только чтобы прочитать за вас 6-значный код. Он распознаётся на этом телефоне, ничего не сохраняется и не отправляется, а запись прекращается сразу после сопряжения.</string>
     <string name="connect_button">Подключить</string>
@@ -25,9 +25,9 @@
     <string name="connect_wifi_body">Отладка по Wi-Fi работает только в сети Wi-Fi.</string>
     <string name="connect_wifi_button">Открыть настройки Wi-Fi</string>
     <string name="connect_notif_title">Уведомления выключены</string>
-    <string name="connect_notif_body">Без записи экрана код вводится в уведомлении. Разрешите уведомления для SACA и повторите попытку.</string>
+    <string name="connect_notif_body">Без записи экрана код вводится в уведомлении. Разрешите уведомления для Debloat Droid и повторите попытку.</string>
     <string name="connect_notif_button">Разрешить уведомления</string>
-    <string name="connect_manual_toast">Введите 6-значный код в уведомлении SACA.</string>
+    <string name="connect_manual_toast">Введите 6-значный код в уведомлении Debloat Droid.</string>
     <string name="connect_settings_failed">Не удалось открыть этот экран. Откройте настройки самостоятельно.</string>
     <string name="connect_off_title">Отладка по Wi-Fi выключена</string>
     <string name="connect_off_body">Включите её снова и вернитесь сюда.</string>
@@ -36,17 +36,17 @@
     <string name="connect_unknown_title">Не удалось подключиться</string>
     <string name="connect_unknown_body">Что-то пошло не так. Выключите и включите отладку по Wi-Fi и повторите попытку.</string>
     <string name="connect_not_paired_title">Нужно сопряжение</string>
-    <string name="connect_not_paired_body">Телефон больше не помнит SACA. Выполните сопряжение ещё раз, чтобы продолжить.</string>
+    <string name="connect_not_paired_body">Телефон больше не помнит Debloat Droid. Выполните сопряжение ещё раз, чтобы продолжить.</string>
     <string name="pair_waiting_auto_title">Ожидание кода</string>
-    <string name="pair_waiting_auto_body">Откройте «Отладка по Wi-Fi», нажмите «Подключить устройство с помощью кода подключения» и оставьте код на экране. SACA прочитает его сама.</string>
+    <string name="pair_waiting_auto_body">Откройте «Отладка по Wi-Fi», нажмите «Подключить устройство с помощью кода подключения» и оставьте код на экране. Debloat Droid прочитает его сама.</string>
     <string name="pair_waiting_manual_title">Введите код в уведомлении</string>
-    <string name="pair_waiting_manual_body">Откройте «Отладка по Wi-Fi» и нажмите «Подключить устройство с помощью кода подключения». Не закрывая код, опустите шторку и введите его в уведомлении SACA.</string>
+    <string name="pair_waiting_manual_body">Откройте «Отладка по Wi-Fi» и нажмите «Подключить устройство с помощью кода подключения». Не закрывая код, опустите шторку и введите его в уведомлении Debloat Droid.</string>
     <string name="pair_working_title">Сопряжение…</string>
     <string name="pair_working_body">Не закрывайте код ещё немного.</string>
     <string name="pair_failed_title">Сопряжение не удалось</string>
     <string name="pair_failed_code">Код не принят. Он каждый раз меняется, поэтому закройте его, откройте новый и повторите попытку.</string>
-    <string name="pair_failed_service">Экран с кодом не найден. Проверьте, что Wi-Fi включён, и не закрывайте код, пока SACA не закончит.</string>
-    <string name="pair_failed_not_paired">Телефон не принял SACA. Откройте новый код и повторите попытку.</string>
+    <string name="pair_failed_service">Экран с кодом не найден. Проверьте, что Wi-Fi включён, и не закрывайте код, пока Debloat Droid не закончит.</string>
+    <string name="pair_failed_not_paired">Телефон не принял Debloat Droid. Откройте новый код и повторите попытку.</string>
     <string name="pair_failed_lost">Соединение прервалось во время сопряжения. Проверьте Wi-Fi и повторите попытку.</string>
     <string name="pair_failed_unknown">Что-то пошло не так. Выключите и включите отладку по Wi-Fi и повторите попытку.</string>
     <string name="list_tab_user">Личные</string>
@@ -100,7 +100,7 @@
     <string name="run_disabled_note">Android не позволил удалить некоторые приложения, поэтому они отключены. Позже их можно включить снова.</string>
     <string name="run_failed_title">Ошибки</string>
     <string name="run_unprocessed_title">Не обработано (%1$d)</string>
-    <string name="run_lost_body">Соединение прервалось, и SACA остановилась. Первое приложение ниже могло измениться или остаться прежним. Подключитесь снова, чтобы проверить.</string>
+    <string name="run_lost_body">Соединение прервалось, и Debloat Droid остановилась. Первое приложение ниже могло измениться или остаться прежним. Подключитесь снова, чтобы проверить.</string>
     <string name="run_stop">Остановить после этого</string>
     <string name="run_stopping">Остановка…</string>
     <string name="run_reconnect">Подключиться снова</string>
@@ -118,7 +118,7 @@
     <string name="run_disabling">Отключение приложений…</string>
     <string name="run_count_disabled_ok">Отключено: %1$d</string>
     <string name="history_title">История</string>
-    <string name="history_empty">С помощью SACA ещё ничего не изменено.</string>
+    <string name="history_empty">С помощью Debloat Droid ещё ничего не изменено.</string>
     <string name="history_removed">Удалено приложений: %1$d</string>
     <string name="history_disabled">Отключено приложений: %1$d</string>
     <string name="history_restored">Восстановлено приложений: %1$d</string>
@@ -126,14 +126,14 @@
     <string name="history_gone">Больше нет на телефоне: %1$d. Установите их снова из магазина.</string>
     <string name="backup_export">Сохранить список удалённых</string>
     <string name="backup_import">Применить копию</string>
-    <string name="backup_file_name">saca-removed-apps.json</string>
+    <string name="backup_file_name">debloat-droid-removed-apps.json</string>
     <string name="backup_saved">Список сохранён.</string>
     <string name="backup_failed">Не удалось сохранить файл.</string>
-    <string name="backup_invalid">Это не резервная копия SACA.</string>
+    <string name="backup_invalid">Это не резервная копия Debloat Droid.</string>
     <string name="backup_selected">Выбрано приложений из файла: %1$d из %2$d. Проверьте их, затем удалите или отключите.</string>
     <string name="backup_no_picker">На этом телефоне нет средства выбора файлов.</string>
     <string name="usage_title">Разрешить доступ к истории использования?</string>
-    <string name="usage_body">Чтобы показывать размер приложений и время последнего запуска, SACA нужен доступ к истории использования Android. SACA включит его через текущее подключение. Данные остаются на этом телефоне, а доступ можно отключить в настройках в любой момент.</string>
+    <string name="usage_body">Чтобы показывать размер приложений и время последнего запуска, Debloat Droid нужен доступ к истории использования Android. Debloat Droid включит его через текущее подключение. Данные остаются на этом телефоне, а доступ можно отключить в настройках в любой момент.</string>
     <string name="usage_allow">Разрешить</string>
-    <string name="usage_failed">Телефон этого не позволил. Включите здесь доступ к истории использования для SACA.</string>
+    <string name="usage_failed">Телефон этого не позволил. Включите здесь доступ к истории использования для Debloat Droid.</string>
 </resources>

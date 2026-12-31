@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="pairing_channel">Сопряжение</string>
-    <string name="pairing_auto_title">SACA ждёт код</string>
+    <string name="pairing_auto_title">Ожидание кода</string>
     <string name="pairing_auto_text">Откройте «Отладка по Wi-Fi» и нажмите «Подключить устройство с помощью кода подключения». Код прочитается автоматически, или введите его здесь.</string>
     <string name="pairing_manual_title">Введите код подключения здесь</string>
     <string name="pairing_manual_text">Откройте «Отладка по Wi-Fi» и нажмите «Подключить устройство с помощью кода подключения». Не закрывая окно, опустите шторку и введите 6 цифр в этом уведомлении.</string>
@@ -15,7 +15,7 @@
     <string name="pairing_working_title">Подключение…</string>
     <string name="pairing_working_text">Сопряжение с этим телефоном. Это займёт несколько секунд.</string>
     <string name="pairing_success_title">Подключено</string>
-    <string name="pairing_success_text">Нажмите, чтобы открыть SACA.</string>
+    <string name="pairing_success_text">Нажмите, чтобы открыть Debloat Droid.</string>
     <string name="pairing_failed_title">Не удалось подключиться</string>
-    <string name="pairing_failed_text">Нажмите, чтобы открыть SACA и повторить попытку.</string>
+    <string name="pairing_failed_text">Нажмите, чтобы открыть Debloat Droid и повторить попытку.</string>
 </resources>

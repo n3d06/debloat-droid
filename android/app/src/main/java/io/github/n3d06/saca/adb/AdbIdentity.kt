@@ -74,7 +74,7 @@ internal class AdbIdentity(val privateKey: PrivateKey, val certificate: X509Cert
 
         fun generate(): AdbIdentity {
             val pair = KeyPairGenerator.getInstance("RSA").apply { initialize(2048) }.generateKeyPair()
-            val name = X500Name("CN=SACA")
+            val name = X500Name("CN=Debloat Droid")
             val now = System.currentTimeMillis()
             val holder = X509v3CertificateBuilder(
                 name,

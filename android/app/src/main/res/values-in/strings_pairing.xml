@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="pairing_channel">Penyambungan</string>
-    <string name="pairing_auto_title">SACA menunggu kode</string>
+    <string name="pairing_auto_title">Menunggu kode</string>
     <string name="pairing_auto_text">Buka Proses debug nirkabel, lalu ketuk “Sambungkan perangkat dengan kode penyambungan”. Kode dibaca otomatis, atau ketik di sini.</string>
     <string name="pairing_manual_title">Ketik kode penyambungan di sini</string>
     <string name="pairing_manual_text">Buka Proses debug nirkabel dan ketuk “Sambungkan perangkat dengan kode penyambungan”. Biarkan dialog itu terbuka, tarik notifikasi ini, lalu ketik 6 digitnya.</string>
@@ -15,7 +15,7 @@
     <string name="pairing_working_title">Menghubungkan…</string>
     <string name="pairing_working_text">Menyambungkan ke ponsel ini. Perlu beberapa detik.</string>
     <string name="pairing_success_title">Terhubung</string>
-    <string name="pairing_success_text">Ketuk untuk membuka SACA.</string>
+    <string name="pairing_success_text">Ketuk untuk membuka Debloat Droid.</string>
     <string name="pairing_failed_title">Tidak dapat terhubung</string>
-    <string name="pairing_failed_text">Ketuk untuk membuka SACA dan coba lagi.</string>
+    <string name="pairing_failed_text">Ketuk untuk membuka Debloat Droid dan coba lagi.</string>
 </resources>

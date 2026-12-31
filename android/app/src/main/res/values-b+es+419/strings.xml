@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="connect_step_3">Toca “Vincular dispositivo con un código de vinculación” y deja abierto el código de 6 dígitos.</string>
-    <string name="pair_waiting_auto_body">Abre Depuración inalámbrica, toca “Vincular dispositivo con un código de vinculación” y deja el código en pantalla. SACA lo lee solo.</string>
-    <string name="pair_waiting_manual_body">Abre Depuración inalámbrica y toca “Vincular dispositivo con un código de vinculación”. Deja el código abierto, baja el panel de notificaciones y escríbelo en la notificación de SACA.</string>
+    <string name="pair_waiting_auto_body">Abre Depuración inalámbrica, toca “Vincular dispositivo con un código de vinculación” y deja el código en pantalla. Debloat Droid lo lee solo.</string>
+    <string name="pair_waiting_manual_body">Abre Depuración inalámbrica y toca “Vincular dispositivo con un código de vinculación”. Deja el código abierto, baja el panel de notificaciones y escríbelo en la notificación de Debloat Droid.</string>
 </resources>

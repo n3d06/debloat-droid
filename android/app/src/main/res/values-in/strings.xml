@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="connect_title">Hubungkan ke ponsel ini</string>
-    <string name="connect_intro">SACA menghapus dan memulihkan aplikasi lewat Proses debug nirkabel bawaan Android. Tidak perlu komputer.</string>
+    <string name="connect_intro">Debloat Droid menghapus dan memulihkan aplikasi lewat Proses debug nirkabel bawaan Android. Tidak perlu komputer.</string>
     <string name="connect_connecting">Menghubungkan…</string>
     <string name="connect_loading_apps">Memuat aplikasi…</string>
     <string name="connect_checking">Memeriksa koneksi…</string>
@@ -9,7 +9,7 @@
     <string name="connect_step_1">Ketuk Hubungkan, lalu izinkan notifikasi dan perekaman layar.</string>
     <string name="connect_step_2">Di Opsi developer, aktifkan Proses debug nirkabel, lalu ketuk namanya untuk membukanya.</string>
     <string name="connect_step_3">Ketuk “Sambungkan perangkat dengan kode penyambungan” dan biarkan kode 6 digit tetap terbuka.</string>
-    <string name="connect_step_4">SACA membaca kode dan terhubung. Setelah itu, kembali ke sini.</string>
+    <string name="connect_step_4">Debloat Droid membaca kode dan terhubung. Setelah itu, kembali ke sini.</string>
     <string name="connect_capture_title">Mengapa perlu merekam layar?</string>
     <string name="connect_capture_body">Hanya untuk membacakan kode penyambungan 6 digit. Kode dibaca di ponsel ini, tidak ada yang disimpan atau dikirim, dan perekaman berhenti begitu penyambungan selesai.</string>
     <string name="connect_button">Hubungkan</string>
@@ -25,9 +25,9 @@
     <string name="connect_wifi_body">Proses debug nirkabel hanya berfungsi dengan Wi-Fi.</string>
     <string name="connect_wifi_button">Buka setelan Wi-Fi</string>
     <string name="connect_notif_title">Notifikasi nonaktif</string>
-    <string name="connect_notif_body">Tanpa perekaman layar, kode diketik di notifikasi. Izinkan notifikasi SACA, lalu coba lagi.</string>
+    <string name="connect_notif_body">Tanpa perekaman layar, kode diketik di notifikasi. Izinkan notifikasi Debloat Droid, lalu coba lagi.</string>
     <string name="connect_notif_button">Izinkan notifikasi</string>
-    <string name="connect_manual_toast">Ketik kode 6 digit di notifikasi SACA.</string>
+    <string name="connect_manual_toast">Ketik kode 6 digit di notifikasi Debloat Droid.</string>
     <string name="connect_settings_failed">Layar ini tidak dapat dibuka. Silakan buka Setelan sendiri.</string>
     <string name="connect_off_title">Proses debug nirkabel nonaktif</string>
     <string name="connect_off_body">Aktifkan lagi, lalu kembali ke sini.</string>
@@ -36,17 +36,17 @@
     <string name="connect_unknown_title">Tidak dapat terhubung</string>
     <string name="connect_unknown_body">Terjadi masalah. Matikan lalu nyalakan Proses debug nirkabel, kemudian coba lagi.</string>
     <string name="connect_not_paired_title">Perlu disambungkan</string>
-    <string name="connect_not_paired_body">Ponsel ini tidak lagi mengingat SACA. Sambungkan sekali lagi untuk melanjutkan.</string>
+    <string name="connect_not_paired_body">Ponsel ini tidak lagi mengingat Debloat Droid. Sambungkan sekali lagi untuk melanjutkan.</string>
     <string name="pair_waiting_auto_title">Menunggu kode</string>
-    <string name="pair_waiting_auto_body">Buka Proses debug nirkabel, ketuk “Sambungkan perangkat dengan kode penyambungan” dan biarkan kode di layar. SACA membacanya sendiri.</string>
+    <string name="pair_waiting_auto_body">Buka Proses debug nirkabel, ketuk “Sambungkan perangkat dengan kode penyambungan” dan biarkan kode di layar. Debloat Droid membacanya sendiri.</string>
     <string name="pair_waiting_manual_title">Ketik kode di notifikasi</string>
-    <string name="pair_waiting_manual_body">Buka Proses debug nirkabel dan ketuk “Sambungkan perangkat dengan kode penyambungan”. Biarkan kode terbuka, tarik panel notifikasi, lalu ketik kodenya di notifikasi SACA.</string>
+    <string name="pair_waiting_manual_body">Buka Proses debug nirkabel dan ketuk “Sambungkan perangkat dengan kode penyambungan”. Biarkan kode terbuka, tarik panel notifikasi, lalu ketik kodenya di notifikasi Debloat Droid.</string>
     <string name="pair_working_title">Menyambungkan…</string>
     <string name="pair_working_body">Biarkan kode terbuka sebentar lagi.</string>
     <string name="pair_failed_title">Penyambungan gagal</string>
     <string name="pair_failed_code">Kode tidak diterima. Kode selalu berubah, jadi tutup, buka kode baru, lalu coba lagi.</string>
-    <string name="pair_failed_service">Layar penyambungan tidak ditemukan. Pastikan Wi-Fi aktif dan biarkan kode terbuka sampai SACA selesai.</string>
-    <string name="pair_failed_not_paired">Ponsel tidak menerima SACA. Buka kode penyambungan baru, lalu coba lagi.</string>
+    <string name="pair_failed_service">Layar penyambungan tidak ditemukan. Pastikan Wi-Fi aktif dan biarkan kode terbuka sampai Debloat Droid selesai.</string>
+    <string name="pair_failed_not_paired">Ponsel tidak menerima Debloat Droid. Buka kode penyambungan baru, lalu coba lagi.</string>
     <string name="pair_failed_lost">Koneksi terputus saat menyambungkan. Periksa Wi-Fi, lalu coba lagi.</string>
     <string name="pair_failed_unknown">Terjadi masalah. Matikan lalu nyalakan Proses debug nirkabel, kemudian coba lagi.</string>
     <string name="list_tab_user">App saya</string>
@@ -100,7 +100,7 @@
     <string name="run_disabled_note">Android tidak mengizinkan sebagian aplikasi dihapus, jadi aplikasi itu dimatikan. Anda dapat mengaktifkannya lagi nanti.</string>
     <string name="run_failed_title">Gagal</string>
     <string name="run_unprocessed_title">Belum diproses (%1$d)</string>
-    <string name="run_lost_body">Koneksi terputus, jadi SACA berhenti. Aplikasi pertama di bawah mungkin sudah atau belum berubah. Hubungkan lagi untuk memeriksanya.</string>
+    <string name="run_lost_body">Koneksi terputus, jadi Debloat Droid berhenti. Aplikasi pertama di bawah mungkin sudah atau belum berubah. Hubungkan lagi untuk memeriksanya.</string>
     <string name="run_stop">Berhenti setelah aplikasi ini</string>
     <string name="run_stopping">Menghentikan…</string>
     <string name="run_reconnect">Hubungkan lagi</string>
@@ -118,7 +118,7 @@
     <string name="run_disabling">Mematikan aplikasi…</string>
     <string name="run_count_disabled_ok">Dimatikan: %1$d</string>
     <string name="history_title">Riwayat</string>
-    <string name="history_empty">Belum ada yang diubah dengan SACA.</string>
+    <string name="history_empty">Belum ada yang diubah dengan Debloat Droid.</string>
     <string name="history_removed">Dihapus: %1$d aplikasi</string>
     <string name="history_disabled">Dimatikan: %1$d aplikasi</string>
     <string name="history_restored">Dipulihkan: %1$d aplikasi</string>
@@ -126,14 +126,14 @@
     <string name="history_gone">%1$d tidak ada lagi di ponsel ini; instal lagi dari toko aplikasi.</string>
     <string name="backup_export">Cadangkan daftar terhapus</string>
     <string name="backup_import">Terapkan cadangan</string>
-    <string name="backup_file_name">saca-removed-apps.json</string>
+    <string name="backup_file_name">debloat-droid-removed-apps.json</string>
     <string name="backup_saved">Daftar disimpan.</string>
     <string name="backup_failed">File tidak dapat disimpan.</string>
-    <string name="backup_invalid">Ini bukan cadangan SACA.</string>
+    <string name="backup_invalid">Ini bukan cadangan Debloat Droid.</string>
     <string name="backup_selected">%1$d dari %2$d aplikasi dalam file dipilih. Periksa dulu, lalu hapus atau matikan.</string>
     <string name="backup_no_picker">Ponsel ini tidak memiliki pemilih file.</string>
     <string name="usage_title">Izinkan akses penggunaan?</string>
-    <string name="usage_body">Untuk menampilkan ukuran aplikasi dan kapan terakhir dipakai, SACA memerlukan akses penggunaan Android. SACA mengaktifkannya lewat koneksi saat ini. Data tetap di ponsel ini, dan Anda dapat mematikannya di Setelan kapan saja.</string>
+    <string name="usage_body">Untuk menampilkan ukuran aplikasi dan kapan terakhir dipakai, Debloat Droid memerlukan akses penggunaan Android. Debloat Droid mengaktifkannya lewat koneksi saat ini. Data tetap di ponsel ini, dan Anda dapat mematikannya di Setelan kapan saja.</string>
     <string name="usage_allow">Izinkan</string>
-    <string name="usage_failed">Ponsel tidak mengizinkannya. Aktifkan akses penggunaan untuk SACA di sini.</string>
+    <string name="usage_failed">Ponsel tidak mengizinkannya. Aktifkan akses penggunaan untuk Debloat Droid di sini.</string>
 </resources>

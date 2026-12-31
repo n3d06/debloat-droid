@@ -238,7 +238,8 @@ class WirelessAdbClient(context: Context) : AdbClient {
     }
 
     private companion object {
-        const val DEVICE_NAME = "SACA"
+        // Shown under paired devices; Android cuts the name at the first space.
+        const val DEVICE_NAME = "Debloat-Droid"
         const val DISCOVERY_TIMEOUT_MS = 10_000L
         const val PAIR_TIMEOUT_MS = 15_000L
         const val CONNECT_TIMEOUT_MS = 10_000L

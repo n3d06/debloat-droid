@@ -8,7 +8,7 @@ class PairingCodeExtractorTest {
     private fun line(text: String, height: Int = 30) = TextLine(text, height)
 
     private fun extract(vararg lines: TextLine, ignored: Set<String> = emptySet()) =
-        PairingCodeExtractor.extract(lines.toList(), ignored, listOf("SACA đang chờ mã"))
+        PairingCodeExtractor.extract(lines.toList(), ignored, listOf("Đang chờ mã ghép nối"))
 
     private val address = line("192.168.1.5:37123")
 
@@ -58,7 +58,7 @@ class PairingCodeExtractorTest {
 
     @Test
     fun skipsScreensShowingOwnNotification() {
-        assertNull(extract(line("SACA dang chờ mã"), line("482913", 60), address))
+        assertNull(extract(line("Dang chờ mã ghép nối"), line("482913", 60), address))
     }
 
     @Test

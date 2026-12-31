@@ -1,4 +1,4 @@
-# SACA cho Android
+# Debloat Droid
 
 App chạy ngay trên điện thoại để gỡ, tắt và khôi phục ứng dụng, kể cả ứng dụng hệ thống. App kết nối với chính máy đó qua **Gỡ lỗi không dây**, nên không cần máy tính, root, Shizuku hay quyền trợ năng.
 
@@ -12,13 +12,13 @@ App chạy ngay trên điện thoại để gỡ, tắt và khôi phục ứng d
 
 ## Cài đặt và ghép nối
 
-1. Mở mục **Releases** của repo trên GitHub, tải file `saca-….apk` mới nhất rồi cài.
-2. Mở SACA, bấm **Kết nối** và đồng ý ghi màn hình. Nếu máy hỏi, hãy chọn ghi **toàn bộ màn hình**.
+1. Mở mục **Releases** của repo trên GitHub, tải file `debloat-droid-….apk` mới nhất rồi cài.
+2. Mở Debloat Droid, bấm **Kết nối** và đồng ý ghi màn hình. Nếu máy hỏi, hãy chọn ghi **toàn bộ màn hình**.
 3. Trong Tùy chọn nhà phát triển, bật **Gỡ lỗi không dây**, rồi chọn **Ghép nối thiết bị bằng mã ghép nối**.
 4. Giữ hộp thoại có mã 6 số trên màn hình. App tự đọc mã, ghép nối và kết nối.
-5. Nếu app không đọc được mã, hãy nhập mã vào thông báo của SACA. Đừng đóng hộp thoại mã trong lúc nhập.
+5. Nếu app không đọc được mã, hãy nhập mã vào thông báo của Debloat Droid. Đừng đóng hộp thoại mã trong lúc nhập.
 
-Các bản trong **Releases** dùng chung một chữ ký nên cài đè để cập nhật được. APK từ tab **Actions** hoặc tự build có chữ ký khác: muốn chuyển qua lại, hãy gỡ SACA rồi cài lại và ghép nối lại.
+Các bản trong **Releases** dùng chung một chữ ký nên cài đè để cập nhật được. APK từ tab **Actions** hoặc tự build có chữ ký khác: muốn chuyển qua lại, hãy gỡ Debloat Droid rồi cài lại và ghép nối lại.
 
 ## Quyền và lý do
 
@@ -38,17 +38,17 @@ Các bản trong **Releases** dùng chung một chữ ký nên cài đè để c
 - **Lịch sử**: xem từng lượt đã làm và hoàn tác cả lượt.
 - **Sao lưu**: lưu danh sách app đã gỡ hoặc tắt ra file, rồi áp dụng lại sau khi khôi phục cài đặt gốc hoặc trên máy khác.
 - **Sắp xếp** theo tên, dung lượng hoặc lần dùng cuối.
-- **8 ngôn ngữ**: Việt, Anh, Tây Ban Nha, Bồ Đào Nha (Brazil), Indonesia, Hindi, Nga và Trung giản thể. App theo ngôn ngữ của máy; từ Android 13 có thể chọn riêng cho SACA trong Cài đặt.
+- **8 ngôn ngữ**: Việt, Anh, Tây Ban Nha, Bồ Đào Nha (Brazil), Indonesia, Hindi, Nga và Trung giản thể. App theo ngôn ngữ của máy; từ Android 13 có thể chọn riêng cho Debloat Droid trong Cài đặt.
 
 ## Rủi ro và cách khôi phục
 
 Gỡ nhầm ứng dụng hệ thống có thể làm máy mất chức năng hoặc không khởi động được. App đánh dấu những gói quan trọng đã biết, nhưng danh sách này **không đầy đủ**. Đừng gỡ gói mà bạn không biết rõ.
 
-- **Ứng dụng hệ thống** chỉ bị gỡ cho người dùng chính, file cài vẫn còn trong máy. Bạn có thể khôi phục ngay trong SACA, nhưng dữ liệu của ứng dụng đó có thể đã mất.
-- **Ứng dụng hệ thống không cho gỡ** sẽ được tắt thay thế. Bạn có thể bật lại trong SACA.
-- **Ứng dụng tự cài** bị gỡ hẳn cùng dữ liệu. SACA không khôi phục được, bạn phải cài lại từ cửa hàng hoặc file APK.
+- **Ứng dụng hệ thống** chỉ bị gỡ cho người dùng chính, file cài vẫn còn trong máy. Bạn có thể khôi phục ngay trong Debloat Droid, nhưng dữ liệu của ứng dụng đó có thể đã mất.
+- **Ứng dụng hệ thống không cho gỡ** sẽ được tắt thay thế. Bạn có thể bật lại trong Debloat Droid.
+- **Ứng dụng tự cài** bị gỡ hẳn cùng dữ liệu. Debloat Droid không khôi phục được, bạn phải cài lại từ cửa hàng hoặc file APK.
 
-Nếu không mở được SACA nhưng máy đã bật gỡ lỗi và máy tính đã được cấp quyền, hãy khôi phục từ máy tính:
+Nếu không mở được Debloat Droid nhưng máy đã bật gỡ lỗi và máy tính đã được cấp quyền, hãy khôi phục từ máy tính:
 
 ```bash
 adb shell cmd package install-existing --user 0 <tên.gói>
@@ -64,7 +64,7 @@ Khi dùng xong, nên tắt Gỡ lỗi không dây.
 - Chỉ hỗ trợ người dùng chính (user 0), không hỗ trợ hồ sơ công việc hay người dùng phụ.
 - Giao diện Cài đặt mỗi hãng một khác, nên việc tự đọc mã có thể không hoạt động trên một số máy.
 - Gỡ lỗi không dây có thể tự tắt khi khởi động lại máy hoặc đổi Wi-Fi. Khi đó cần bật lại trước khi kết nối.
-- Một số hãng chặn việc gỡ hoặc tắt ứng dụng hệ thống. Khi đó SACA báo lỗi của máy.
+- Một số hãng chặn việc gỡ hoặc tắt ứng dụng hệ thống. Khi đó Debloat Droid báo lỗi của máy.
 - Bản cập nhật hệ thống có thể cài lại ứng dụng đã gỡ.
 
 ## Tự build
